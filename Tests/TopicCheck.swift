@@ -80,6 +80,25 @@ func topicChecks() throws {
     require(ids("托福考试将推出新版题型") == ["toefl"] && ids("ETS：托福成绩有效期调整") == ["toefl"] && ids("TOEFL scores now accepted by more universities") == ["toefl"], "托福")
     require(!ids("托您的福，项目顺利完工").contains("toefl") && !ids("托福大家，比赛赢了").contains("toefl"), "「托您的福」不算托福")
     require(ids("沙特与阿联酋同时致电特朗普").contains("saudi") && ids("Saudi Arabia raises oil output") .contains("saudi"), "沙特")
+    // 2.15.1: football does not count for 沙特.
+    for (title, publisher) in [("沙特3-2韩国，萨哈菲、卡努破门", "懂球帝"), ("沙特媒体人：C罗考虑在利雅得办告别赛", "新浪网"), ("Saudi Pro League side Al-Hilal sign striker", "Reuters"),
+                               ("【国际友谊】沙特阿拉伯vs韩国首发阵容名单", "搜狐"), ("Son Heung-min laments unrewarded effort against Saudi Arabia after 3-2", "Yonhap"),
+                               ("Lee Jae-sung scores goal against Saudi Arabia", "Yonhap"), ("South Korea Concedes Three in 3 Minutes", "Chosunbiz")] {
+        require(isFootballHeadline(item("fb-" + title, title, publisher: publisher, now: now)), "足球报道：\(title)")
+    }
+    require(!isFootballHeadline(item("fb-ok1", "沙特宣布增产石油", publisher: "路透", now: now)) && !isFootballHeadline(item("fb-ok2", "Saudi crown prince meets Trump in Riyadh", publisher: "Reuters", now: now))
+            && !isFootballHeadline(item("fb-ok3", "沙特 2026-11 原油出口创新高，会谈定于 14:30", publisher: "路透", now: now)) && !isFootballHeadline(item("fb-ok4", "Saudi output rises 2.5% in October", publisher: "Reuters", now: now)), "非足球不误判（日期、时间、百分比）")
+    func saudiStory(_ title: String, publishers: [String]) -> FollowAnalysis {
+        var r = StoryResult()
+        let members = publishers.enumerated().map { item("sa-\($0.offset)-\(title)", title, publisher: $0.element, minutesAgo: 60, now: now) }
+        for m in members { r.events[m.id] = m }
+        r.stories = [story(members, outlets: publishers, now: now)]
+        return followAnalysis(r, topics: topics, now: now)
+    }
+    require(saudiStory("沙特3-2韩国 萨哈菲破门", publishers: ["懂球帝", "直播吧", "新浪体育"]).rows.isEmpty, "沙特的足球赛事不进关注列表")
+    require(saudiStory("沙特宣布明年增产石油", publishers: ["路透", "新华社"]).rows.first?.followTopics == ["saudi"], "沙特的其他新闻照常")
+    var oldSaudi = FollowTopic.presets.first { $0.id == "saudi" }!; oldSaudi.hideFootball = false
+    require(withPresetFootballFilter([oldSaudi, topics[0]]).map(\.hideFootball) == [true, false], "已保存的沙特补上足球过滤")
     require(ids("欧盟将参与乌克兰和谈").contains("europe") && ids("EU fines Apple over App Store rules").contains("europe") && !ids("Eugene Levy stars in new show").contains("europe"), "欧洲与 EU 大写")
     require(Set(newPresetBatches.flatMap(\.ids)).isSubset(of: Set(FollowTopic.presets.map(\.id))), "迁移的对象都在预置里")
     let full = (0..<FollowTopic.limit).map { FollowTopic(id: "t\($0)", name: "对象\($0)", aliases: ["对象\($0)"]) }

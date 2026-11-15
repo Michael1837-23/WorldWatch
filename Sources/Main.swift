@@ -160,6 +160,10 @@ struct CachedFeed: Codable {
             list = FollowTopic.adding(ids, to: list)
             UserDefaults.standard.set(true, forKey: flag)
         }
+        if !UserDefaults.standard.bool(forKey: "footballFilterV2151") {
+            list = withPresetFootballFilter(list)
+            UserDefaults.standard.set(true, forKey: "footballFilterV2151")
+        }
         if list != saved { FollowTopic.selected = list }
         topics = list
         topicMatcher = TopicMatcher(list)
@@ -1164,6 +1168,7 @@ struct TopicEditor: View {
                 }
                 Text("补全搜索：\(topic.queryZH) ｜ \(topic.queryEN)").font(.system(size: 11)).foregroundStyle(.secondary).textSelection(.enabled)
                 Toggle("显示股价与指数涨跌", isOn: Binding(get: { topic.showTicks }, set: { on in var updated = topic; updated.showTicks = on; save(updated) }))
+                Toggle("不看足球报道", isOn: Binding(get: { topic.hideFootball }, set: { on in var updated = topic; updated.hideFootball = on; save(updated) }))
                 HStack {
                     Button("保存修改") { save(edited) }.disabled(edited == topic)
                     Spacer()

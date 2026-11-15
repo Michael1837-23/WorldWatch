@@ -20,10 +20,12 @@ struct FollowTopic: Codable, Identifiable, Equatable, Hashable, Sendable {
     var queryEN: String = ""
     /// Index and share-price moves are hidden unless asked for.
     var showTicks = false
+    /// Football reports do not count for the topic (沙特: the national team and the Saudi Pro League).
+    var hideFootball = false
 
-    init(id: String, name: String, aliases: [String], pairs: [[String]] = [], excludes: [String] = [], queryZH: String = "", queryEN: String = "", showTicks: Bool = false) {
+    init(id: String, name: String, aliases: [String], pairs: [[String]] = [], excludes: [String] = [], queryZH: String = "", queryEN: String = "", showTicks: Bool = false, hideFootball: Bool = false) {
         self.id = id; self.name = name; self.aliases = aliases; self.pairs = pairs; self.excludes = excludes
-        self.queryZH = queryZH; self.queryEN = queryEN; self.showTicks = showTicks
+        self.queryZH = queryZH; self.queryEN = queryEN; self.showTicks = showTicks; self.hideFootball = hideFootball
         if self.queryZH.isEmpty || self.queryEN.isEmpty { fillQueries() }
     }
     init(from decoder: Decoder) throws {
@@ -36,6 +38,7 @@ struct FollowTopic: Codable, Identifiable, Equatable, Hashable, Sendable {
         queryZH = try c.decodeIfPresent(String.self, forKey: .queryZH) ?? ""
         queryEN = try c.decodeIfPresent(String.self, forKey: .queryEN) ?? ""
         showTicks = try c.decodeIfPresent(Bool.self, forKey: .showTicks) ?? false
+        hideFootball = try c.decodeIfPresent(Bool.self, forKey: .hideFootball) ?? false
         if queryZH.isEmpty || queryEN.isEmpty { fillQueries() }
     }
 
@@ -100,7 +103,7 @@ struct FollowTopic: Codable, Identifiable, Equatable, Hashable, Sendable {
         FollowTopic(id: "toefl", name: "托福", aliases: ["TOEFL", "托福考试", "托福成绩"],
                     pairs: [["托福"], ["考试", "考生", "成绩", "分数", "ETS", "留学", "雅思", "改革", "新版", "家考", "报名", "机考"]],
                     queryZH: "托福 考试", queryEN: "TOEFL"),
-        FollowTopic(id: "saudi", name: "沙特", aliases: ["沙特", "沙乌地", "利雅得", "Saudi", "Riyadh", "Mohammed bin Salman"], queryZH: "沙特", queryEN: "Saudi"),
+        FollowTopic(id: "saudi", name: "沙特", aliases: ["沙特", "沙乌地", "利雅得", "Saudi", "Riyadh", "Mohammed bin Salman"], queryZH: "沙特", queryEN: "Saudi", hideFootball: true),
         FollowTopic(id: "europe", name: "欧洲", aliases: ["欧洲", "欧盟", "Europe", "European", "EU", "European Union"], queryZH: "欧洲 OR 欧盟", queryEN: "Europe OR \"European Union\"")
     ]
     static let limit = 30
@@ -128,6 +131,14 @@ struct FollowTopic: Codable, Identifiable, Equatable, Hashable, Sendable {
 /// Presets that arrived after lists were saved, each batch with the flag that marks a saved list as extended.
 let newPresetBatches: [(flag: String, ids: [String])] = [("topicsV213", ["openai", "apple"]), ("topicsV214", ["mideast", "anthropic", "tesla", "tsmc"]),
                                                           ("topicsV215", ["shenzhen", "chongqing", "nike", "adidas", "gem", "jaychou", "chenze", "toefl", "saudi", "europe"])]
+
+/// 2.15.1: a saved 沙特 (added before football was filtered) takes the preset's football setting once.
+func withPresetFootballFilter(_ list: [FollowTopic]) -> [FollowTopic] {
+    list.map { topic in
+        guard let preset = FollowTopic.presets.first(where: { $0.id == topic.id }), preset.hideFootball, !topic.hideFootball else { return topic }
+        var updated = topic; updated.hideFootball = true; return updated
+    }
+}
 
 /// Text form used for matching: traditional folded to simplified, lower-cased; "北京时间" is a clock, not Beijing.
 func topicMatchText(_ text: String) -> String {
@@ -339,6 +350,16 @@ func isSoftNews(_ event: WorldEvent) -> Bool {
     return !containsHan(title) && (featurePattern.firstMatch(in: title, range: range) != nil || twoSentencePattern.firstMatch(in: title, range: range) != nil)
 }
 
+/// Football reports: match words, clubs and players, or a football site (2.15, for topics with `hideFootball`).
+private let footballPattern = try! NSRegularExpression(pattern: #"足球|国足|男足|女足|世预赛|世界杯|亚洲杯|亚冠|友谊赛|热身赛|联赛|沙特联|中超|英超|西甲|意甲|德甲|欧冠|门将|前锋|中场|后卫|破门|进球|绝杀|点球|主帅|球员|球队|球迷|转会|首发阵容|阵容|国际友谊|比分|\d{1,2}比\d{1,2}|C罗|梅西|孙兴慜|内马尔|本泽马|(?<![\d.])\d{1,2}\s?[-–]\s?\d{1,2}(?![\d.%])|\b(?:football|soccer|world cup|qualifiers?|friendl(?:y|ies)|vs\.?|head-to-head|striker|goalkeeper|midfielder|pro league|al[- ]nassr|al[- ]hilal|al[- ]ittihad|ronaldo|messi|neymar|benzema|son heung-min|fifa|goals?|concedes?|unbeaten|lineups?|head coach|national team|nat'l football)\b"#, options: .caseInsensitive)
+private let footballOutlets = ["虎扑", "懂球帝", "直播吧", "球迷屋", "新浪体育", "腾讯体育", "搜狐体育", "网易体育", "espn", "goal.com", "sky sports", "bbc sport", "marca", "football"]
+
+func isFootballHeadline(_ event: WorldEvent) -> Bool {
+    let publisher = (event.publisher ?? NewsSource.find(event.sourceID)?.name ?? "").lowercased()
+    if footballOutlets.contains(where: publisher.contains) || event.sourceID == "bbc-sport" { return true }
+    return [event.title, event.translatedTitle ?? ""].contains { footballPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }
+}
+
 func containsHan(_ text: String) -> Bool { text.unicodeScalars.contains { (0x3400...0x9fff).contains(Int($0.value)) } }
 
 // MARK: - Big events
@@ -399,6 +420,7 @@ func followAnalysis(_ result: StoryResult, topics: [FollowTopic], level: MajorLe
                     filter: NewsFilter = NewsFilter(), now: Date = Date(), joinRows: Bool = true) -> FollowAnalysis {
     let matcher = TopicMatcher(topics)
     let topicByID = Dictionary(uniqueKeysWithValues: topics.map { ($0.id, $0) })
+    let footballFree = Set(topics.filter(\.hideFootball).map(\.id))
     var rows: [WorldEvent] = []
     for story in result.stories {
         let members = story.memberIDs.compactMap { result.events[$0] }.filter { !$0.disaster }
@@ -418,7 +440,8 @@ func followAnalysis(_ result: StoryResult, topics: [FollowTopic], level: MajorLe
         var support: [String: Set<String>] = [:]
         var memberTopics: [String: [String]] = [:]
         for member in members {
-            let ids = matcher.topicIDs(member)
+            var ids = matcher.topicIDs(member)
+            if !footballFree.isEmpty, isFootballHeadline(member) { ids.removeAll(where: footballFree.contains) }
             memberTopics[member.id] = ids
             for id in ids { support[id, default: []].insert(storyOutlet(member) ?? member.sourceID) }
         }
@@ -619,7 +642,8 @@ func followedFallback(_ events: [WorldEvent], topics: [FollowTopic], now: Date =
             var row = event; row.major = true; return row
         }
         guard !event.disaster, isEventHeadline(event), !isSoftNews(event), !isMarketTick(event) else { return nil }
-        let ids = matcher.topicIDs(event)
+        var ids = matcher.topicIDs(event)
+        if isFootballHeadline(event) { ids.removeAll { id in topics.contains { $0.id == id && $0.hideFootball } } }
         guard !ids.isEmpty else { return event.major == true ? event : nil }
         var row = event; row.followTopics = ids; return row
     }
