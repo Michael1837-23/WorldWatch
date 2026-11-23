@@ -94,7 +94,8 @@ struct FollowTopic: Codable, Identifiable, Equatable, Hashable, Sendable {
         // 2.15: places, brands, people and an exam the user named.
         FollowTopic(id: "shenzhen", name: "深圳", aliases: ["深圳", "Shenzhen"], queryZH: "深圳", queryEN: "Shenzhen"),
         FollowTopic(id: "chongqing", name: "重庆", aliases: ["重庆", "Chongqing"], queryZH: "重庆", queryEN: "Chongqing"),
-        FollowTopic(id: "nike", name: "耐克", aliases: ["耐克", "Nike"], queryZH: "耐克", queryEN: "Nike"),
+        // 2.16: 狄耐克 (DNAKE, an A-share company) and 耐克森 (Nexen Tire) contain 耐克.
+        FollowTopic(id: "nike", name: "耐克", aliases: ["耐克", "Nike"], excludes: ["狄耐克", "耐克森"], queryZH: "耐克", queryEN: "Nike"),
         FollowTopic(id: "adidas", name: "阿迪达斯", aliases: ["阿迪达斯", "Adidas"], queryZH: "阿迪达斯", queryEN: "Adidas"),
         FollowTopic(id: "gem", name: "邓紫棋", aliases: ["邓紫棋", "G.E.M.", "Gloria Tang"], queryZH: "邓紫棋", queryEN: "\"Gloria Tang\""),
         FollowTopic(id: "jaychou", name: "周杰伦", aliases: ["周杰伦", "周董", "Jay Chou"], queryZH: "周杰伦", queryEN: "\"Jay Chou\""),
@@ -132,6 +133,16 @@ struct FollowTopic: Codable, Identifiable, Equatable, Hashable, Sendable {
 let newPresetBatches: [(flag: String, ids: [String])] = [("topicsV213", ["openai", "apple"]), ("topicsV214", ["mideast", "anthropic", "tesla", "tsmc"]),
                                                           ("topicsV215", ["shenzhen", "chongqing", "nike", "adidas", "gem", "jaychou", "chenze", "toefl", "saudi", "europe"])]
 
+/// 2.16: a saved preset topic takes exclusion phrases added to its preset since it was saved (耐克: 狄耐克、耐克森), once.
+func withPresetExcludes(_ list: [FollowTopic]) -> [FollowTopic] {
+    list.map { topic in
+        guard let preset = FollowTopic.presets.first(where: { $0.id == topic.id }) else { return topic }
+        let missing = preset.excludes.filter { !topic.excludes.contains($0) }
+        guard !missing.isEmpty else { return topic }
+        var updated = topic; updated.excludes += missing; return updated
+    }
+}
+
 /// 2.15.1: a saved 沙特 (added before football was filtered) takes the preset's football setting once.
 func withPresetFootballFilter(_ list: [FollowTopic]) -> [FollowTopic] {
     list.map { topic in
@@ -146,27 +157,61 @@ func topicMatchText(_ text: String) -> String {
     return simplified.lowercased().replacingOccurrences(of: "北京时间", with: " ")
 }
 
+/// Lower-cased runs of ASCII letters and digits.
+private func alnumRuns(_ text: String) -> [String] {
+    text.unicodeScalars.split { scalar in
+        let v = scalar.value
+        return !((v >= 48 && v <= 57) || (v >= 65 && v <= 90) || (v >= 97 && v <= 122))
+    }.map { String(String.UnicodeScalarView($0)).lowercased() }
+}
+
+/// Characters that lower-casing or case-insensitive matching can turn into ASCII letters (İ, ı, ſ, ǰ, K, ẞ, ẖ–ẚ, ﬀ–ﬆ).
+private func foldsToASCIILetter(_ scalar: Unicode.Scalar) -> Bool {
+    [0x130, 0x131, 0x17F, 0x1F0, 0x212A, 0x1E9E].contains(scalar.value) || (0x1E96...0x1E9A).contains(scalar.value) || (0xFB00...0xFB06).contains(scalar.value)
+}
+
 struct TopicMatcher: @unchecked Sendable {
+    /// One text ready for matching (2.16): the traditional→simplified transform runs once (not at all for ASCII text),
+    /// with lookups for prefilters that only skip checks that cannot match.
+    private struct Prepared {
+        var original: String
+        var folded: String
+        var runs: Set<String>      // lower-cased runs of ASCII letters and digits in either form, plus ""
+        var everyRegex: Bool       // a character that case-insensitive matching equates with an ASCII letter (İ, K, ſ…)
+        var scalars: Set<UInt32>   // NFC scalars of `folded`
+        init(original: String, folded: String) {
+            self.original = original; self.folded = folded
+            runs = Set(alnumRuns(original) + alnumRuns(folded) + [""])
+            everyRegex = original.unicodeScalars.contains(where: foldsToASCIILetter) || folded.unicodeScalars.contains(where: foldsToASCIILetter)
+            scalars = folded.unicodeScalars.allSatisfy(\.isASCII) ? Set(folded.unicodeScalars.map(\.value)) : Set(folded.precomposedStringWithCanonicalMapping.unicodeScalars.map(\.value))
+        }
+    }
     private struct Terms {
         var cjk: [String] = []
+        var cjkFirst: [UInt32] = []           // NFC first scalar of each: a text without it cannot contain the term
         var exact: [NSRegularExpression] = []    // short all-caps ASCII (US, U.S., PLA): case-sensitive, "us" is a pronoun
+        var exactRuns: [String] = []
         var folded: [NSRegularExpression] = []
+        var foldedRuns: [String] = []         // first run of letters and digits: a match needs it as a whole run of the text
         init(_ words: [String]) {
             for word in words.map({ $0.trimmingCharacters(in: .whitespaces) }) where !word.isEmpty {
                 guard word.allSatisfy(\.isASCII) else { cjk.append(topicMatchText(word).trimmingCharacters(in: .whitespaces)); continue }
                 let pattern = "(?<![A-Za-z0-9])" + NSRegularExpression.escapedPattern(for: word) + "(?![A-Za-z0-9])"
                 let letters = word.filter(\.isLetter)
+                let run = alnumRuns(word).first ?? ""
                 if word.count <= 5, !letters.isEmpty, letters == letters.uppercased() {
-                    if let regex = try? NSRegularExpression(pattern: pattern) { exact.append(regex) }
-                } else if let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) { folded.append(regex) }
+                    if let regex = try? NSRegularExpression(pattern: pattern) { exact.append(regex); exactRuns.append(run) }
+                } else if let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) { folded.append(regex); foldedRuns.append(run) }
             }
             cjk = cjk.filter { !$0.isEmpty }
+            cjkFirst = cjk.map { $0.precomposedStringWithCanonicalMapping.unicodeScalars.first?.value ?? 0 }
         }
         var isEmpty: Bool { cjk.isEmpty && exact.isEmpty && folded.isEmpty }
-        func hit(original: String, folded text: String) -> Bool {
-            if cjk.contains(where: text.contains) { return true }
-            let o = NSRange(original.startIndex..., in: original), f = NSRange(text.startIndex..., in: text)
-            return exact.contains { $0.firstMatch(in: original, range: o) != nil } || folded.contains { $0.firstMatch(in: text, range: f) != nil }
+        func hit(_ text: Prepared) -> Bool {
+            if cjk.indices.contains(where: { text.scalars.contains(cjkFirst[$0]) && text.folded.contains(cjk[$0]) }) { return true }
+            let o = NSRange(text.original.startIndex..., in: text.original), f = NSRange(text.folded.startIndex..., in: text.folded)
+            return exact.indices.contains { (text.everyRegex || text.runs.contains(exactRuns[$0])) && exact[$0].firstMatch(in: text.original, range: o) != nil }
+                || folded.indices.contains { (text.everyRegex || text.runs.contains(foldedRuns[$0])) && folded[$0].firstMatch(in: text.folded, range: f) != nil }
         }
     }
     private let compiled: [(id: String, any: Terms, pairs: [Terms], excludes: [(original: String, folded: String)])]
@@ -183,15 +228,23 @@ struct TopicMatcher: @unchecked Sendable {
     /// Ids of the topics any of the texts mention, in topic order.
     func topicIDs(_ texts: [String]) -> [String] {
         guard !compiled.isEmpty else { return [] }
-        let pairs = texts.map { ($0.applyingTransform(StringTransform("Traditional-Simplified"), reverse: false) ?? $0, topicMatchText($0)) }
+        // Same forms as before: `original` is the simplified text, `folded` is topicMatchText of it.
+        let prepared = texts.map { text -> Prepared in
+            let simplified = text.unicodeScalars.allSatisfy(\.isASCII) ? text : (text.applyingTransform(StringTransform("Traditional-Simplified"), reverse: false) ?? text)
+            return Prepared(original: simplified, folded: simplified.lowercased().replacingOccurrences(of: "北京时间", with: " "))
+        }
         return compiled.filter { topic in
-            pairs.contains { original, folded in
-                var original = original, folded = folded
-                for phrase in topic.excludes {
-                    original = original.replacingOccurrences(of: phrase.original, with: " ", options: .caseInsensitive)
-                    folded = folded.replacingOccurrences(of: phrase.folded, with: " ")
+            prepared.contains { text in
+                var text = text
+                if !topic.excludes.isEmpty {
+                    var original = text.original, folded = text.folded
+                    for phrase in topic.excludes {
+                        original = original.replacingOccurrences(of: phrase.original, with: " ", options: .caseInsensitive)
+                        folded = folded.replacingOccurrences(of: phrase.folded, with: " ")
+                    }
+                    text = Prepared(original: original, folded: folded)
                 }
-                return topic.any.hit(original: original, folded: folded) || (!topic.pairs.isEmpty && topic.pairs.allSatisfy { $0.hit(original: original, folded: folded) })
+                return topic.any.hit(text) || (!topic.pairs.isEmpty && topic.pairs.allSatisfy { $0.hit(text) })
             }
         }.map(\.id)
     }
@@ -306,20 +359,24 @@ private let lowOutletNames = [
     "sneaker news", "sneaker bar", "modern notoriety", "dscene", "hypebeast", "kicksonfire", "sole collector", "nice kicks", "sneaker freaker", "sneakerfiles", "house of heat", "sole retriever", "kicksundercost"
 ]
 
+private let publisherTiers = StoryMemo<OutletTier>()
+
 func outletTier(publisher: String?, sourceID: String) -> OutletTier {
     guard let publisher = publisher?.trimmingCharacters(in: .whitespaces), !publisher.isEmpty else {
         // Direct feeds were each checked by hand when added.
         return .primary
     }
-    let name = topicMatchText(publisher)
-    if lowOutletNames.contains(where: name.contains) { return .low }
-    if name == "dw" || primaryOutletNames.contains(where: name.contains) { return .primary }
-    return .ordinary
+    return publisherTiers.value(publisher) {
+        let name = topicMatchText(publisher)
+        if lowOutletNames.contains(where: name.contains) { return .low }
+        if name == "dw" || primaryOutletNames.contains(where: name.contains) { return .primary }
+        return .ordinary
+    }
 }
 
 func outletTier(_ event: WorldEvent) -> OutletTier { outletTier(publisher: event.publisher, sourceID: event.sourceID) }
 
-private let tickPattern = try! NSRegularExpression(pattern: #"(?:涨|跌|升|降|涨幅|跌幅|反弹|回落|拉升|下挫|走高|走低)\s*(?:超|逾|近|约|达)?\s*\d+(?:\.\d+)?\s*%|高开|低开|股指|收高|收低|跳水|现报|盘前|盘后|盘中|收涨|收跌|收盘|开盘|日内|涨停|跌停|市值(?:蒸发|增加|突破|跌破|超过)|股价|评级|目标价|三大(?:股)?指数|美股收盘|芯片股|科技股|概念股|半导体股|权重股|单?周(?:涨|跌)幅|(?:全线|集体)(?:上涨|下跌|大涨|大跌|走高|走低)|\b(?:shares?|stocks?|futures|nasdaq|s&p)\b[^.]{0,40}\b(?:rise|rises|rose|fall|falls|fell|jump|jumps|jumped|slide|slides|slid|drop|drops|dropped|surge|surges|surged|tumble|tumbles|tumbled|climb|climbs|climbed|sink|sinks|sank|gain|gains|gained|rally|rallies|rallied|plunge|plunges|plunged|soar|soars|soared|slump|slumps|slumped)\b|\bprice target\b|\bintraday\b|\ball-time highs?\b|\b(?:buy|sell|hold|overweight|underweight) rating\b|\bstock (?:price|forecast|prediction)\b|\bshould you buy\b|\bpremarket\b|\bafter[- ]hours\b"#, options: .caseInsensitive)
+private let tickPattern = try! NSRegularExpression(pattern: #"(?:涨|跌|升|降|涨幅|跌幅|反弹|回落|拉升|下挫|走高|走低)\s*(?:超|逾|近|约|达)?\s*\d+(?:\.\d+)?\s*%|高开|低开|股指|收高|收低|跳水|现报|盘前|盘后|盘中|收涨|收跌|收盘|开盘|日内|涨停|跌停|市值(?:蒸发|增加|突破|跌破|超过)|股价|评级|目标价|三大(?:股)?指数|美股收盘|芯片股|科技股|概念股|半导体股|权重股|单?周(?:涨|跌)幅|(?:全线|集体)(?:上涨|下跌|大涨|大跌|走高|走低)|\b(?:shares?|stocks?|futures|nasdaq|s&p)\b[^.]{0,40}\b(?:rise|rises|rose|fall|falls|fell|jump|jumps|jumped|slide|slides|slid|drop|drops|dropped|surge|surges|surged|tumble|tumbles|tumbled|climb|climbs|climbed|sink|sinks|sank|gain|gains|gained|rally|rallies|rallied|plunge|plunges|plunged|soar|soars|soared|slump|slumps|slumped)\b|\bprice target\b|\bintraday\b|\ball-time highs?\b|\b(?:buy|sell|hold|overweight|underweight) rating\b|\bstock (?:price|forecast|prediction)\b|\bshould you buy\b|\bhow many shares of\b|\bstocks? (?:a|to) buy\b|\bstock a buy\b|\byearly dividends\b|\bpremarket\b|\bafter[- ]hours\b"#, options: .caseInsensitive)
 
 /// Index and share-price moves, ratings and price targets: market noise rather than news about the topic.
 func isMarketTick(_ event: WorldEvent) -> Bool {
@@ -408,6 +465,88 @@ struct FollowAnalysis: Sendable {
     var majors: [WorldEvent] { rows.filter { $0.major == true } }
 }
 
+/// What the followed view asks about one headline. These depend only on the headline (and, for `topicIDs`, the
+/// topic list), so they are worked out once and kept across recomputes (2.16): done afresh for every indexed
+/// headline, the patterns and topic matching took about 4 s of each recompute at a full index.
+struct HeadlineFacts: Sendable {
+    var topicIDs: [String]   // before the football rule
+    var football: Bool
+    var factual: Bool        // not commentary, a feature or soft news
+    var action: Bool         // an action verb or unconfirmed wording: enough for a one-outlet story
+    var tick: Bool
+    var rumor: Bool
+    var tier: OutletTier
+    var outlet: String?
+    var han: Bool            // the original title has Chinese characters
+    var humanInterest: Bool  // gifts, surprises, birthdays, weddings: true, but not a big event (2.16)
+    var terse: Bool          // too short to say what happened (「深圳，再会！」), a poor display title (2.16)
+
+    init(_ event: WorldEvent, matcher: TopicMatcher) {
+        topicIDs = matcher.topicIDs(event)
+        football = isFootballHeadline(event)
+        factual = !isNonEventHeadline(event) && !isSoftNews(event)
+        action = isEventHeadline(event) || isRumorHeadline(event)
+        tick = isMarketTick(event)
+        rumor = isRumorHeadline(event)
+        tier = outletTier(event)
+        outlet = storyOutlet(event)
+        han = containsHan(event.title)
+        humanInterest = isHumanInterestHeadline(event)
+        terse = isTerseHeadline(event.title)
+    }
+}
+
+// Donations are left out on purpose: a large political donation can be a big event.
+private let humanInterestPattern = try! NSRegularExpression(pattern: #"赠送|礼金|红包|惊喜|生日|庆生|婚礼|求婚|致敬|颁奖|\b(?:surprises|surprised|gifts?|gifted|birthday|wedding|tributes?|reception|gala)\b"#, options: .caseInsensitive)
+
+func isHumanInterestHeadline(_ event: WorldEvent) -> Bool {
+    [event.title, event.translatedTitle].compactMap { $0 }.contains { humanInterestPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }
+}
+
+/// Fewer than 8 letters or digits in a Chinese title, or fewer than 4 words in another.
+func isTerseHeadline(_ title: String) -> Bool {
+    let stripped = stripStoryBoilerplate(title)
+    if containsHan(stripped) { return stripped.filter { $0.isLetter || $0.isNumber }.count < 8 }
+    return stripped.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count < 4
+}
+
+/// Facts per headline id, checked against the fields they were worked out from. After a change of the topic list
+/// only the topic ids are worked out again.
+final class HeadlineFactCache: @unchecked Sendable {
+    private struct Entry { var title: String; var translated: String?; var publisher: String?; var source: String; var disaster: Bool; var facts: HeadlineFacts; var generation: Int }
+    private var entries: [String: Entry] = [:]
+    private var topics: [FollowTopic]? = nil
+    private var generation = 0
+    private let lock = NSLock()
+    /// Starts a pass with this topic list and returns the list's generation.
+    func begin(_ topics: [FollowTopic]) -> Int {
+        lock.lock(); defer { lock.unlock() }
+        if topics != self.topics { self.topics = topics; generation += 1 }
+        return generation
+    }
+    func facts(_ event: WorldEvent, generation: Int, matcher: TopicMatcher) -> HeadlineFacts {
+        lock.lock()
+        let hit = entries[event.id].flatMap { entry in
+            entry.title == event.title && entry.translated == event.translatedTitle && entry.publisher == event.publisher
+                && entry.source == event.sourceID && entry.disaster == event.disaster ? entry : nil
+        }
+        lock.unlock()
+        if let hit, hit.generation == generation { return hit.facts }
+        var facts = hit?.facts ?? HeadlineFacts(event, matcher: matcher)
+        if hit != nil { facts.topicIDs = matcher.topicIDs(event) }
+        lock.lock()
+        if generation == self.generation {
+            entries[event.id] = Entry(title: event.title, translated: event.translatedTitle, publisher: event.publisher, source: event.sourceID,
+                                      disaster: event.disaster, facts: facts, generation: generation)
+        }
+        lock.unlock()
+        return facts
+    }
+    func retain(_ ids: Set<String>) {
+        lock.lock(); entries = entries.filter { ids.contains($0.key) }; lock.unlock()
+    }
+}
+
 let followRetention: TimeInterval = 72 * 3600
 let majorRetention: TimeInterval = 24 * 3600
 
@@ -417,8 +556,10 @@ let majorRetention: TimeInterval = 24 * 3600
 /// - Other stories appear only when they pass the big-event gate within 24 hours.
 /// - The display headline prefers a primary outlet, then the cluster lead, then a Chinese title, then the first report.
 func followAnalysis(_ result: StoryResult, topics: [FollowTopic], level: MajorLevel = .standard, disasters: [WorldEvent] = [],
-                    filter: NewsFilter = NewsFilter(), now: Date = Date(), joinRows: Bool = true) -> FollowAnalysis {
+                    filter: NewsFilter = NewsFilter(), now: Date = Date(), joinRows: Bool = true, facts cache: HeadlineFactCache? = nil) -> FollowAnalysis {
     let matcher = TopicMatcher(topics)
+    let cache = cache ?? HeadlineFactCache()
+    let generation = cache.begin(topics)
     let topicByID = Dictionary(uniqueKeysWithValues: topics.map { ($0.id, $0) })
     let footballFree = Set(topics.filter(\.hideFootball).map(\.id))
     var rows: [WorldEvent] = []
@@ -428,44 +569,51 @@ func followAnalysis(_ result: StoryResult, topics: [FollowTopic], level: MajorLe
         let first = story.firstDate ?? members.compactMap(\.date).min() ?? story.firstObserved
         let age = now.timeIntervalSince(first)
         guard age <= followRetention else { continue }
-        let factual = members.filter { !isNonEventHeadline($0) && !isSoftNews($0) }
+        var factsOf: [String: HeadlineFacts] = [:]
+        for member in members { factsOf[member.id] = cache.facts(member, generation: generation, matcher: matcher) }
+        func fact(_ event: WorldEvent) -> HeadlineFacts { factsOf[event.id]! }
+        let factual = members.filter { fact($0).factual }
         let multi = story.outlets.count >= 2
         // One outlet alone must report an action, or carry unconfirmed wording that earns the 「据报道」 label.
-        let reports = multi ? factual : factual.filter { isEventHeadline($0) || isRumorHeadline($0) }
+        let reports = multi ? factual : factual.filter { fact($0).action }
         guard !reports.isEmpty else { continue }
-        let news = reports.filter { !isMarketTick($0) }
+        let news = reports.filter { !fact($0).tick }
         let tickOnly = news.isEmpty
         // A topic belongs to the story when at least half of the outlets mention it, or two and a quarter of them do:
         // a couple of stray headlines in a large cluster should not tag the whole story.
         var support: [String: Set<String>] = [:]
         var memberTopics: [String: [String]] = [:]
         for member in members {
-            var ids = matcher.topicIDs(member)
-            if !footballFree.isEmpty, isFootballHeadline(member) { ids.removeAll(where: footballFree.contains) }
+            var ids = fact(member).topicIDs
+            if !footballFree.isEmpty, fact(member).football { ids.removeAll(where: footballFree.contains) }
             memberTopics[member.id] = ids
-            for id in ids { support[id, default: []].insert(storyOutlet(member) ?? member.sourceID) }
+            for id in ids { support[id, default: []].insert(fact(member).outlet ?? member.sourceID) }
         }
         let outletCount = max(1, story.outlets.count)
         let topicIDs = topics.map(\.id).filter { id in
             guard let outlets = support[id], Double(outlets.count) * 2 >= Double(outletCount) || (outlets.count >= 2 && outlets.count * 4 >= outletCount) else { return false }
             return !tickOnly || topicByID[id]?.showTicks == true
         }
-        let primary = Set(members.filter { outletTier($0) == .primary }.compactMap(storyOutlet))
-        let chinese = members.contains { containsHan($0.title) }, foreign = members.contains { !containsHan($0.title) }
+        let primary = Set(members.filter { fact($0).tier == .primary }.compactMap { fact($0).outlet })
+        let chinese = members.contains { fact($0).han }, foreign = members.contains { !fact($0).han }
         let breaking = (story.breakingUntil ?? .distantPast) > now
-        let major = !tickOnly && age <= majorRetention && isMajorStory(outlets: story.outlets.count, chinese: chinese, foreign: foreign, breaking: breaking, primary: primary.count, level: level)
+        // 2.16: a story mostly about a gift, a surprise or a birthday is not a big event, however widely carried.
+        let humanInterest = members.filter { fact($0).humanInterest }.count * 2 >= members.count
+        let major = !tickOnly && !humanInterest && age <= majorRetention && isMajorStory(outlets: story.outlets.count, chinese: chinese, foreign: foreign, breaking: breaking, primary: primary.count, level: level)
         let topical = !topicIDs.isEmpty && (!primary.isEmpty || multi)
         guard topical || major else { continue }
         let candidates = tickOnly ? reports : news
         let display = candidates.min { a, b in
+            if fact(a).terse != fact(b).terse { return !fact(a).terse }
             if topical {
-                let ma = !(memberTopics[a.id] ?? []).isEmpty, mb = !(memberTopics[b.id] ?? []).isEmpty
+                // 2.16: a title about the row's own topic, not just any followed topic (a 耐克 row showed an Nvidia title).
+                let ma = !Set(memberTopics[a.id] ?? []).isDisjoint(with: topicIDs), mb = !Set(memberTopics[b.id] ?? []).isDisjoint(with: topicIDs)
                 if ma != mb { return ma }
             }
-            let ta = outletTier(a), tb = outletTier(b)
+            let ta = fact(a).tier, tb = fact(b).tier
             if ta != tb { return ta < tb }
             if (a.id == story.leadID) != (b.id == story.leadID) { return a.id == story.leadID }
-            let ca = a.translatedTitle != nil || containsHan(a.title), cb = b.translatedTitle != nil || containsHan(b.title)
+            let ca = a.translatedTitle != nil || fact(a).han, cb = b.translatedTitle != nil || fact(b).han
             if ca != cb { return ca }
             let da = a.date ?? .distantFuture, db = b.date ?? .distantFuture
             return da != db ? da < db : a.id < b.id
@@ -480,11 +628,13 @@ func followAnalysis(_ result: StoryResult, topics: [FollowTopic], level: MajorLe
         row.followTopics = topicIDs.isEmpty ? nil : (topical ? topicIDs : nil)
         row.major = major ? true : nil
         row.primaryOutlets = primary.count
-        row.factNote = isRumorHeadline(display) && primary.count < 2 ? "据报道" : nil
+        row.factNote = fact(display).rumor && primary.count < 2 ? "据报道" : nil
         if filter.mode == .personal, newsFilterBlocks(row, filter: filter) { continue }
         rows.append(row)
     }
-    if joinRows { rows = threadedRows(rows, result: result, topics: topics, level: level, now: now) }
+    if joinRows {
+        rows = threadedRows(rows, result: result, topics: topics, level: level, now: now) { cache.facts($0, generation: generation, matcher: matcher) }
+    }
     for event in disasters where isStrongDisaster(event) {
         guard let date = event.date, now.timeIntervalSince(date) <= majorRetention, now.timeIntervalSince(date) >= -3600 else { continue }
         var row = event
@@ -524,8 +674,11 @@ private func topicTerms(_ topic: FollowTopic) -> Set<String> {
 }
 
 /// Joins rows about the same event (see `threadThreshold`). Deterministic; disasters pass through unchanged.
-func threadedRows(_ rows: [WorldEvent], result: StoryResult, topics: [FollowTopic], level: MajorLevel = .standard, now: Date = Date()) -> [WorldEvent] {
+func threadedRows(_ rows: [WorldEvent], result: StoryResult, topics: [FollowTopic], level: MajorLevel = .standard, now: Date = Date(),
+                  facts: ((WorldEvent) -> HeadlineFacts)? = nil) -> [WorldEvent] {
     guard rows.count > 1 else { return rows }
+    let noTopics = TopicMatcher([])   // topic ids are not needed here
+    let fact = facts ?? { HeadlineFacts($0, matcher: noTopics) }
     // Terms come from clustering; a hand-built result (tests) falls back to the same features without name tagging.
     func fallbackTerms(_ event: WorldEvent) -> Set<String> {
         var f = StoryFeatures()
@@ -535,12 +688,18 @@ func threadedRows(_ rows: [WorldEvent], result: StoryResult, topics: [FollowTopi
         return storyTerms(f)
     }
     var termsOf = result.terms
-    var df: [String: Int] = [:]
+    // Clustering already counted every headline's terms; only headlines without terms are added here.
+    var df = result.termDF ?? [:]
+    let counted = result.termDF != nil
     var count = 0
     for event in result.events.values where !event.disaster {
-        if termsOf[event.id] == nil { termsOf[event.id] = fallbackTerms(event) }
-        for term in termsOf[event.id]! { df[term, default: 0] += 1 }
         count += 1
+        if termsOf[event.id] == nil {
+            termsOf[event.id] = fallbackTerms(event)
+            for term in termsOf[event.id]! { df[term, default: 0] += 1 }
+        } else if !counted {
+            for term in termsOf[event.id]! { df[term, default: 0] += 1 }
+        }
     }
     let n = Double(max(count, 1))
     let removed = Dictionary(uniqueKeysWithValues: topics.map { ($0.id, topicTerms($0)) })
@@ -611,7 +770,8 @@ func threadedRows(_ rows: [WorldEvent], result: StoryResult, topics: [FollowTopi
         var seen = Set<String>(), names: [String] = []
         for story in storyList { for name in story.outlets where seen.insert(name).inserted { names.append(name) } }
         let members = storyList.flatMap(\.memberIDs).compactMap { result.events[$0] }.filter { !$0.disaster }
-        let primary = Set(members.filter { outletTier($0) == .primary }.compactMap(storyOutlet))
+        let memberFacts = members.map(fact)
+        let primary = Set(zip(members, memberFacts).filter { $0.1.tier == .primary }.compactMap { $0.1.outlet })
         row.storyID = widest.storyID
         row.threadStoryIDs = group.dropFirst().compactMap(\.storyID) + group.flatMap { $0.threadStoryIDs ?? [] }
         row.storyOutlets = names.count >= 2 ? names : shown.storyOutlets
@@ -621,10 +781,11 @@ func threadedRows(_ rows: [WorldEvent], result: StoryResult, topics: [FollowTopi
         let union = Set(group.flatMap { $0.followTopics ?? [] })
         row.followTopics = union.isEmpty ? nil : topicOrder.filter(union.contains)
         row.primaryOutlets = max(primary.count, group.compactMap(\.primaryOutlets).max() ?? 0)
-        row.factNote = isRumorHeadline(shown) && (row.primaryOutlets ?? 0) < 2 ? "据报道" : nil
+        row.factNote = fact(shown).rumor && (row.primaryOutlets ?? 0) < 2 ? "据报道" : nil
         // Counted together the event may pass the big-event gate that no single story passed.
-        let chinese = members.contains { containsHan($0.title) }, foreign = members.contains { !containsHan($0.title) }
-        let gate = !group.allSatisfy(isMarketTick) && now.timeIntervalSince(first(shown)) <= majorRetention
+        let chinese = memberFacts.contains { $0.han }, foreign = memberFacts.contains { !$0.han }
+        let gate = !group.allSatisfy({ fact($0).tick }) && memberFacts.filter(\.humanInterest).count * 2 < memberFacts.count
+            && now.timeIntervalSince(first(shown)) <= majorRetention
             && isMajorStory(outlets: names.count, chinese: chinese, foreign: foreign, breaking: (row.breakingUntil ?? .distantPast) > now, primary: primary.count, level: level)
         row.major = group.contains { $0.major == true } || gate ? true : nil
         output.append(row)
@@ -690,6 +851,12 @@ func promotedRows(_ rows: [WorldEvent], since: [String: Date], now: Date = Date(
         return da != db ? da > db : a.id < b.id
     }
     return (ordered, since)
+}
+
+/// Whether two sets of stamps differ in anything but the seeding marker, which every run refreshes (2.16: the file is
+/// written only when a stamp was added or expired).
+func promotionStampsDiffer(_ a: [String: Date], _ b: [String: Date]) -> Bool {
+    a.filter { $0.key != promotionSeeded } != b.filter { $0.key != promotionSeeded } || (a[promotionSeeded] == nil) != (b[promotionSeeded] == nil)
 }
 
 /// Reads the promotion stamps saved by 2.11–2.13 inside the notification ledger (alert-ledger.json).

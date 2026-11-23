@@ -643,11 +643,29 @@ func eventTimeLabel(_ event: WorldEvent, now: Date = Date()) -> String? {
     return date.formatted(Date.FormatStyle(locale: Locale(identifier: "zh_CN")).month(.defaultDigits).day())
 }
 
+/// 2.16: parsed dates are remembered by their text. Every check re-reads the same few thousand items, and trying the
+/// formats one by one was the largest cost of a check after the story-index fixes.
+private final class ParsedDates: @unchecked Sendable {
+    private var dates: [String: Date?] = [:]
+    private let lock = NSLock()
+    func date(_ text: String, _ parse: (String) -> Date?) -> Date? {
+        lock.lock()
+        if let known = dates[text] { lock.unlock(); return known }
+        lock.unlock()
+        let date = parse(text)
+        lock.lock(); if dates.count > 20_000 { dates.removeAll() }; dates[text] = .some(date); lock.unlock()
+        return date
+    }
+}
+private let parsedDates = ParsedDates()
+
 func parseDate(_ text: String?) -> Date? {
     guard let text = text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else { return nil }
-    for formatter in isoDateFormatters { if let date = formatter.date(from: text) { return date } }
-    for formatter in feedDateFormatters { if let date = formatter.date(from: text) { return date } }
-    return nil
+    return parsedDates.date(text) { text in
+        for formatter in isoDateFormatters { if let date = formatter.date(from: text) { return date } }
+        for formatter in feedDateFormatters { if let date = formatter.date(from: text) { return date } }
+        return nil
+    }
 }
 
 func decodeHTMLEntities(_ text: String) -> String {

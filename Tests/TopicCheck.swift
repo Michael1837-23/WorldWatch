@@ -359,6 +359,43 @@ func topicChecks() throws {
     copies = updatedStoryIndex(copies, with: [copyA, copyB, otherOutlet], now: now, followed: isFollowed)
     require(copies.count == 2 && copies["topic-spacex-en:x"] != nil && copies["topic-tesla-en:y"] != nil, "几个对象搜到同一篇报道只留一条，优先有译文的；其他媒体的同名报道保留")
 
+    // 2.16: 狄耐克 and 耐克森 are not Nike, and a saved 耐克 takes the new exclusions once.
+    require(ids("狄耐克：控股股东提议回购公司股份").isEmpty && ids("耐克森轮胎宣布在华扩产").isEmpty && ids("耐克第三财季营收下滑") == ["nike"], "狄耐克、耐克森不是耐克")
+    var oldNike = FollowTopic.presets.first { $0.id == "nike" }!; oldNike.excludes = []
+    require(withPresetExcludes([oldNike, topics[0]]).map(\.excludes) == [["狄耐克", "耐克森"], []], "已保存的耐克补上排除词")
+    // A gift story is a Trump row but not a big event; a short title is not the display title.
+    func wide(_ titles: [String], publishers: [String], topics list: [FollowTopic] = topics, facts: HeadlineFactCache? = nil) -> FollowAnalysis {
+        var r = StoryResult()
+        let members = zip(titles, publishers).enumerated().map { item("w-\($0.offset)-\($0.element.0)", $0.element.0, publisher: $0.element.1, minutesAgo: Double(60 + $0.offset), now: now) }
+        for m in members { r.events[m.id] = m }
+        r.stories = [story(members, outlets: publishers, now: now)]
+        return followAnalysis(r, topics: list, now: now, facts: facts)
+    }
+    let outlets6 = ["Reuters", "AP News", "Fox News", "The Hill", "新浪财经", "Military Times"]
+    let gift = wide(["Trump surprises military band with $500,000 gift", "Trump gives military band $500,000 surprise", "Trump surprises Marine band musicians with cash gift",
+                     "Trump, Dana White surprise military musicians with $500K", "特朗普向军乐队赠送50万美元惊喜礼金", "Military band gets surprise $500,000 gift from Trump"], publishers: outlets6)
+    require(gift.rows.count == 1 && gift.rows[0].major == nil && gift.rows[0].followTopics == ["trump"], "礼金、惊喜类不算大事，仍是特朗普的事")
+    let order = wide(["Trump signs order halting chip exports to China", "Trump orders halt to chip exports to China", "Trump halts chip exports to China in new order",
+                      "Trump signs executive order on chip exports", "特朗普签署行政令暂停对华芯片出口", "Trump order stops chip exports to China"], publishers: outlets6)
+    require(order.rows.first?.major == true, "同样规模的硬新闻是大事")
+    let farewell = wide(["深圳，再会！", "Shenzhen bids farewell to APEC leaders as summit closes"], publishers: ["中国日报网", "Reuters"])
+    require(farewell.rows.first?.displayTitle.hasPrefix("Shenzhen bids farewell") == true || farewell.rows.first?.title.hasPrefix("Shenzhen bids farewell") == true, "太短的标题不做展示标题")
+    let mixed = wide(["Nike opens new flagship store in Shanghai", "Nike opens Shanghai flagship store", "Nike flagship store opens in Shanghai", "Nvidia unveils new AI chip at GTC"],
+                     publishers: ["Marathon Handbook", "Gear Patrol", "Footwear News", "Reuters"])
+    require(mixed.rows.first?.followTopics == ["nike"] && mixed.rows.first?.title.hasPrefix("Nike") == true, "展示标题提到这一行自己的对象")
+    require(isMarketTick(item("tk1", "Here’s How Many Shares of Nike You Need for $20,000 in Yearly Dividends", now: now))
+            && isMarketTick(item("tk2", "3 Warren Buffett Rules That Make Nvidia Stock a Buy at Today's Price", now: now)), "荐股文章算行情")
+    // The fact cache gives the same rows as a fresh pass, and a new topic list re-matches topics.
+    let facts = HeadlineFactCache()
+    let first = wide(["耐克第三财季营收下滑", "Nike third-quarter revenue falls"], publishers: ["新浪财经", "Reuters"], facts: facts)
+    let again = wide(["耐克第三财季营收下滑", "Nike third-quarter revenue falls"], publishers: ["新浪财经", "Reuters"], facts: facts)
+    let withoutNike = wide(["耐克第三财季营收下滑", "Nike third-quarter revenue falls"], publishers: ["新浪财经", "Reuters"], topics: topics.filter { $0.id != "nike" }, facts: facts)
+    require(first.rows.map(\.id) == again.rows.map(\.id) && first.rows.first?.followTopics == ["nike"] && withoutNike.rows.isEmpty, "判定缓存与重新计算一致，换对象清单后重新匹配")
+    let stamp = Date(timeIntervalSince1970: 1_794_000_000)
+    require(!promotionStampsDiffer(["a": stamp, "_seeded": stamp], ["a": stamp, "_seeded": stamp.addingTimeInterval(60)])
+            && promotionStampsDiffer(["a": stamp, "_seeded": stamp], ["a": stamp, "b": stamp, "_seeded": stamp]) && promotionStampsDiffer([:], ["_seeded": stamp]),
+            "大事时间只在增减时写盘")
+
     print("PASS: 关注对象匹配（别名、大写缩写、共现、繁简、北京时间）、自定义搜索词、搜索源与新浪来源、媒体分档、行情与传闻、软新闻、新浪解析、关注列表入选与排序、大事门槛、屏蔽词、组件退回、大事排序、同一事件合并、对象历史与对象页、事件页分栏、关注名额与重复收录")
 }
 

@@ -136,6 +136,12 @@ func storyChecks() throws {
     let disaster = WorldEvent(id: "q", sourceID: "usgs", title: "显著地震 M7.4", url: URL(string: "https://example.com/q")!, date: now, timeKind: "发生", disaster: true, severity: "显著地震", magnitude: 7.4)
     require(isBreaking(decoratedEvents([disaster], with: nil, now: now)[0], now: now) && storyOutlet(disaster) == nil, "7 级以上地震为突发且不计媒体")
 
+    // 2.16: the faster clustering gives the same stories with or without the feature cache; framing phrases are stripped.
+    // (The name-only anchor rule needs a full index's word frequencies to show; it was checked on the live index instead.)
+    require(buildStories(entries, now: now, cache: StoryFeatureCache()).stories == result.stories, "有无特征缓存聚类结果相同")
+    require(stripStoryBoilerplate("The latest from Trump's press conference") == "Trump's press conference"
+            && stripStoryBoilerplate("关于 iPhone 20 Pro 的最新消息") == "关于 iPhone 20 Pro", "去掉 the latest 与「的最新消息」")
+
     // Index maintenance.
     var index = updatedStoryIndex([:], with: quake.map(\.event), now: now)
     let firstSeen = index["a"]!.observedAt

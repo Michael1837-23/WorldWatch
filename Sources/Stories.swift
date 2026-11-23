@@ -17,25 +17,51 @@ let storyAgePenalty = 0.10
 /// Without a shared rare country or name, wording alone must be much closer: generic phrases
 /// ("rising costs", "in talks to buy") otherwise chain unrelated stories across outlets.
 let storyUnanchoredThreshold = 0.40
+/// 2.16: wording overlap, without the shared name's own words, that a name-only anchor still needs.
+let storyNameLexicalFloor = 0.06
 
 // MARK: - Outlets
+
+/// Small memo for pure lookups that clustering repeats for every headline on every recompute (2.16).
+final class StoryMemo<Value>: @unchecked Sendable {
+    private var values: [String: Value] = [:]
+    private let lock = NSLock()
+    func value(_ key: String, _ make: () -> Value) -> Value {
+        lock.lock()
+        if let known = values[key] { lock.unlock(); return known }
+        lock.unlock()
+        let value = make()
+        lock.lock(); if values.count > 20_000 { values.removeAll() }; values[key] = value; lock.unlock()
+        return value
+    }
+}
+
+private let publisherOutlets = StoryMemo<String>()
 
 /// Feeds of one newsroom count once; aggregator items count as their publisher. Disaster feeds have no outlet.
 func storyOutlet(_ event: WorldEvent) -> String? {
     if event.disaster { return nil }
-    if let publisher = event.publisher?.trimmingCharacters(in: .whitespaces), !publisher.isEmpty {
-        let name = publisher.lowercased()
-        let known: [(String, [String])] = [
-            ("bbc", ["bbc"]), ("guardian", ["guardian", "卫报"]), ("cns", ["中国新闻网", "中新网", "chinanews"]),
-            ("nyt", ["new york times", "纽约时报"]), ("aljazeera", ["al jazeera", "半岛"]), ("dw", ["deutsche welle", "德国之声"]),
-            ("france24", ["france 24", "france24"]), ("npr", ["npr"]), ("cnbc", ["cnbc"]), ("techcrunch", ["techcrunch"]),
-            ("variety", ["variety"]), ("cna", ["中央社", "中央通讯社", "中央通訊社"]), ("un", ["un news", "联合国新闻"]), ("defense", ["defense news"])
-        ]
-        if name == "dw" { return "dw" }
-        return known.first { $0.1.contains(where: name.contains) }?.0 ?? "pub:" + name
+    if let raw = event.publisher {
+        let outlet = publisherOutlets.value(raw) { publisherOutlet(raw) }
+        if !outlet.isEmpty { return outlet }
     }
     for prefix in ["bbc", "guardian", "cns"] where event.sourceID.hasPrefix(prefix) { return prefix }
     return event.sourceID
+}
+
+/// The outlet a publisher name counts as, or "" for a blank name.
+private func publisherOutlet(_ raw: String) -> String {
+    let publisher = raw.trimmingCharacters(in: .whitespaces)
+    guard !publisher.isEmpty else { return "" }
+    let name = publisher.lowercased()
+    let known: [(String, [String])] = [
+        ("bbc", ["bbc"]), ("guardian", ["guardian", "卫报"]), ("cns", ["中国新闻网", "中新网", "chinanews"]),
+        ("nyt", ["new york times", "纽约时报"]), ("aljazeera", ["al jazeera", "半岛"]), ("dw", ["deutsche welle", "德国之声"]),
+        ("france24", ["france 24", "france24"]), ("npr", ["npr"]), ("cnbc", ["cnbc"]), ("techcrunch", ["techcrunch"]),
+        ("variety", ["variety"]), ("cna", ["中央社", "中央通讯社", "中央通訊社"]), ("un", ["un news", "联合国新闻"]), ("defense", ["defense news"])
+    ]
+    if name == "dw" { return "dw" }
+    return known.first { $0.1.contains(where: name.contains) }?.0 ?? "pub:" + name
 }
 
 private let outletNames = ["bbc": "BBC", "guardian": "卫报", "cns": "中新网", "nyt": "纽约时报", "aljazeera": "半岛电视台", "dw": "德国之声",
@@ -46,8 +72,10 @@ func outletDisplayName(_ key: String, sample: WorldEvent) -> String {
     outletNames[key] ?? sample.publisher ?? sample.sourceName
 }
 
+private let chineseSources = StoryMemo<Bool>()
+
 func isChineseSource(_ sourceID: String) -> Bool {
-    sourceID == "bbc-zh" || sourceID.hasPrefix("cns-") || NewsSource.find(sourceID)?.language == "zh"
+    chineseSources.value(sourceID) { sourceID == "bbc-zh" || sourceID.hasPrefix("cns-") || NewsSource.find(sourceID)?.language == "zh" }
 }
 
 // MARK: - Features (ported from Tools/cluster-eval/main.swift; keep in sync with the evaluation)
@@ -87,6 +115,11 @@ struct StoryGazetteer: @unchecked Sendable {
     static let shared = StoryGazetteer()
     private var ascii: [(code: String, regex: NSRegularExpression)] = []
     private var cjk: [(code: String, names: [String])] = []
+    // 2.16 prefilters (the full checks still decide; these only skip checks that cannot match).
+    // A name can only match where its first run of ASCII letters is a whole letter run of the text.
+    private var asciiByFirstRun: [String: [Int]] = [:]
+    // A non-ASCII name can only be found in a text whose NFC form has the first scalar of the name's NFC form.
+    private var cjkFirstScalars: [[UInt32]] = []
     private init() {
         var names: [String: Set<String>] = [:]
         let en = Locale(identifier: "en"), hans = Locale(identifier: "zh-Hans"), hant = Locale(identifier: "zh-Hant")
@@ -110,16 +143,39 @@ struct StoryGazetteer: @unchecked Sendable {
                     if name.count <= 4, name == name.uppercased() { return "(?<![A-Za-z])" + escaped + "(?![A-Za-z])" }
                     return "(?i:(?<![A-Za-z])" + escaped + "(?![A-Za-z]))"
                 }
-                if let regex = try? NSRegularExpression(pattern: patterns.joined(separator: "|")) { ascii.append((code, regex)) }
+                if let regex = try? NSRegularExpression(pattern: patterns.joined(separator: "|")) {
+                    for name in asciiNames { asciiByFirstRun[Self.letterRuns(name).first ?? "", default: []].append(ascii.count) }
+                    ascii.append((code, regex))
+                }
             }
-            if !cjkNames.isEmpty { cjk.append((code, cjkNames)) }
+            if !cjkNames.isEmpty {
+                cjk.append((code, cjkNames))
+                cjkFirstScalars.append(cjkNames.map { $0.precomposedStringWithCanonicalMapping.unicodeScalars.first?.value ?? 0 })
+            }
         }
+    }
+    /// Lower-cased runs of ASCII letters.
+    private static func letterRuns(_ text: String) -> [String] {
+        text.unicodeScalars.split { !(($0.value >= 65 && $0.value <= 90) || ($0.value >= 97 && $0.value <= 122)) }.map { String(String.UnicodeScalarView($0)).lowercased() }
+    }
+    /// Characters that case-insensitive matching can equate with ASCII letters (İ, ſ, K, ẞ, ﬀ–ﬆ and the like):
+    /// texts with any of them get every ASCII check.
+    private static func foldsToASCII(_ scalar: Unicode.Scalar) -> Bool {
+        [0x130, 0x131, 0x17F, 0x1F0, 0x212A, 0x1E9E].contains(scalar.value) || (0x1E96...0x1E9A).contains(scalar.value) || (0xFB00...0xFB06).contains(scalar.value)
     }
     func countries(in text: String) -> Set<String> {
         var found = Set<String>()
         let range = NSRange(text.startIndex..., in: text)
-        for (code, regex) in ascii where regex.firstMatch(in: text, range: range) != nil { found.insert(code) }
-        for (code, names) in cjk where names.contains(where: text.contains) { found.insert(code) }
+        let asciiCandidates: [Int]
+        if text.unicodeScalars.contains(where: Self.foldsToASCII) { asciiCandidates = Array(ascii.indices) }
+        else { asciiCandidates = Set((Self.letterRuns(text) + [""]).flatMap { asciiByFirstRun[$0] ?? [] }).sorted() }   // "": names without letters
+        for i in asciiCandidates where ascii[i].regex.firstMatch(in: text, range: range) != nil { found.insert(ascii[i].code) }
+        if !text.unicodeScalars.allSatisfy(\.isASCII) {
+            let scalars = Set(text.precomposedStringWithCanonicalMapping.unicodeScalars.map(\.value))
+            for (i, (code, names)) in cjk.enumerated() where names.indices.contains(where: { scalars.contains(cjkFirstScalars[i][$0]) && text.contains(names[$0]) }) {
+                found.insert(code)
+            }
+        }
         // 印度 is a substring of 印度尼西亚.
         if found.contains("ID"), !text.contains("India"), text.contains("印度尼西亚"), !text.replacingOccurrences(of: "印度尼西亚", with: "").contains("印度") { found.remove("IN") }
         return found
@@ -132,7 +188,11 @@ private let storyStopwords: Set<String> = ["the", "a", "an", "of", "to", "in", "
 private let storyBoilerplate: [NSRegularExpression] = [
     #"^[^丨｜|]{2,24}[丨｜|]"#, #"^（[^）]{2,20}）"#, #"^【[^】]{2,20}】"#, #"^(通讯|快讯|独家|视频|直播)[：:]"#,
     #"(?i)\s*[-–—]\s*(as it happened|live|the latest)$"#, #"(?i)^(watch|live|explainer|analysis|opinion)\s*:\s*"#,
-    #"(?i)\s*[-–—|]\s*stateside with .*$"#, #"(?i)\breview\s*[-–—]"#
+    #"(?i)\s*[-–—|]\s*stateside with .*$"#, #"(?i)\breview\s*[-–—]"#,
+    // 2.16: "the latest from…", "live updates" and 「…的最新消息」 frame any story; shared, they joined a Trump press
+    // conference with an iPhone rumour.
+    #"(?i)^\s*(?:the\s+)?latest(?:\s+(?:news|updates?))?\s*(?:on|from|about|in|[:：])?\s+"#, #"(?i)\blive(?:\s+news)?\s+updates?\b\s*[:：]?"#,
+    #"(?i)\bwhat (?:we|you) know\b"#, #"(?:的)?最新(?:消息|进展|动态|情况)"#, #"实时更新[：:]?"#
 ].map { try! NSRegularExpression(pattern: $0) }
 
 func stripStoryBoilerplate(_ title: String) -> String {
@@ -165,21 +225,32 @@ func storyWords(_ text: String) -> Set<String> {
     return words
 }
 
-func storyNames(_ text: String, _ language: NLLanguage) -> Set<String> {
-    let tagger = NLTagger(tagSchemes: [.nameType])
-    tagger.string = text
-    tagger.setLanguage(language, range: text.startIndex..<text.endIndex)
-    var names = Set<String>()
-    tagger.enumerateTags(in: text.startIndex..<text.endIndex, unit: .word, scheme: .nameType, options: [.omitPunctuation, .omitWhitespace, .joinNames]) { tag, range in
-        if let tag, [.personalName, .organizationName, .placeName].contains(tag) {
+/// One name tagger, reused under a lock (2.16). A new NLTagger for every headline made a cold build of a full
+/// 10 000-headline index take about half a minute; Chinese text is now also tagged once for both kinds of names.
+final class StoryNameTagger: @unchecked Sendable {
+    static let shared = StoryNameTagger()
+    private let tagger = NLTagger(tagSchemes: [.nameType])
+    private let lock = NSLock()
+    /// Person, organisation and place names, lower-cased and without a trailing 's (`names`),
+    /// and person names as written (`people`).
+    func names(in text: String, _ language: NLLanguage) -> (names: Set<String>, people: Set<String>) {
+        lock.lock(); defer { lock.unlock() }
+        tagger.string = text
+        tagger.setLanguage(language, range: text.startIndex..<text.endIndex)
+        var names = Set<String>(), people = Set<String>()
+        tagger.enumerateTags(in: text.startIndex..<text.endIndex, unit: .word, scheme: .nameType, options: [.omitPunctuation, .omitWhitespace, .joinNames]) { tag, range in
+            guard let tag, [.personalName, .organizationName, .placeName].contains(tag) else { return true }
             var name = String(text[range]).lowercased()
             if name.hasSuffix("'s") || name.hasSuffix("’s") { name.removeLast(2) }
             if name.count >= 2 { names.insert(name) }
+            if tag == .personalName, text[range].count >= 2 { people.insert(String(text[range])) }
+            return true
         }
-        return true
+        return (names, people)
     }
-    return names
 }
+
+func storyNames(_ text: String, _ language: NLLanguage) -> Set<String> { StoryNameTagger.shared.names(in: text, language).names }
 
 struct StoryFeatures: Sendable {
     var grams: Set<String> = []
@@ -187,6 +258,7 @@ struct StoryFeatures: Sendable {
     var countries: Set<String> = []
     var names: Set<String> = []
     var personNames: Set<String> = []   // personal names found in the Chinese text, for the "飙升" line
+    var terms: Set<String> = []         // grams and words as clustering terms (`storyTerms`), kept with the features
 }
 
 /// One headline in the 72-hour index. `english` is Apple's back-translation of a Chinese-language title.
@@ -202,26 +274,16 @@ func storyFeatures(_ entry: StoryEntry) -> StoryFeatures {
     var f = StoryFeatures()
     let zh = entry.chineseText ?? entry.event.title
     f.countries = StoryGazetteer.shared.countries(in: entry.event.title).union(StoryGazetteer.shared.countries(in: zh))
-    f.names = storyNames(zh, .simplifiedChinese)
-    f.personNames = personNames(zh)
+    let chinese = StoryNameTagger.shared.names(in: zh, .simplifiedChinese)
+    f.names = chinese.names
+    f.personNames = chinese.people
     f.grams = storyBigrams(stripStoryBoilerplate(zh))
     if let english = entry.englishText {
         f.names.formUnion(storyNames(english, .english))
         f.words = storyWords(stripStoryBoilerplate(english))
     }
+    f.terms = storyTerms(f)
     return f
-}
-
-private func personNames(_ text: String) -> Set<String> {
-    let tagger = NLTagger(tagSchemes: [.nameType])
-    tagger.string = text
-    tagger.setLanguage(.simplifiedChinese, range: text.startIndex..<text.endIndex)
-    var names = Set<String>()
-    tagger.enumerateTags(in: text.startIndex..<text.endIndex, unit: .word, scheme: .nameType, options: [.omitPunctuation, .omitWhitespace, .joinNames]) { tag, range in
-        if tag == .personalName, text[range].count >= 2 { names.insert(String(text[range])) }
-        return true
-    }
-    return names
 }
 
 /// Features are cached per id and text, so re-clustering every refresh only tags new or re-translated headlines.
@@ -262,6 +324,7 @@ struct StoryResult: Sendable {
     var surging: [String] = []              // up to five rising country / person names
     var events: [String: WorldEvent] = [:]  // every indexed headline, for member lists and story leads
     var terms: [String: Set<String>] = [:]  // headline id -> its bigrams ("z…") and English words ("e…"), for joining rows
+    var termDF: [String: Int]? = nil        // how many headlines have each term (nil for a hand-built result)
     func story(for eventID: String) -> NewsStory? { storyOf[eventID].map { stories[$0] } }
 }
 
@@ -283,7 +346,8 @@ private func idf<T: Hashable>(_ sets: [Set<T>]) -> [T: Double] {
     return df.mapValues { log(n / Double($0)) }
 }
 
-private func dateOnlySource(_ sourceID: String) -> Bool { NewsSource.find(sourceID)?.dateOnly ?? false }
+private let dateOnlySources = StoryMemo<Bool>()
+private func dateOnlySource(_ sourceID: String) -> Bool { dateOnlySources.value(sourceID) { NewsSource.find(sourceID)?.dateOnly ?? false } }
 
 /// Groups the index into stories. Pure and deterministic: same entries and `now` give the same result.
 func buildStories(_ entries: [StoryEntry], now: Date = Date(), cache: StoryFeatureCache? = nil) -> StoryResult {
@@ -303,58 +367,111 @@ func buildStories(_ entries: [StoryEntry], now: Date = Date(), cache: StoryFeatu
     }
     // IDF counts every headline (duplicates included), as the evaluation did.
     let itemFeatures = items.map { cache?.features($0) ?? storyFeatures($0) }
-    for (i, entry) in items.enumerated() { result.terms[entry.event.id] = storyTerms(itemFeatures[i]) }
-    let features = units.map { itemFeatures[$0[0]] }
-    let gramIDF = idf(itemFeatures.map(\.grams)), wordIDF = idf(itemFeatures.map(\.words))
-    let countryIDF = idf(itemFeatures.map(\.countries)), nameIDF = idf(itemFeatures.map(\.names))
-    let vectors: [[String: Double]] = features.map { f in
-        var v: [String: Double] = [:]
-        for g in f.grams { v["z" + g] = gramIDF[g] ?? 0 }
-        for w in f.words { v["e" + w] = wordIDF[w] ?? 0 }
-        let norm = sqrt(v.keys.sorted().reduce(0) { $0 + v[$1]! * v[$1]! })
-        return norm > 0 ? v.mapValues { $0 / norm } : v
+    var df: [String: Int] = [:]
+    for (i, entry) in items.enumerated() {
+        let terms = itemFeatures[i].terms
+        result.terms[entry.event.id] = terms
+        for term in terms { df[term, default: 0] += 1 }
     }
-    func unitDate(_ u: Int) -> Date? { units[u].compactMap { items[$0].event.date }.min() }
+    result.termDF = df
+    let n = Double(items.count)
+    let features = units.map { itemFeatures[$0[0]] }
+    let countryIDF = idf(itemFeatures.map(\.countries)), nameIDF = idf(itemFeatures.map(\.names))
+    // 2.16: terms, countries and names are numbered once per build. Term numbers follow String order, so every sum
+    // below adds the same values in the same order as the String-keyed version did, and the result is identical.
+    var vocabulary = Set<String>()
+    for f in features { vocabulary.formUnion(f.terms) }
+    let termList = vocabulary.sorted()
+    var termID: [String: Int32] = [:]
+    termID.reserveCapacity(termList.count)
+    for (id, term) in termList.enumerated() { termID[term] = Int32(id) }
+    let termIDF = termList.map { log(n / Double(df[$0] ?? 1)) }
+    struct Vector { var ids: [Int32]; var weights: [Double] }   // ascending ids
+    let vectors: [Vector] = features.map { f in
+        let ids = f.terms.map { termID[$0]! }.sorted()
+        let raw = ids.map { termIDF[Int($0)] }
+        let norm = sqrt(raw.reduce(0) { $0 + $1 * $1 })
+        return Vector(ids: ids, weights: norm > 0 ? raw.map { $0 / norm } : raw)
+    }
+    var anchorID: [String: Int] = [:], anchorValue: [String] = []
+    var nameTerms: [Int: [Int32]] = [:]   // a name anchor's own words and bigrams as term ids, worked out when first needed
+    func anchors(_ values: Set<String>, prefix: String) -> Set<Int> {
+        Set(values.map { value in
+            let key = prefix + value
+            if let id = anchorID[key] { return id }
+            anchorID[key] = anchorValue.count
+            anchorValue.append(value)
+            return anchorValue.count - 1
+        })
+    }
+    func termsOfName(_ id: Int) -> [Int32] {
+        if let known = nameTerms[id] { return known }
+        let value = anchorValue[id]
+        let terms = nameTermMemo.value(value) { storyWords(value).map { "e" + $0 } + storyBigrams(value).map { "z" + $0 } }.compactMap { termID[$0] }
+        nameTerms[id] = terms
+        return terms
+    }
+    let unitDates = units.map { $0.compactMap { items[$0].event.date }.min() }
     let order = units.indices.sorted {
-        let a = unitDate($0) ?? .distantFuture, b = unitDate($1) ?? .distantFuture
+        let a = unitDates[$0] ?? .distantFuture, b = unitDates[$1] ?? .distantFuture
         return a != b ? a < b : items[units[$0][0]].event.id < items[units[$1][0]].event.id
     }
-    struct Cluster { var centroid: [String: Double] = [:]; var normSq = 0.0; var countries = Set<String>(); var names = Set<String>(); var last = Date.distantPast; var units: [Int] = [] }
+    struct Cluster { var centroid: [Int32: Double] = [:]; var normSq = 0.0; var countries = Set<Int>(); var names = Set<Int>(); var last = Date.distantPast; var units: [Int] = [] }
     var clusters: [Cluster] = []
-    var postings: [String: [Int]] = [:]
+    var postings = [[Int]](repeating: [], count: termList.count)
+    // Dot products with every cluster sharing a term, accumulated through the postings (`dots`, valid where `stamp` is u).
+    var dots: [Double] = [], stamp: [Int] = [], touched: [Int] = [], reachable: [Int] = []
     for u in order {
-        let v = vectors[u], keys = v.keys.sorted()
-        let date = unitDate(u) ?? now
-        let countries = features[u].countries.filter { (countryIDF[$0] ?? 0) >= 2.0 }
-        let names = features[u].names.filter { (nameIDF[$0] ?? 0) >= 2.5 }
-        var candidates = Set<Int>()
-        for k in keys { candidates.formUnion(postings[k] ?? []) }
+        let v = vectors[u]
+        let date = unitDates[u] ?? now
+        let countries = anchors(features[u].countries.filter { (countryIDF[$0] ?? 0) >= 2.0 }, prefix: "c")
+        let names = anchors(features[u].names.filter { (nameIDF[$0] ?? 0) >= 2.5 }, prefix: "n")
+        touched.removeAll(keepingCapacity: true)
+        for (j, k) in v.ids.enumerated() {
+            let w = v.weights[j]
+            for c in postings[Int(k)] {
+                if stamp[c] != u { stamp[c] = u; dots[c] = 0; touched.append(c) }
+                dots[c] += w * clusters[c].centroid[k]!
+            }
+        }
+        // Only clusters that could reach the threshold even with the anchor bonus can be chosen: a cluster below it can
+        // only be "best" when every candidate is below it, and then the headline starts a new story either way.
+        reachable.removeAll(keepingCapacity: true)
+        for c in touched where clusters[c].normSq > 0 && dots[c] / sqrt(clusters[c].normSq) + storyAnchorBonus >= storyThreshold { reachable.append(c) }
+        reachable.sort()
         var best = -1, bestScore = -Double.infinity, bestDot = 0.0
-        for c in candidates.sorted() {
-            let cluster = clusters[c]
-            guard cluster.normSq > 0 else { continue }
-            var dot = 0.0
-            for k in keys { if let y = cluster.centroid[k] { dot += v[k]! * y } }
-            var score = dot / sqrt(cluster.normSq)
-            let anchored = !countries.isDisjoint(with: cluster.countries) || !names.isDisjoint(with: cluster.names)
+        for c in reachable {
+            guard clusters[c].normSq > 0 else { continue }
+            let dot = dots[c]
+            var score = dot / sqrt(clusters[c].normSq)
+            var anchored = !countries.isDisjoint(with: clusters[c].countries) || !names.isDisjoint(with: clusters[c].names)
+            // 2.16: a shared name alone is no anchor when, without the name's own words, the wording hardly overlaps
+            // ("Oregon" joined Oregon football features with Oregon suing OpenAI). Checked only where it can change the
+            // outcome: with the bonus the cluster would pass the threshold and beat the best so far.
+            let old = date.timeIntervalSince(clusters[c].last) > 36 * 3600
+            let bonused = (score + storyAnchorBonus) - (old ? storyAgePenalty : 0)
+            if anchored, score < storyUnanchoredThreshold, bonused >= storyThreshold, bonused > bestScore, countries.isDisjoint(with: clusters[c].countries) {
+                let own = Set(names.intersection(clusters[c].names).flatMap(termsOfName))
+                var named = 0.0
+                for (j, k) in v.ids.enumerated() where own.contains(k) { named += v.weights[j] * (clusters[c].centroid[k] ?? 0) }
+                if (dot - named) / sqrt(clusters[c].normSq) < storyNameLexicalFloor { anchored = false }
+            }
             if anchored { score += storyAnchorBonus }
-            if date.timeIntervalSince(cluster.last) > 36 * 3600 { score -= storyAgePenalty }
+            if old { score -= storyAgePenalty }
             if !anchored, score < storyUnanchoredThreshold { continue }
             if score > bestScore { bestScore = score; best = c; bestDot = dot }
         }
         let target: Int
         if best >= 0, bestScore >= storyThreshold { target = best }
-        else { target = clusters.count; clusters.append(Cluster()); bestDot = 0 }
-        var cluster = clusters[target]
-        let selfSq = keys.reduce(0) { $0 + v[$1]! * v[$1]! }
-        cluster.normSq += 2 * bestDot + selfSq
-        for k in keys {
-            if cluster.centroid[k] == nil { postings[k, default: []].append(target) }
-            cluster.centroid[k, default: 0] += v[k]!
+        else { target = clusters.count; clusters.append(Cluster()); dots.append(0); stamp.append(-1); bestDot = 0 }
+        let selfSq = v.weights.reduce(0) { $0 + $1 * $1 }
+        clusters[target].normSq += 2 * bestDot + selfSq
+        for (j, k) in v.ids.enumerated() {
+            if clusters[target].centroid[k] == nil { postings[Int(k)].append(target) }
+            clusters[target].centroid[k, default: 0] += v.weights[j]
         }
-        cluster.countries.formUnion(countries); cluster.names.formUnion(names)
-        cluster.last = max(cluster.last, date); cluster.units.append(u)
-        clusters[target] = cluster
+        clusters[target].countries.formUnion(countries); clusters[target].names.formUnion(names)
+        clusters[target].last = max(clusters[target].last, date); clusters[target].units.append(u)
     }
     // Stories: outlets, heat, breaking, lead.
     var stories: [NewsStory] = []
@@ -381,7 +498,8 @@ func buildStories(_ entries: [StoryEntry], now: Date = Date(), cache: StoryFeatu
         let norm = sqrt(cluster.normSq)
         func closeness(_ u: Int) -> Double {
             guard norm > 0 else { return 0 }
-            return vectors[u].keys.sorted().reduce(0) { $0 + vectors[u][$1]! * (cluster.centroid[$1] ?? 0) } / norm
+            let v = vectors[u]
+            return v.ids.indices.reduce(0) { $0 + v.weights[$1] * (cluster.centroid[v.ids[$1]] ?? 0) } / norm
         }
         let ranked = cluster.units.map { ($0, closeness($0)) }.sorted { $0.1 != $1.1 ? $0.1 > $1.1 : items[units[$0.0][0]].event.id < items[units[$1.0][0]].event.id }
         var lead = ranked[0].0
@@ -435,6 +553,12 @@ private func surgingNames(_ items: [StoryEntry], unitOf: [Int], features: [Story
 
 // MARK: - Index maintenance
 
+/// 2.16: a name anchor's own words and bigrams, remembered across recomputes.
+private let nameTermMemo = StoryMemo<[String]>()
+
+/// 2.16: the folded title of each indexed headline, remembered (the traditional→simplified transform is slow).
+private let copyTitleKeys = StoryMemo<String>()
+
 /// Adds or refreshes headlines; keeps first-seen times, drops anything older than 72 hours and caps the size.
 /// `followed` marks headlines that count against the separate followed-topic allowance.
 func updatedStoryIndex(_ index: [String: StoryEntry], with events: [WorldEvent], now: Date = Date(), followed: (WorldEvent) -> Bool = { _ in false }) -> [String: StoryEntry] {
@@ -453,7 +577,8 @@ func updatedStoryIndex(_ index: [String: StoryEntry], with events: [WorldEvent],
     // same title and publisher is the same outlet, so clustering and outlet counts do not change.
     var copies: [String: StoryEntry] = [:]
     for entry in result.values where entry.event.sourceID.hasPrefix("topic-") {
-        let key = topicMatchText(entry.event.title) + "\u{1}" + (entry.event.publisher ?? "")
+        let title = entry.event.title
+        let key = copyTitleKeys.value(title) { topicMatchText(title) } + "\u{1}" + (entry.event.publisher ?? "")
         if let kept = copies[key] {
             let entryTranslated = entry.event.translatedTitle != nil, keptTranslated = kept.event.translatedTitle != nil
             let better = entryTranslated != keptTranslated ? entryTranslated : entry.event.id < kept.event.id

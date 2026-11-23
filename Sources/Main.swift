@@ -95,7 +95,18 @@ struct CachedFeed: Codable {
     }
     private var storyIndex: [String: StoryEntry] = [:]
     private let storyCache = StoryFeatureCache()
+    private let headlineFacts = HeadlineFactCache()
     private var storyTask: Task<Void, Never>?
+    // 2.16: recompute and save less often. While the app is not in use a recompute waits until three minutes after the
+    // previous one; the index is written at most every five minutes and when the app quits or the Mac sleeps.
+    /// True while one of the app's windows is in use (the app is active).
+    var appInUse = false { didSet { if appInUse && !oldValue && Date().timeIntervalSince(storyBuiltAt) > 30 { scheduleStories(delay: 0, force: true) } } }
+    private let storyBackgroundInterval: TimeInterval = 180
+    private var storyBuiltAt = Date.distantPast
+    private var storyComputing = false
+    private var storyPending: Bool? = nil        // a change arrived during a recompute; true when it asked to run at once
+    private var indexSavedAt = Date.distantPast
+    private var majorSinceSaved: [String: Date]? = nil
     private var backTranslating = false
     private let storyIndexURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("WorldWatch/story-index.json")
     var healthyCount: Int { enabledSources.filter { errors[$0.id] == nil && feeds[$0.id] != nil }.count }
@@ -164,6 +175,10 @@ struct CachedFeed: Codable {
             list = withPresetFootballFilter(list)
             UserDefaults.standard.set(true, forKey: "footballFilterV2151")
         }
+        if !UserDefaults.standard.bool(forKey: "presetExcludesV216") {
+            list = withPresetExcludes(list)
+            UserDefaults.standard.set(true, forKey: "presetExcludesV216")
+        }
         if list != saved { FollowTopic.selected = list }
         topics = list
         topicMatcher = TopicMatcher(list)
@@ -171,7 +186,7 @@ struct CachedFeed: Codable {
     /// 2.14: no more notifications. The big-event stamps move out of the old notification ledger, which is deleted
     /// together with the notification settings.
     private func loadMajorSince() {
-        if let data = try? Data(contentsOf: majorSinceURL), let since = try? JSONDecoder().decode([String: Date].self, from: data) { majorSince = since; return }
+        if let data = try? Data(contentsOf: majorSinceURL), let since = try? JSONDecoder().decode([String: Date].self, from: data) { majorSince = since; majorSinceSaved = since; return }
         let legacy = majorSinceURL.deletingLastPathComponent().appendingPathComponent("alert-ledger.json")
         if let data = try? Data(contentsOf: legacy), let ledger = try? JSONDecoder().decode(LegacyAlertLedger.self, from: data) { majorSince = ledger.majorSince ?? [:] }
         try? FileManager.default.removeItem(at: legacy)
@@ -180,9 +195,9 @@ struct CachedFeed: Codable {
     /// The followed view from the current stories, off the main thread; used when topics or the gate change.
     func refollow() {
         guard let stories else { return }
-        let topics = self.topics, level = majorLevel, filter = newsFilter, disasters = rawEvents.filter(\.disaster)
+        let topics = self.topics, level = majorLevel, filter = newsFilter, disasters = rawEvents.filter(\.disaster), facts = headlineFacts
         Task {
-            let analysis = await Task.detached(priority: .userInitiated) { followAnalysis(stories, topics: topics, level: level, disasters: disasters, filter: filter) }.value
+            let analysis = await Task.detached(priority: .userInitiated) { followAnalysis(stories, topics: topics, level: level, disasters: disasters, filter: filter, facts: facts) }.value
             follow = analysis
             followUpdated()
             publishWidgetSnapshot(forceReload: true)
@@ -194,10 +209,13 @@ struct CachedFeed: Codable {
         let promoted = promotedRows(follow.rows, since: majorSince)
         majorSince = promoted.since
         follow.rows = promoted.rows
-        do {
-            try FileManager.default.createDirectory(at: majorSinceURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try JSONEncoder().encode(majorSince).write(to: majorSinceURL, options: .atomic)
-        } catch { storyLog.error("大事时间保存失败：\(error.localizedDescription, privacy: .public)") }
+        if majorSinceSaved.map({ promotionStampsDiffer($0, majorSince) }) ?? true {
+            do {
+                try FileManager.default.createDirectory(at: majorSinceURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try JSONEncoder().encode(majorSince).write(to: majorSinceURL, options: .atomic)
+                majorSinceSaved = majorSince
+            } catch { storyLog.error("大事时间保存失败：\(error.localizedDescription, privacy: .public)") }
+        }
         let indexed = stories?.events
         topicHistory = mergedTopicHistory(topicHistory, rows: follow.rows, indexed: { indexed?[$0] != nil })
         guard Date().timeIntervalSince(historySaved) >= 300 else { return }
@@ -221,8 +239,8 @@ struct CachedFeed: Codable {
         Task { await refresh() }
     }
     func setMajorLevel(_ level: MajorLevel) { majorLevel = level; MajorLevel.selected = level; refollow() }
-    func setTopicFeeds(_ on: Bool) { topicFeedsEnabled = on; UserDefaults.standard.set(on, forKey: "topicFeeds"); scheduleStories(delay: 0) }
-    func setSina(_ on: Bool) { sinaEnabled = on; UserDefaults.standard.set(on, forKey: "sinaFlashes"); scheduleStories(delay: 0) }
+    func setTopicFeeds(_ on: Bool) { topicFeedsEnabled = on; UserDefaults.standard.set(on, forKey: "topicFeeds"); scheduleStories(delay: 0, force: true) }
+    func setSina(_ on: Bool) { sinaEnabled = on; UserDefaults.standard.set(on, forKey: "sinaFlashes"); scheduleStories(delay: 0, force: true) }
     /// 新浪 every round; each topic search at most every 12 minutes (20 with more than ten topics, 30 with more than
     /// twenty), four per round.
     private func dueExtraSources(now: Date = Date()) -> [NewsSource] {
@@ -242,11 +260,17 @@ struct CachedFeed: Codable {
             return !ids.isEmpty && (!isMarketTick(item) || topics.contains { ids.contains($0.id) && $0.showTicks })
         }
     }
-    /// Re-clusters the 72-hour index off the main thread; the latest call wins.
-    func scheduleStories(delay: Double = 1) {
+    /// Re-clusters the 72-hour index off the main thread. While the app is not in use the next recompute waits until
+    /// three minutes after the previous one (`force` skips the wait: a manual check, waking up, a settings change).
+    /// A recompute that has started is never thrown away; changes that arrive meanwhile get one more after it.
+    func scheduleStories(delay: Double = 1, force: Bool = false) {
+        if storyComputing { storyPending = (storyPending ?? false) || force; return }
         storyTask?.cancel()
+        let wait = force || appInUse ? delay : max(delay, storyBuiltAt.addingTimeInterval(storyBackgroundInterval).timeIntervalSinceNow)
         storyTask = Task {
-            if delay > 0 { do { try await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000)) } catch { return } }
+            if wait > 0 { do { try await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000)) } catch { return } }
+            storyComputing = true
+            storyBuiltAt = Date()
             let topicsOn = topicFeedsEnabled, sinaOn = sinaEnabled
             let entries = Array(storyIndex.values.filter { entry in
                 let id = entry.event.sourceID
@@ -254,30 +278,50 @@ struct CachedFeed: Codable {
                 if id == NewsSource.sina.id { return sinaOn }
                 return !disabled.contains(id)
             })
-            let cache = storyCache
+            let cache = storyCache, facts = headlineFacts
             let started = Date()
             let topics = self.topics, level = majorLevel, filter = newsFilter, disasters = rawEvents.filter(\.disaster)
             let (result, analysis) = await Task.detached(priority: .utility) {
                 let result = buildStories(entries, now: Date(), cache: cache)
-                return (result, followAnalysis(result, topics: topics, level: level, disasters: disasters, filter: filter))
+                return (result, followAnalysis(result, topics: topics, level: level, disasters: disasters, filter: filter, facts: facts))
             }.value
-            guard !Task.isCancelled else { return }
+            storyComputing = false
             let multi = result.stories.filter { $0.outlets.count >= 2 }
             storyLog.notice("热点重算：\(entries.count, privacy: .public) 条 → \(result.stories.count, privacy: .public) 个事件，≥2 家 \(multi.count, privacy: .public)，≥3 家 \(multi.filter { $0.outlets.count >= 3 }.count, privacy: .public)；关注 \(analysis.rows.count - analysis.majors.count, privacy: .public) 条，大事 \(analysis.majors.count, privacy: .public) 条，耗时 \(Date().timeIntervalSince(started), format: .fixed(precision: 2), privacy: .public) 秒")
             stories = result
             follow = analysis
             followUpdated()
-            cache.retain(Set(storyIndex.keys))
+            let indexed = Set(storyIndex.keys)
+            cache.retain(indexed)
+            facts.retain(indexed)
             followedIDs.formIntersection(storyIndex.keys)
             persistStoryIndex()
             publishWidgetSnapshot()
+            // Settings changed while it ran: the followed view follows the current ones.
+            if topics != self.topics || level != majorLevel || filter != newsFilter { refollow() }
+            if let pending = storyPending { storyPending = nil; scheduleStories(force: pending) }
         }
     }
-    private func persistStoryIndex() {
-        do {
-            try FileManager.default.createDirectory(at: storyIndexURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try JSONEncoder().encode(storyIndex).write(to: storyIndexURL, options: .atomic)
-        } catch { storyLog.error("事件索引保存失败：\(error.localizedDescription, privacy: .public)") }
+    /// Writes the index at most every five minutes (`now` for quitting and sleep); encoding and writing run off the main thread.
+    func persistStoryIndex(now: Bool = false) {
+        guard now || Date().timeIntervalSince(indexSavedAt) >= 300 else { return }
+        indexSavedAt = Date()
+        let index = storyIndex, url = storyIndexURL
+        let save: @Sendable () -> Void = {
+            do {
+                try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try JSONEncoder().encode(index).write(to: url, options: .atomic)
+            } catch { storyLog.error("事件索引保存失败：\(error.localizedDescription, privacy: .public)") }
+        }
+        if now { save() } else { Task.detached(priority: .utility) { save() } }
+    }
+    /// Quitting or going to sleep: save what would otherwise wait for the next five-minute save.
+    func saveNow() {
+        persistStoryIndex(now: true)
+        historySaved = Date()
+        let history = topicHistory
+        do { try JSONEncoder().encode(history).write(to: topicHistoryURL, options: .atomic) }
+        catch { storyLog.error("对象历史保存失败：\(error.localizedDescription, privacy: .public)") }
     }
     /// Apple on-device zh→en back-translation of Chinese-language headlines; skipped when the pack is missing.
     func backTranslate() async {
@@ -511,6 +555,9 @@ struct CachedFeed: Codable {
         let sources = enabledSources
         let extras = dueExtraSources()
         let extraIDs = Set(extras.map(\.id))
+        // 2.16: the index is updated once per round. Updating it after each of ~36 sources copied the whole
+        // 10 000-entry index every time and was most of the app's CPU after the clustering fix.
+        var indexEvents: [WorldEvent] = []
         await withTaskGroup(of: (String, [WorldEvent]?, String?).self) { group in
             for source in sources + extras {
                 group.addTask {
@@ -525,7 +572,7 @@ struct CachedFeed: Codable {
                     if let items {
                         let accepted = acceptExtra(id, await TitleTranslator.shared.applyCache(to: items))
                         followedIDs.formUnion(accepted.map(\.id))
-                        storyIndex = updatedStoryIndex(storyIndex, with: accepted, followed: isFollowedEntry)
+                        indexEvents += accepted
                         extraStatus[id] = ExtraFeedStatus(fetched: Date(), error: nil, count: accepted.count)
                     } else if let error { extraStatus[id] = ExtraFeedStatus(fetched: extraStatus[id]?.fetched, error: error, count: extraStatus[id]?.count ?? 0) }
                     continue
@@ -533,7 +580,7 @@ struct CachedFeed: Codable {
                 if let items {
                     let cached = await TitleTranslator.shared.applyCache(to: items)
                     noteFollowed(cached.filter { storyIndex[$0.id] == nil })
-                    storyIndex = updatedStoryIndex(storyIndex, with: cached, followed: isFollowedEntry)
+                    indexEvents += cached
                     let previous = events
                     let previousConflicts = observedConflicts
                     observedConflicts = mergedConflictSignals(observedConflicts, conflictSignals(cached), enabledIDs: enabledSources.map(\.id))
@@ -546,6 +593,7 @@ struct CachedFeed: Codable {
                 else if let error { errors[id] = error }
             }
         }
+        storyIndex = updatedStoryIndex(storyIndex, with: indexEvents, followed: isFollowedEntry)
         await TitleTranslator.shared.prune(keeping: Set(feeds.values.flatMap { $0.events.map(\.title) }).union(storyIndex.values.map(\.event.title)))
         lastCheck = Date()
         rotationDate = Date()
@@ -553,7 +601,7 @@ struct CachedFeed: Codable {
         persistFeeds()
         incrementalSnapshotTask?.cancel(); incrementalSnapshotTask = nil
         publishWidgetSnapshot(forceReload: reloadWidget)
-        scheduleStories()
+        scheduleStories(force: reloadWidget)
         Task { await translateTitles(); await backTranslate() }
     }
     private func persistFeeds() {
@@ -1384,7 +1432,18 @@ struct SettingsView: View {
         }
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(refresh), name: NSWorkspace.didWakeNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(screensChanged), name: NSApplication.didChangeScreenParametersNotification, object: nil)
+        // 2.16: recompute right away only while the app is in use; save before sleep and on quit.
+        NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.store.appInUse = true }
+        }
+        NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.store.appInUse = false }
+        }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.store.saveNow() }
+        }
     }
+    func applicationWillTerminate(_ notification: Notification) { store.saveNow() }
     func ensureVisible() {
         if !NSScreen.screens.contains(where: { $0.visibleFrame.insetBy(dx: -20, dy: -20).contains(panel.frame) }) { resetPosition() }
     }
