@@ -18,6 +18,7 @@ zsh test.command --follow             # 同上，但先联网抓全部关注搜�
 dist/FeedCheck --live                 # 实测全部公开来源（test.command 编译出 dist/FeedCheck）
 dist/FeedCheck --cameras [城市ID]      # 实测城市实景来源
 zsh Tools/cluster-eval/cluster-eval.command centroid   # 聚类评测工具（独立的参考实现，不用 App 的 Stories.swift）
+zsh Tools/rule-eval/rule-eval.command score            # 规则评测：用当前规则重跑 2026-12-25 的快照，和 1835 条标注对比
 ```
 
 - 测试不是 XCTest：`test.command` 用 `swiftc` 把 `Sources/` 里除 `Main.swift`、`TitleTranslation.swift`、`WorldComponents.swift` 以外的文件和 `Tests/*.swift` 编成一个可执行文件，按组顺序运行，第一个 `require` 失败就 `fatalError`。没有单独跑一条测试的开关；要单测就临时注释 `Tests/FeedCheck.swift` 末尾的组调用，或写一个小的 `@main` 程序和这些源文件一起编译。

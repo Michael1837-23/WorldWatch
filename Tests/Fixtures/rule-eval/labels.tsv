@@ -1,0 +1,1836 @@
+# 标题编号	抽样来源	权重	对象	类型	分量	媒体	标题（标注：Claude，2026-12-25，标准见 标注标准.md）
+e00002	other	7.444	-	n	1	Al Jazeera	US new home sales hit four-year low amid mortgage rate spike
+e00003	other	7.444	-	o	1	Al Jazeera	What’s behind the $1 trillion US holiday shopping spree?
+e00004	topic	5.090	me	o	1	Al Jazeera	From ‘shareholder’ to mere neighbour? Why Iran is lashing out at Iraq
+e00018	row	1.000	me?	n	2	Al Jazeera	Explosions rock former Kataib Hezbollah stronghold in Iraq
+e00020	other	7.444	-	n	1	Al Jazeera	Ethiopia’s Abiy warns Sudan’s paramilitary RSF to stay away from border
+e00024	row	1.000	me	n	1	Al Jazeera	Hezbollah pauses protests for Christmas as Lebanon’s PM condemns rioters
+e00036	topic	5.090	ua	o	1	Al Jazeera	Russia-Ukraine ceasefire begins. History suggests these deals rarely hold
+e00037	row	1.000	sa,me	n	3	Al Jazeera	Saudi forces down missile, drones as Houthis claim hits on energy sites
+e00051	row	1.000	me	n	1	Al Jazeera	Eisenkot talks with top US Democrats, seeks ‘broad’ support for Israel
+e00056	other	7.444	-	o	1	Al Jazeera	Khartoum’s Christians look to church for hope after years of Sudan war
+e00057	other	7.444	-	n	1	Al Jazeera	Libya reopens Tripoli International Airport after 12 years of closure
+e00059	other	7.444	-	n	2	Al Jazeera	Peru landslide death toll climbs to 64 as rescue operations continue
+e00060	row	1.000	ua	n	2	Al Jazeera	Russia launches blitz on Ukraine before ceasefire, insists it is winning
+e00063	row	1.000	tr	n	1	Al Jazeera	Trump says Rubio talks to Cuba ‘a lot’, calls island a ‘failed nation’
+e00069	other	7.444	-	o	1	Al Jazeera	In Argentina and beyond, IMF surcharges are undermining democracy
+e00096	topic	5.090	me	n	1	Al Jazeera	Church vandalised ahead of Christmas in Syria
+e00099	row	1.000	me	n	2	Al Jazeera	International Stabilisation Force to deploy in Gaza by February
+e00101	row	1.000	me	o	1	Al Jazeera	Jerusalem Daily: Palestinians mark a muted Christmas Eve
+e00110	topic	5.090	ua	o	1	Al Jazeera	A Ukrainian soldier prays for peace on Christmas
+e00115	row	1.000	me	o	1	Al Jazeera	Gaza’s Christians mark fourth Christmas amid genocide
+e00117	other	7.444	-	n	1	Al Jazeera	Pope Leo XIV calls for peace around the world at Christmas mass
+e00119	other	7.444	eu?	o	1	Al Jazeera	Is NATO still fit for purpose? Military chief on a changing threat
+e00130	other	7.444	-	o	1	BBC·财经	Christmas shows 'our fears can be met with hope beyond measure'
+e00132	other	7.444	-	n	1	BBC·财经	Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover
+e00144	row	1.000	me	n	1	BBC·文娱	BBC appeals to UN against Iran after being called 'military target'
+e00149	other	7.444	-	s	1	BBC·体育	Weekly sports quiz: When were Man Utd last bottom at Christmas?
+e00152	other	7.444	-	s	1	BBC·体育	What is it like to play sport on Christmas Day?
+e00164	other	7.444	-	s	1	BBC·体育	Yeboah, Asprilla, Wanchope - who is your club's cult hero?
+e00170	other	7.444	-	s	1	BBC·体育	'Right place for me' - winger Gassama extends Rangers stay
+e00181	other	7.444	-	s	1	BBC·体育	West Brom 'great escape' hero Hoult dies aged 54
+e00185	other	7.444	-	s	1	BBC·体育	Ex-UFC fighter Poirier says he has brain damage
+e00186	other	7.444	-	s	1	BBC·体育	'Shark or seal?' - Sanderson on Sale's form turnaround
+e00187	other	7.444	-	s	1	BBC·体育	Wales flanker Botham signs new Cardiff contract
+e00198	other	7.444	-	g	1	BBC 中文	佳節當前 美國太空總署分享「聖誕樹」星團影像
+e00212	other	7.444	-	n	2	BBC 中文	國際太空站「棘手」連接器中斷了平安夜的太空漫步
+e00217	other	7.444	-	n	2	BBC World	At least 19 people killed in suicide bombing at Pakistan funeral
+e00232	other	7.444	-	n	1	BBC World	Australian mainland set for first white Christmas in 20 years
+e00236	other	7.444	-	o	1	BBC World	Why Sheikh Hasina's vow to return is dividing Bangladesh
+e00242	row	1.000	ua	n	2	BBC World	Kremlin dismisses calls to extend 48-hour Ukraine truce
+e00244	other	7.444	-	g	1	BBC World	Watch: Santa's many faces and festivities around the world
+e00249	other	7.444	tw?	n	1	中央通讯社	美議員警告：美若對古巴動武 恐給中國犯台理由
+e00251	other	7.444	-	n	1	中央通讯社	美第3季GDP成長率維持4.3% 創3年來最快增速
+e00275	row	1.000	tr	n	1	中央通讯社	川普擬遣返逾4400名索馬利亞難民 美法官暫擋下
+e00286	row	1.000	ua	n	1	中央通讯社	耶誕前夕俄羅斯移交251具烏軍遺體 烏克蘭歸還22具
+e00288	other	7.444	-	n	1	中央通讯社	加強海上保安 日本宣布2031年度前增2000億日圓預算
+e00294	other	7.444	-	n	1	中央通讯社	新加坡醫療集團疑遭AI駭客入侵 逾百萬居民個資恐外洩
+e00300	other	7.444	-	n	2	中央通讯社	世衛：中國2015以來首度通報MERS病例 3人確診1人死亡
+e00304	row	1.000	tr?,ua?	n	3	中央通讯社	塞爾維亞大爆炸傳美情報指俄涉案 川普稱將釐清原因
+e00306	topic	5.090	tr	n	1	中央通讯社	川普稱盧比歐正與古巴對話 警告勿擁具攻擊性事物
+e00310	row	1.000	tr	g	1	中央通讯社	川普平安夜與孩童及美軍通話 不忘推銷自家手錶和小鬼當家2客串
+e00311	other	7.444	-	n	1	中央通讯社	美2028大選新變數？選民寧要AI門外漢不愛重度使用者
+e00316	other	7.444	-	n	1	中央通讯社	韓國海關疑遭AI駭客入侵 恐釀約86萬人個資外洩
+e00318	other	7.444	-	n	1	中央通讯社	雪梨耶誕節異常寒冷 創2012年以來同日最低溫
+e00322	row	1.000	nv?,uc?	n	1	CNBC	ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia
+e00324	row	1.000	nv	m	1	CNBC	Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’
+e00327	other	7.444	-	n	1	CNBC	Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses
+e00341	other	7.444	-	m	1	CNBC	Goldman Sachs' once-hot stock has cooled off. What could drive a rebound in 2027
+e00361	other	7.444	-	a	1	中新网·国内	AI赋能基础教育的天津实践 | 新华智见
+e00365	other	7.444	-	n	1	中新网·国内	截至11月底全国累计发电装机容量42亿千瓦 同比增长10.8%
+e00369	other	7.444	-	n	1	中新网·国内	呼和浩特海关一级巡视员陆杨接受审查调查
+e00376	other	7.444	-	n	1	中新网·国内	住房城乡建设部：努力稳住房地产市场
+e00378	other	7.444	-	n	1	中新网·国内	我国今年实施城市更新项目近4.8万个
+e00381	row	1.000	sa	n	1	中新网·国内	韩正会见沙特国王特使、国防大臣哈立德
+e00392	other	7.444	-	n	1	中新网·国内	招标投标法修订草案将二审 拟防范拖欠企业账款
+e00397	other	7.444	-	n	1	中新网·国内	十四届全国人大常委会第二十六次会议于12月28日至31日在北京举行
+e00401	other	7.444	-	n	1	中新网·国内	有不法分子诱导群众下载非法养老App 人社部提醒
+e00404	other	7.444	-	n	1	中新网·国内	2027年度载人航天飞行任务标识征集活动启动
+e00408	row	1.000	uc	n	2	中新网·国内	坚决反对！中国贸促会回应美国国会审议通过《2026年出口管制现代化法案》
+e00413	other	7.444	-	n	1	中新网·国内	从神舟、天舟到梦舟、轻舟、揽月，2027年度中国载人航天飞行任务公布
+e00416	other	7.444	-	n	1	中新网·国内	中央纪委国家监委公开通报六起违反中央八项规定精神典型问题
+e00417	other	7.444	-	n	1	中新网·国内	中国驻日使馆：就村田晃大判决结果向日方提出强烈抗议
+e00429	other	7.444	-	n	1	中新网·国内	中办 国办印发《关于做好2027年元旦春节期间有关工作的通知》
+e00440	row	1.000	sz	o	1	中新网·国内	看中国丨深圳：在“奇迹之城”读懂奋进中国
+e00441	other	7.444	-	o	1	中新网·国内	四川教育发展“十五五”规划：从“有学上”迈向“上好学”
+e00449	other	7.444	-	n	1	中新网·国内	中国成功发射遥感五十一号01-03星
+e00453	other	7.444	-	o	1	中新网·国内	DeepSeek或将收费，普通用户的账怎么算
+e00455	other	7.444	-	n	1	中新网·国内	全国已完成2.32亿卷件土地确权档案移交进馆
+e00460	row	1.000	uc	o	1	中新网·国内	元首外交引领中美建设性战略稳定关系新进程
+e00463	other	7.444	-	o	1	中新网·国内	壹视界·任平文章解读｜发展和安全两手抓，中国经济无惧风浪挺立潮头
+e00476	other	7.444	-	a	1	中新网·国内	“科创中国·数智广东”2026年研发创新大会在佛山启动
+e00477	other	7.444	-	o	1	中新网·国内	神舟、天舟、梦舟、轻舟！同名为“舟”，四种飞船有何不同？
+e00492	other	7.444	-	n	1	中新网·国内	外交部：中方对圣多美和普林西比政府的积极表态表示赞赏
+e00500	row	1.000	-	n	1	中新网·国内	中方：美方应正视国际社会呼声，立即停止对古巴的武力威胁和封锁制裁
+e00501	other	7.444	-	n	1	中新网·国内	赵东斌同志任山东省委常委
+e00505	topic	5.090	cq?	a	1	中新网·国内	学习贯彻党的二十届五中全会精神｜讲深讲透、可感可及——内蒙古、福建、重庆、共青团中央组织开展多种形式宣讲活动
+e00512	other	7.444	-	n	1	中新网·国内	天津市河西区政协原党组成员、副主席陈丁接受审查调查
+e00515	other	7.444	-	n	1	中新网·国内	北京市通州区政协原党组副书记倪德才接受审查调查
+e00516	other	7.444	-	a	1	中新网·文化	笔墨不枯燥 吉林大学共创式书法课圈粉学生
+e00518	other	7.444	-	o	1	中新网·文化	新时代追索返还流失文物工作纪实
+e00519	other	7.444	-	o	1	中新网·文化	何以中国·长城脊梁丨“春风不度”处，汉关正新生
+e00522	other	7.444	-	a	1	中新网·文化	“以石问渠——灵渠碑拓展”在广西南宁开展
+e00526	topic	5.090	tw?	a	1	中新网·文化	绍台两岸书画联展：百余件精品再聚“书法之乡”
+e00527	other	7.444	-	o	1	中新网·文化	“当干部就应该能吃亏” 报告文学《答卷》聚焦“七一勋章”获得者李连成
+e00532	other	7.444	-	a	1	中新网·文化	文艺界名家花城共话音乐文化生态建设
+e00541	other	7.444	-	o	1	中新网·财经	真相来了丨个头大的都是催大的吗？关于草莓的最新消费提示
+e00545	other	7.444	-	n	1	中新网·财经	全国公物仓应用服务平台累计盘活资产64.6万件次
+e00555	other	7.444	-	a	1	中新网·财经	“美好安徽智汇行”活动累计对接170多个产学研项目
+e00557	other	7.444	-	n	1	中新网·财经	多地省委书记把同一件事摆上案头
+e00559	other	7.444	-	n	1	中新网·财经	商务部：1-11月我国全行业对外直接投资10438.9亿元人民币
+e00564	other	7.444	-	n	1	中新网·财经	今年以来消费品以旧换新政策惠及超3亿人次
+e00574	other	7.444	-	n	1	中新网·财经	中央企业资产总额首次突破百万亿元
+e00582	other	7.444	-	n	1	中新网·财经	中国今年粮食收购量预计保持在4亿吨水平
+e00585	row	1.000	eu	n	1	中新网·财经	商务部：中国不是欧洲面临问题的制造者，而是解决问题的同路人
+e00598	topic	5.090	cq	a	1	中新网·财经	一副翻译耳机、一张菜单 重庆入境游便利化功夫下在细微处
+e00601	other	7.444	-	n	1	中新网·财经	广东：到2028年底规上工业企业实现AI应用全覆盖
+e00602	row	1.000	tw?,sz?	n	1	中新网·财经	两岸（平潭）职业资格一体化服务中心深圳分中心成立
+e00609	other	7.444	-	n	1	中新网·财经	明年中国将进一步优化消费品以旧换新政策实施机制
+e00610	topic	5.090	uc	n	1	中新网·财经	中国工商界敦促美方立即停止“长臂管辖”错误做法
+e00612	other	7.444	-	n	1	中新网·财经	中国粮食仓储技术达到世界先进水平
+e00625	other	7.444	-	n	1	中新网·财经	国家粮食和物资储备局：国内市场粮价波幅小于国际市场
+e00631	other	7.444	-	n	1	中新网·财经	国家粮食和物资储备局：2026年粮食收购量预计保持在4亿吨水平
+e00632	other	7.444	-	n	1	中新网·财经	前11月中央企业新兴产业投资达1.9万亿元
+e00642	other	7.444	-	n	1	中新网·财经	前10个月实际使用外资增11.8%，巨头们把总部、研发中心和首店留在上海
+e00649	other	7.444	-	n	1	中新网·财经	中国住建部：预计2026年实施城市更新项目近4.8万个
+e00655	other	7.444	-	n	1	中新网·财经	浙江力争“十五五”期间林业年总产值超1万亿元
+e00660	row	1.000	uc	o	1	中新网·财经	以切实举措共同推动中美经贸关系稳定发展
+e00669	row	1.000	cq	n	1	中新网·财经	重庆巴南21个重点项目集中开竣工 总投资超47亿元
+e00689	other	7.444	-	n	1	中新网·财经	第二批农村物流高质量发展典型案例公布
+e00697	other	7.444	-	o	1	中新网·财经	万亿风口下的新职业！女子给机器人当老师，却担心被它淘汰
+e00737	other	7.444	-	o	1	中新网·财经	“赚钱更难了？”心明眼亮看清新趋势——再谈警惕所谓“经济寒冬论”流感病毒
+e00742	other	7.444	-	n	1	中新网·财经	商务部：2026年1-11月全国吸收外资6616.3亿元人民币
+e00749	other	7.444	-	n	1	中新网·社会	北京今天有弱降雪气温下降 明后天将全天冰冻
+e00754	other	7.444	-	o	1	中新网·社会	转正前被通知“加时考察” 劳动者有权对延长试用期说不
+e00755	other	7.444	-	o	1	中新网·社会	CAR-T医疗服务费用纳入医保，意味着什么？
+e00762	other	7.444	-	o	1	中新网·社会	儿童贪玩误吞磁力珠 不料“吸”进消化道 医生提醒
+e00769	other	7.444	-	a	1	中新网·社会	冬日暖阳走西藏｜“日光城”里“追太阳的人”
+e00788	other	7.444	-	a	1	中新网·社会	安徽加强未来产业立法研究 推动涉外法律服务更可及
+e00796	topic	5.090	cq	a	1	中新网·社会	（乡村行·看振兴）AI选蛋机械臂装运 重庆“工厂化”养鸡破题效益农业
+e00803	other	7.444	-	a	1	中新网·社会	“十五五”时期湖北将推进长江大保护提档升级
+e00805	other	7.444	-	a	1	中新网·社会	海南“六水共治”让水更清、更足、更值钱
+e00814	other	7.444	-	a	1	中新网·社会	青海贵德黄河岸边的冬日大集：上刘屯村飘出“文明年味”
+e00816	other	7.444	-	a	1	中新网·社会	花好月圆逢佳期 鼓浪屿迎各地新人领取“甜蜜证婚书”
+e00817	row	1.000	cq	n	1	中新网·社会	重庆发现命名华彩江州龙 系恐龙新属种
+e00820	other	7.444	-	a	1	中新网·社会	上冰场、进雪场 新疆北屯万名中小学生乐享雪假
+e00822	other	7.444	-	a	1	中新网·社会	吉林推十项便利措施为长春大冬会提供出入境服务保障
+e00823	other	7.444	-	n	1	中新网·社会	西藏帕孜水利枢纽下闸蓄水 设计灌溉面积4.28万亩
+e00828	row	1.000	cq	n	1	中新网·社会	50台机器人“入职”重庆解放碑商场
+e00833	other	7.444	-	a	1	中新网·社会	四川应急管理“十五五”期间将着眼“防”字做文章
+e00839	other	7.444	-	a	1	中新网·社会	湖南冷水滩农技服务进田间 护航冬季果蔬稳产保收
+e00861	other	7.444	-	n	1	中新网·社会	春节出境游预订连续9周上涨 正月初二到初六的机票最划算
+e00863	other	7.444	-	n	1	中新网·社会	北方出现大风降温天气 寒潮继续影响中东部地区
+e00874	other	7.444	-	o	1	中新网·社会	好生态长出致富茶（美丽中国行·探访武夷山国家公园）
+e00881	other	7.444	-	n	1	中新网·社会	南珠高铁玉林北至岑溪东段12月26日开通运营
+e00890	other	7.444	-	a	1	中新网·社会	从“消劣”到“幸福河湖” 三亚十年治水让生态优势变发展优势
+e00892	other	7.444	-	n	1	中新网·社会	多地通过更新改造修复城市生态系统、改善人居环境
+e00893	other	7.444	tw?	o	1	中新网·社会	从台北到江西上饶：“老游”咖啡店成了“街坊聚集点”
+e00897	other	7.444	-	n	1	中新网·社会	2026年度“贵在执行”系列专项行动：已执结5万元以下小标的涉民生案件16.97万件
+e00899	other	7.444	-	n	1	中新网·社会	广东多举措防范新一轮冷空气影响
+e00902	other	7.444	-	a	1	中新网·社会	广西梧州银发力量活跃城乡一线
+e00916	other	7.444	-	n	1	中新网·国际	菲律宾中部朗布隆省近一个月逾250只海龟死亡
+e00917	other	7.444	ua	n	2	中新网·国际	俄罗斯国防部宣布：24日至26日在特别军事行动全线临时停火
+e00918	other	7.444	-	n	2	中新网·国际	联合国大会任命凯瑟琳·波拉德为代理秘书长，波拉德成为“首位领导联合国的女性”
+e00924	other	7.444	-	n	1	中新网·国际	日媒：持刀侵闯中国驻日使馆凶犯被判18个月监禁
+e00934	other	7.444	uc?	o	1	中新网·国际	筑墙设卡，暴露霸权焦虑 | 新漫评
+e00936	row	1.000	me	n	1	中新网·国际	也门政府军与胡塞武装在塔伊兹省持续激战
+e00939	other	7.444	-	o	1	中新网·国际	西藏偏远又封闭？巴基斯坦记者：假消息！｜新闻会客厅
+e00947	row	1.000	-	n	1	中新网·国际	比利时议员批评美方“敲诈勒索”，美大使放狠话：你们在玩火，别考验我和特朗普
+e00948	other	7.444	-	n	1	中新网·国际	菲律宾棉兰老岛爆炸致海军陆战队员1死1伤
+e00949	other	7.444	-	n	1	中新网·国际	日本政治资金丑闻发酵，高市被曝违规收3000万日元献金，网民斥“钻法律空子”
+e00952	row	1.000	-	o	1	中新网·国际	朝鲜发布备忘录揭露日本加速转向战争国家罪行
+e00964	row	1.000	tr	n	2	中新网·国际	特朗普称将在几周内决定是否对古巴采取军事行动
+e00969	member	26.875	ua	n	2	中新网·国际	普京发声：停火已生效，双方总体遵守
+e00971	member	26.875	ua	n	2	中新网·国际	俄乌节日停火首日互指违规 监督机制与停火安排仍存分歧
+e00975	row	1.000	me	n	1	中新网·国际	内塔尼亚胡称自己无意竞选以色列总统
+e00979	row	1.000	tr,ua	n	2	中新网·国际	特朗普称将通过北约向乌克兰提供“爱国者”拦截弹
+e00983	other	7.444	-	n	1	中新网·国际	利比亚的黎波里国际机场时隔12年重新开放
+e00985	other	7.444	-	n	1	中新网·国际	韩国西南部海域两船相撞造成重油泄漏
+e00996	row	1.000	ua	n	2	Defense News	Ukraine takes out first Russian target with homegrown ballistic missile
+e00997	other	7.444	-	n	1	Defense News	Italy flexes regulatory muscles in bid to keep tabs on local defense firms eyed for M&A
+e01002	other	7.444	-	n	2	DW	Afghanistan claims retaliatory strikes on Pakistan
+e01003	other	7.444	-	n	1	DW	Catherine Pollard sworn in as UN's first female interim leader
+e01011	other	7.444	me?	n	1	DW	India news: Indian sailors missing after attack off Oman
+e01015	row	1.000	-	n	1	DW	Spain to boycott Eurovision for second year in a row
+e01017	other	7.444	-	n	1	DW	Storms spark US holiday travel chaos
+e01022	row	1.000	ua,eu	n	2	DW	Ukraine war: Kyiv, Europe call on Russia to extend ceasefire
+e01024	row	1.000	uc	n	3	DW	US, China extend trade truce by six months amid AI chip tensions
+e01028	other	7.444	-	n	1	France 24	Bad weather threatens havoc on US holiday travel
+e01041	other	7.444	-	g	1	France 24	France prepares for the traditional Christmas Eve feast
+e01043	row	1.000	ua	n	2	France 24	Ukraine, Russia say Christmas truce largely holding despite violations reported by both sides
+e01044	row	1.000	eu?	n	1	France 24	USA-made 'Brie'?: European producers slam US law targeting flagship food names
+e01046	other	7.444	-	n	1	France 24	Pope Leo prays for peace as world celebrates Christmas
+e01055	row	1.000	me?	n	1	France 24	Bethlehem marks Christmas with hopes for a better future in the occupied West Bank
+e01065	topic	5.090	ua	o	1	France 24	Christmas: What do Ukrainians and Russians think about the truce?
+e01071	member	26.875	ua	n	2	France 24	Ukraine and Russia trade blame over violations as Christmas truce begins
+e01073	topic	5.090	ua	o	1	France 24	Ukraine: Foster families offer children a new home amid war
+e01076	other	7.444	-	n	1	France 24	US: Snowstorms, heavy rain and fierce winds sweep across the country, disrupting holiday travel
+e01078	row	1.000	ua	o	1	Institute for the Study of War	Russian Strikes on Ukrainian Bridges Across the Dnipro River in Kyiv City from October 1 to December 23, 2026
+e01079	other	7.444	-	n	1	Politico	Middle powers will regulate platforms if they don't stop hate, antisemitism expert says
+e01084	topic	5.090	ua	n	2	Kyiv Post	Russian Attack Hits International Red Cross Office in Kyiv, Sybiha Calls for Global Condemnation
+e01090	topic	5.090	me	n	2	The Jerusalem Post	Israel Police brace for nationwide protests against Gadi Eisenkot gov't amid violence
+e01115	row	1.000	me	o	1	Institute for the Study of War	Iran Update, December 23, 2026
+e01117	row	1.000	ua,tr	n	2	Yahoo News Canada	Trump, Kushner, Witkoff commemorate start of first Russia-Ukraine holiday ceasefire
+e01118	member	26.875	ua	n	2	CBS News	Ukraine and Russia accuse each other of violating U.S.-brokered Christmas ceasefire
+e01120	topic	5.090	tr,ua	n	2	The Daily Beast	Trump’s ‘Friend’ Putin Immediately Snubs His Christmas Plea
+e01143	row	1.000	tw	n	2	Reuters	Taiwan condemns China maritime drills, urges ships to disregard orders
+e01156	row	1.000	-	o	1	National Geographic	Christmas Around the World, Seen Through the Eyes of Nat Geo Photographers
+e01157	row	1.000	ua?	n	3	AP News	Russian sabotage suspected to be behind deadly blasts at Serbian explosives plant, AP sources say
+e01177	other	7.444	-	n	1	NJ.com	Woman working in Christmas market loses 8 fingers in horrific accident
+e01183	row	1.000	ua	n	2	Bloomberg.com	North Korea’s Arms Pipeline to Russia Dries Up as War in Ukraine Shifts
+e01191	member	26.875	me,sa	n	2	AP News	Attacks hit Gaza and Saudi Arabia, Beirut's Christmas tree is replaced, and other Mideast news
+e01201	other	7.444	-	n	1	Reuters	Brazil's Rio issues highest-level heat alert as temperatures soar
+e01207	other	7.444	ua	o	1	Forbes	Putin’s War Could Expand NATO Again—This Time Without A New Member
+e01208	other	7.444	-	n	1	Al Jazeera	Chile shuts down major copper mine amid environmental contamination crisis
+e01211	other	7.444	-	n	2	Reuters	Pakistani airstrike in Afghanistan kills 12, Taliban says, amid mine attack tensions
+e01213	member	26.875	ua?	n	2	Reuters	Finland shoots down flying object in latest security scare
+e01214	row	1.000	me	n	2	NBC News	Gaza deaths rise under new Israeli government as U.N. warns of dire winter conditions
+e01220	other	7.444	-	n	1	Euronews.com	Emmanuel Macron secures accelerated access in France to new pancreatic cancer drug Rasonque
+e01238	other	7.444	-	n	1	新浪财经	互联互通再升级，澜湄合作向新而行
+e01240	other	7.444	-	n	1	新浪财经	互联互通再升级，澜湄合作向新而行
+e01247	row	1.000	ua,tr	n	2	RFI	耶诞停火协议生效 川普盼俄乌战争早日落幕
+e01256	row	1.000	mu,sx,ua	n	2	财联社	15:14:51【马斯克称星链条款遭乌蓄意违反】
+e01262	other	7.444	-	n	1	财联社	15:20:38【如何评价澜湄合作的新趋势？外交部：含新量、含绿量在持续提升】
+e01265	other	7.444	-	n	1	日本华侨报	日本反核团体抗议新版“安保三文件” 要求政府立即撤回
+e01269	other	7.444	-	n	2	IT之家	拆卸过程中设备出现卡滞，美加宇航员未能完成国际空间站故障模块更换任务
+e01273	row	1.000	tr	n	2	凤凰网	特朗普威胁动武，古巴：误判的代价将是“地狱”
+e01276	member	26.875	me	n	2	凤凰网	伊朗称又击落一架美军MQ-9无人机
+e01277	other	7.444	-	n	1	读特	韩国前总统尹锡悦涉嫌接受免费舆论调查服务案终审被判无罪
+e01300	row	1.000	me,tr	n	1	上观	艾森科特当着特朗普的面要改变“内塔尼亚胡的错”
+e01302	row	1.000	me	n	1	上观	伊朗外交官：4人在伊拉克遇害，只因他们是伊朗人
+e01306	row	1.000	-	n	2	第一新闻	美国威胁对古巴采取军事行动，外交部：中方坚决反对在国际关系中以武力相威胁，将继续坚定支持古巴维护国家主权，反对外来干涉-中国吉林网
+e01324	other	7.444	eu?	n	1	国际金融报	比利时推迟采购价值40亿欧元美制战机，美国大使表态引争议
+e01330	other	7.444	-	n	1	重庆日报	尹锡悦接受免费舆论调查服务案终审被判无罪
+e01338	other	7.444	-	o	1	ThePaper.cn	联合国子午播报丨2026年12月25日
+e01348	other	7.444	-	n	1	观察者网	互联互通再升级，澜湄合作向新而行
+e01351	other	7.444	-	n	1	中国经济网	美国华盛顿州圣诞节前仍有超2万户断电
+e01355	other	7.444	ua	n	2	中国青年网	俄国防部宣布24日至26日特别军事行动全线临时停火
+e01362	other	7.444	-	n	2	人民网	秘鲁泥石流冲击公路死亡人数升至54人--国际
+e01366	other	7.444	-	n	1	中国新闻网	1.2亿日元当街被抢走！日本连发街头“大劫案”
+e01367	row	1.000	me	n	2	央广网	配合美国封锁措施 以色列据称正筹划对伊军事行动
+e01377	other	7.444	-	n	1	央广网	应对恶劣天气 美国新泽西州将进入紧急状态
+e01382	other	7.444	-	n	1	中国新闻网	俄外交部发言人：日本企图篡改历史为加速“再军事化”找借口
+e01393	member	26.875	ua	n	2	中国新闻网	泽连斯基称乌克兰愿将节日停火延长至1月8日之后
+e01398	other	7.444	-	n	1	中国新闻网	韩国西南部海域两船相撞造成重油泄漏
+e01400	member	26.875	-	n	1	中国新闻网	比利时议员批评美方“敲诈勒索”，美大使放狠话：你们在玩火，别考验我和特朗普
+e01401	other	7.444	-	n	1	中国新闻网	新加坡警方开枪击毙危险驾驶巴士司机
+e01415	other	7.444	-	n	1	财新	78岁参议员就任菲律宾副总统 称将尽力修复总统与原副总统关系
+e01417	other	7.444	-	n	1	泉州网	古巴国家主席说必须继续加强战备应对帝国主义威胁
+e01430	other	7.444	-	n	1	中共中央党史和文献研究院	李强将出席澜沧江—湄公河合作第五次领导人会议
+e01439	other	7.444	-	n	2	观察者网	副总理不当了，防长也不干了，马来西亚最高元首出面
+e01478	other	7.444	-	n	1	央广网	塞尔维亚央行前行长绍什基奇被提名为总理候选人
+e01482	other	7.444	-	n	1	央视网	巴基斯坦否认阿富汗对巴境内目标实施空袭
+e01485	other	7.444	-	n	1	央视网	维森特·索托宣誓就任菲律宾副总统
+e01491	other	7.444	-	n	1	新华网	马来西亚最高元首要求巫统部长和副部长继续留任
+e01493	other	7.444	-	n	2	新华网	联大任命联合国副秘书长波拉德为代理秘书长
+e01495	row	1.000	-	n	2	新华网	刚果（金）首都洪灾致115人死亡
+e01508	other	7.444	-	n	2	新华网	法国2027年总统选举将提前一周举行
+e01517	other	7.444	-	n	1	中国日报网	维森特·索托宣誓就任菲律宾副总统
+e01532	row	1.000	ua	n	2	RFI	基辅总部遭无人机攻击 红十字国际委员会强烈谴责
+e01538	row	1.000	me?	n	2	新华网	叙利亚首都一出租车发生爆炸致3死7伤
+e01546	other	7.444	-	n	1	21财经	美国新泽西州进入紧急状态，政府办公机构24日关闭，工作人员远程办公
+e01550	row	1.000	sx	o	1	21财经	马斯克的星舰又“秀“了一把，压力给到国内商业航天
+e01555	row	1.000	ua	n	2	美国之音	美国斡旋的节日停火进入首日，乌克兰和俄罗斯均称境内未发生大规模空袭
+e01558	other	7.444	-	n	1	紫荆网	受冷锋相关的强烈冬季季候风影响，本港北风增强，天气转冷，星期...
+e01573	other	7.444	-	n	2	新华网客户端	阿富汗称对巴基斯坦实施报复性空袭 摧毁目标内约有60人
+e01583	other	7.444	-	a	1	Vatican News	12月25日圣诞节．日间感恩祭- 梵蒂冈新闻网
+e01623	other	7.444	-	n	1	财联社	人社部：不法分子以发放高额养老金名义诱导群众下载“福万家”“颐享养老”“银龄康养”等所谓养老APP骗取钱财
+e01640	other	7.444	-	n	1	IT之家	不法分子以发放高额养老金名义诱导下载 App 骗取钱财，人社部提醒
+e01652	other	7.444	-	s	1	懂球帝	篮网94-90惜败马刺，罚球39-20差距引不满_篮球新闻
+e01666	other	7.444	-	a	1	北航新闻网	【大讨论】化学学院深入学习贯彻习近平总书记关于高校思想政治工作的重要指示精神
+e01671	other	7.444	-	n	2	UN News	联合国大会任命凯瑟琳·波拉德为代理秘书长
+e01673	other	7.444	-	s	1	风闻	从天体到海心沙，三万人跑过广州的城市脉络
+e01682	other	7.444	-	o	1	CCTD中国煤炭市场网	平陆运河通航，重塑广西煤炭供应链韧性- 港口运输
+e01685	other	7.444	-	n	1	上观	一渔船在辽宁锦州海域发生翻扣 7人失联
+e01690	other	7.444	-	s	1	上观	国际乒联公布年终世界排名，五个“第一”国乒只有孙颖莎占了一席
+e01695	other	7.444	-	a	1	华声在线	以更高标准更实举措推进全面从严治党——全省各地党员干部谈贯彻落实省委十三届二次全会精神
+e01709	other	7.444	-	n	1	天气网	寒潮预警：7省市部分地区降温将超10℃ 局地降幅可达14℃以上
+e01712	other	7.444	-	n	2	京报网	现场画面公布！中国海警在黄岩岛附近海域紧急救援4名马来西亚籍船员
+e01713	other	7.444	-	n	1	中国经济网	尹锡悦接受免费舆论调查服务案终审被判无罪
+e01726	other	7.444	-	n	1	ThePaper.cn	日本民众在首相官邸前举行集会，反对修宪扩军
+e01732	row	1.000	uc	n	2	ThePaper.cn	“芯片法案”后续会影响中美贸易吗？外交部：敦促美方不得推动法案落地实施
+e01741	other	7.444	-	s	1	企鹅体育	哈登：必须想办法拿下胜利 内线队友防守端表现惊艳应该要给予他们回馈
+e01744	other	7.444	-	n	1	ThePaper.cn	降雪+大风+明显降温！24日夜间起强冷空气影响山东，26日早晨最低气温-12℃
+e01748	other	7.444	-	s	1	企鹅体育	历史唯二！哈登庆祝得分助攻均跻身历史前十 詹姆斯祝贺：兄弟恭喜你
+e01753	other	7.444	-	n	1	ThePaper.cn	京东撒钱不仅是雪中送炭，还盯上追觅的几百项硬科技专利
+e01781	other	7.444	-	n	1	水母网	会宁地震灾区：聚力谋恢复-国内新闻
+e01787	other	7.444	-	s	1	温州新闻网	恭喜南哥！苍南队战胜宁波队，挺进四强
+e01793	other	7.444	-	n	1	联合早报	青海省人大常委会原副主任鸟成云被查
+e01800	other	7.444	-	n	2	联合早报	山西运城化工厂爆炸致两死 周围建筑窗户震碎转移上千人
+e01803	other	7.444	-	n	2	中国新闻网	联大正式任命联合国副秘书长波拉德为代理秘书长
+e01805	other	7.444	-	s	1	www.cnxw.com.cn	84:72苍南队取得八强淘汰赛开门红
+e01816	other	7.444	ua	n	2	央广网	普京就停火、前线与和平协议最新表态
+e01829	other	7.444	-	n	1	中国新闻网	哈萨克斯坦今年拦截逾1.18亿通诈骗电话 强化金融机构赔偿责任
+e01846	other	7.444	-	n	2	中国新闻网	法国官方将2027年总统选举投票日期提前一周
+e01852	other	7.444	-	n	1	中国共产党新闻网	平陆运河通航百日 货运量超500万吨
+e01866	other	7.444	-	n	1	中国网	全国检察机关共办理公益诉讼案件136.8万件
+e01869	other	7.444	-	a	1	人民网	走深走实 入脑入心（学习贯彻党的二十届五中全会精神）
+e01872	other	7.444	-	o	1	人民网	一颗牛油果，见证中肯互利共赢（见证·中国机遇） --国际
+e01878	other	7.444	-	a	1	中国新闻网	青海省文化馆爱乐合唱团亮相首届中国大众合唱节
+e01881	member	26.875	-	n	2	观察者网	刚果（金）首都洪灾致115人死亡，官员：主因是墙体坍塌等
+e01888	other	7.444	-	n	2	观察者网	2027年法国总统选举提前
+e01891	other	7.444	-	n	1	中华军事	中方抗议持刀闯中国使馆凶犯判决结果 缓刑判决引发争议
+e01893	row	1.000	tr,me	n	1	中华网	特朗普发文称打伊朗是一次完美攻击 罕见长文捍卫胜利成果
+e01894	other	7.444	-	a	1	山东宣传网	持之以恒推进全面从严治党 为奋进“十五五”、冲击万亿城提供坚强保障
+e01901	topic	5.090	sz	a	1	龙岗政府在线	深圳市龙岗区劳动人事争议仲裁委员会公告（深圳市世纪金桥印刷包装制品有限公司）-通知公告
+e01915	other	7.444	-	s	1	中国新闻网	孙颖莎连续五年登顶女单年终世界第一
+e01923	other	7.444	-	n	1	中华网	上海出租车新规通过到施行仅1个月 打车体验逐步改善
+e01934	row	1.000	tr,uc,nv?	n	2	中华网	特朗普：芯片法案或引发与中国贸易战 芯片市场恐崩盘
+e01938	other	7.444	-	n	1	京报网	北京今天有弱降雪气温下降，明后天将全天冰冻
+e01939	other	7.444	-	n	1	京报网	中央气象台继续发布寒潮蓝色预警
+e01944	other	7.444	-	a	1	央广网	学习贯彻党的二十届五中全会精神丨深入基层宣讲 推动全会精神落地落实
+e01945	other	7.444	-	n	1	京报网	收藏！地铁22号线购票指引
+e01949	other	7.444	-	n	1	京报网	12月26日，北京地铁22号线开通！
+e01951	other	7.444	-	n	1	国家航天局	我国成功发射遥感五十一号01-03星
+e01975	other	7.444	-	s	1	直播吧手机版	携手追梦退役？霍福德13分钟正负值爆炸-31🥵4中0仅1板1失误！
+e01977	other	7.444	-	s	1	直播吧手机版	篮网主帅采访实录：文班&哈珀罚球数比我们全队还多 实在难以置信
+e01987	other	7.444	-	n	1	大众网	2026年我国收购粮食4亿吨_时政新闻
+e01989	member	26.875	tr	n	2	央视网	特朗普称将在几周内决定是否对古巴采取军事行动
+e01992	other	7.444	-	n	1	央视网	全国检察机关共办理公益诉讼案件136.8万件
+e01996	other	7.444	-	n	1	央视网	京冀首条跨省域城市轨道交通线路12月26日开通
+e02030	member	26.875	ua	n	2	新华网	俄国防部称乌方违反停火规定300余次
+e02049	other	7.444	-	n	1	新华网	商务部：明年将进一步优化消费品以旧换新实施机制
+e02064	other	7.444	-	s	1	北京日报	京报体育回顾2026｜备战洛杉矶奥运会的关键之年，中国游泳收获满满
+e02077	other	7.444	-	o	1	新华网	平陆运河通航百日：瞰变迁 览新颜
+e02083	other	7.444	-	s	1	国家体育总局	全国青少年滑雪登山锦标赛开赛
+e02098	other	7.444	-	m	1	新华网	港股24日涨0.46% 收报22697.41点
+e02111	other	7.444	-	n	1	法治网	两部门：已有序完成困难群众一次性生活补助发放
+e02114	other	7.444	-	a	1	江苏省委新闻网	常州市市管县处级干部学习贯彻党的二十届五中全会精神研讨班开班
+e02116	other	7.444	-	s	1	中国江苏网	“捺店杯”第六届中国女子围棋名人战在宿豫圆满闭幕
+e02120	other	7.444	-	n	1	21财经	中央气象台：预计至明天8时，华南有小到中雨；27日最低气温0℃线将南压至云南东北部、贵州南部至华南北部一带
+e02128	other	7.444	-	n	1	21财经	全国财政工作会议释放积极信号：2027年扩内需、惠民生、强监管
+e02144	other	7.444	-	n	1	新华网客户端	国家消防救援局通报五类严重火灾隐患整治进展：发现并处理隐患8.6万处
+e02146	other	7.444	ua	n	2	新华网客户端	俄罗斯国防部宣布24日至26日特别军事行动全线临时停火
+e02158	member	26.875	uc	n	3	北京日报	商务部：中美就吉隆坡经贸磋商联合安排延期达成共识
+e02167	row	1.000	uc	o	2	RFI	法国报纸摘要 - 中美关税休战因何延长? 贝森特：在重建关键产业的过程中避免造成不必要的干扰
+e02172	row	1.000	me?	n	1	Guardian·财经	Western oil firms’ profits likely to top $200bn this year amid Iran war
+e02173	other	7.444	-	m	1	Guardian·财经	Santa rally lifts Wall Street after London stock market hits two-week closing high – as it happened
+e02175	other	7.444	-	o	1	Guardian·财经	Ben Jennings on AI-enabled hacks at Christmas – cartoon
+e02180	other	7.444	-	n	1	Guardian·财经	More than 100 MPs earn total of £8m from second jobs and freelance work
+e02186	row	1.000	-	n	1	Guardian·财经	Dutch court bans sale of Meta smart glasses over personal privacy concerns
+e02192	row	1.000	tr	n	1	Guardian·财经	Trump administration to scrap rules around preventing methane emissions
+e02194	other	7.444	-	n	1	Guardian·财经	Denmark’s ‘aggressive’ green targets not holding back economy, says minister
+e02198	other	7.444	-	o	1	Guardian·文化	The Adventures of Cliff Booth by Quentin Tarantino review – spot the differences from the film
+e02199	other	7.444	-	o	1	Guardian·文化	Wintering by Katherine May audiobook review – finding joy in the season
+e02204	other	7.444	-	o	1	Guardian·文化	King review – Shah Rukh Khan as funny-charming as ever in glorious festive-season dadsploitation
+e02210	other	7.444	-	g	1	Guardian·文化	The Sheffield Carols at Christmas – in pictures
+e02221	other	7.444	-	o	1	Guardian·科技	40 video games you may have missed in 2026
+e02225	other	7.444	-	n	1	Guardian·科技	Former head of civil service says he is ‘big into’ power of AI to transform state
+e02233	row	1.000	uc	n	2	Guardian·科技	China reportedly considering rare earth export ban after US curbs on AI chips
+e02237	row	1.000	-	n	1	The Guardian	Covid cases surge in lead-up to Christmas as new variant spreads in Australia
+e02238	other	7.444	-	n	1	The Guardian	Isla Bell’s former accused killer admits hiding Melbourne teen’s remains and lying to police about death
+e02254	other	7.444	-	n	1	The Guardian	They were promised student loan forgiveness. Then nothing happened
+e02255	other	7.444	-	n	1	The Guardian	Race-fixers give greyhounds cocaine or tight jackets, documentary claims
+e02260	other	7.444	-	n	1	The Guardian	Nigel Farage to be given taxpayer-funded armed security
+e02269	other	7.444	-	n	1	The Guardian	Public warning needed as vulnerable people turn to AI chatbots, says Mind
+e02273	other	7.444	-	n	1	The Guardian	Labour MP Al Carns says thieves stole all his army medals in Dorset burglary
+e02275	other	7.444	-	n	1	The Guardian	Labour MP hopes ‘justice will descend’ on thieves who stole his military service medals
+e02285	other	7.444	-	n	1	The Guardian	Woman arrested after two alleged bleach attacks on New York subway
+e02288	other	7.444	-	n	2	The Guardian	Winter storm brings tornadoes, blizzard warnings and wind alerts across US
+e02299	other	7.444	-	n	2	The Guardian	Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites
+e02310	other	7.444	-	o	1	The Guardian	Could an exit tax end Italy’s position as a haven for the super-rich?
+e02320	other	7.444	-	o	1	NPR News	Greetings from Nairobi's Machakos 'airport,' a hub for holiday travel
+e02323	row	1.000	sx	o	1	NPR News	The night sky will change dramatically if SpaceX launches 1 million AI data centers
+e02324	other	7.444	-	o	1	NPR News	AI threatens security online, but these secret Cold War broadcasts remain uncrackable
+e02325	other	7.444	-	o	1	NPR News	Morning news brief
+e02339	other	7.444	-	n	1	NYT World	Prosecutors Drop Charges Against Author Whose Vampire Novel They Say Inspired a Murder
+e02344	row	1.000	me	n	2	NYT World	Protests Bring Beirut to Near Standstill as Hezbollah Supporters Escalate Government Standoff
+e02352	row	1.000	ua	o	1	NYT World	The Theater Was Bombed, but Ukraine’s Christmas Show Will Go On
+e02354	other	7.444	-	o	1	NYT World	In Today’s Wars, Prohibition on Striking Civilians Targets is Eroding
+e02359	other	7.444	-	n	1	NYT World	At a Mass Burial Site in Nepal, Some Families are Finding Closure
+e02368	row	1.000	ua	n	1	新浪财经	加外长说因在基辅的使馆建筑遇袭召见俄大使
+e02371	row	1.000	oa	n	2	新浪财经	OpenAI称员工违规操作致AI智能体产生自主目标，包括策划集体婚礼
+e02374	row	1.000	sx	n	2	新浪财经	软银与SpaceX就Starlink Mobile V2签署协议
+e02375	row	1.000	uc	n	3	新浪财经	中美就吉隆坡经贸磋商联合安排延期达成共识 
+e02376	row	1.000	ua	n	1	新浪财经	州长称，乌克兰无人机夜间袭击造成俄罗斯罗斯托夫州一人死亡。
+e02378	row	1.000	sa	n	1	新浪财经	沙特阿拉伯10月份贸易顺差为555.25亿沙特里亚尔。
+e02379	row	1.000	me	n	2	新浪财经	伊朗称又有四艘油轮在霍尔木兹海峡以东海域触雷
+e02380	row	1.000	sz	n	1	新浪财经	深圳引导基金等成立高端医疗器械产业私募基金
+e02382	row	1.000	me,sa	n	2	新浪财经	也门胡塞武装称他们袭击了东部地区的谢德古姆天然气厂；沙特方面未予证实。
+e02386	row	1.000	ua,eu	n	2	新浪财经	欧洲多国就乌克兰停火发表联合声明。
+e02387	row	1.000	ua	n	2	新浪财经	英国、法国和德国呼吁乌克兰在12月24日至1月8日期间停火。
+e02392	topic	5.090	tr	n	1	新浪财经	特朗普家族加密货币总市值缩水85亿美元
+e02396	row	1.000	eu	n	1	新浪财经	土耳其国防部表示，欧盟的排他性政策将对双方在防务和安全领域的双边关系产生负面影响。
+e02409	row	1.000	eu	m	1	新浪财经	洲际交易所：2026年欧洲基准天然气期货及期权成交量创历史新高
+e02410	row	1.000	ua	n	1	新浪财经	俄乌在白俄罗斯交换阵亡军人遗体
+e02411	row	1.000	ua	n	2	新浪财经	泽连斯基：乌克兰已提出在第三阶段停火结束后不再重启战事
+e02412	row	1.000	me	n	1	新浪财经	伊朗议长卡利巴夫：希望伊中关系不断发展
+e02413	row	1.000	ua	n	2	新浪财经	乌克兰基辅发生大规模电力故障 左岸地区几乎全部断电
+e02414	row	1.000	eu	n	1	新浪财经	欧洲央行管委斯图纳拉斯：下次会议很可能暂停加息
+e02415	row	1.000	-	n	1	新浪财经	理想汽车正式登陆科威特和黎巴嫩
+e02416	row	1.000	te	n	1	新浪财经	市场消息：特斯拉获准在中国台湾开展智能辅助驾驶系统道路测试。
+e02417	row	1.000	me?	n	1	新浪财经	伊朗外长阿拉格齐表示，伊朗与乌兹别克斯坦将成立联合经济委员会。双方已决定政治磋商委员会将继续开展工作，并将成立两国联合经济委员会。双方还就阿富汗问题进行了非常好的磋商。
+e02419	row	1.000	oa	n	2	新浪财经	报道：OpenAI 明年算力支出至少需要 900 亿美元
+e02420	row	1.000	tr,ts	n	2	新浪财经	特朗普施压台积电、礼来等企业 药企不建厂最高200%关税
+e02421	row	1.000	eu?	n	1	新浪财经	欧洲央行决策层将仅剩一名女性 即将卸任的执委Schnabel直言这是耻辱
+e02423	row	1.000	me	n	2	新浪财经	伊朗情报高官：将根据美方行动加码谈判诉求
+e02424	row	1.000	sz?	n	1	新浪财经	裕同科技：拟8550.95万元收购九江鹏博辉51%股权及深圳鹏博辉80%股权
+e02425	row	1.000	sa	n	1	新浪财经	沙特民防部门在X平台发布消息，警告吉赞省可能存在危险。
+e02427	row	1.000	sa	n	1	新浪财经	沙特阿拉伯表示，吉赞的危险已经过去。
+e02430	row	1.000	eu,ua?	n	1	新浪财经	为回应欧盟制裁 俄罗斯禁止146名欧盟机构代表入境
+e02432	row	1.000	tr	n	1	新浪财经	特朗普圣诞行程：与美军官兵通话，举办平安夜晚宴、海湖庄园度假
+e02433	row	1.000	me	n	1	新浪财经	伊朗外交部发言人巴加埃表示，敌人对伊朗人民犯下的罪行必须在全球舆论中得到反映。
+e02435	row	1.000	eu	m	1	新浪财经	欧洲天然气价格下跌幅度高达5.1%，至每兆瓦时63.12欧元。
+e02436	member	26.875	ua	n	2	新浪财经	泽连斯基表示，大部分前线仍保持“平静”，但已记录到俄罗斯违反停火协议的情况。
+e02440	row	1.000	ua	n	1	新浪财经	泽连斯基：我同阿塞拜疆总统进行了交谈，双方探讨了两国合作的深化方向，以及乌阿两国可以互相提供支持的领域。我们已经在筹备明年 1 月同阿利耶夫总统的会晤，并已指示双方工作团队推进…
+e02441	row	1.000	ua	n	1	新浪财经	乌克兰总理：乌克兰已从世界银行获得约12亿美元，由英国政府提供担保。
+e02442	row	1.000	me	n	1	新浪财经	也门武装部队：多线打击胡塞武装并造成其重大损失
+e02443	row	1.000	me	n	1	新浪财经	伊朗媒体发布画面显示一架被击落的第60架美国MQ9无人机，击落地点位于贾斯克以南。
+e02450	row	1.000	nv,sx	n	2	新浪财经	英伟达和SpaceX作为新成员加入了行业组织前沿模型论坛（FRONTIER MODEL FORUM）。
+e02453	row	1.000	an	n	1	新浪财经	Anthropic旗下非营利机构据悉正制定AI安全事件处理框架。
+e02454	row	1.000	-	n	1	新浪财经	欧洲地中海地震中心：菲律宾附近发生5.6级地震。
+e02457	row	1.000	nk	n	1	新浪财经	耐克发言人：耐克将继续与勒布朗保持长期合作关系。
+e02463	row	1.000	ua	n	2	新浪财经	普京表示，俄罗斯希望与乌克兰实现持久和平。
+e02464	row	1.000	ua	n	1	新浪财经	俄罗斯总统普京指出，乌克兰总统任期仅为五年，且不存在延长任期的可能。
+e02468	row	1.000	me	n	1	新浪财经	以色列方面消息：内塔尼亚胡的声明开篇号召民众参加示威活动，但着重强调不能发生暴力行为。
+e02469	row	1.000	te,mu	n	1	新浪财经	马斯克：Cybercab的燃油经济性可能达到每加仑等效200英里。
+e02472	topic	5.090	sx	n	1	新浪财经	SpaceX网站显示，该公司计划于12月27日从范登堡太空军基地用猎鹰9号火箭发射USSF-494任务。
+e02475	row	1.000	tr,uc?	n	3	新浪财经	市场消息：特朗普将签署出口管制法案，正式使其成为法律。
+e02482	row	1.000	me	n	1	新浪财经	两名安全消息人士透露，伊拉克伊朗支持的“真主党旅”所属两辆车辆在Jurf al-Sakhar遇袭，造成5人死亡。
+e02486	row	1.000	me	n	1	新浪财经	市场消息：众议院民主党领袖杰弗里斯与以色列总理艾森科特讨论了瓦解哈马斯的问题。
+e02493	topic	5.090	me	n	1	新浪财经	美国财长贝森特：史诗之怒行动击沉了整个伊朗海军。伊朗舰队不过是当地渔船。伊朗唯一的雷是地下那些，伊斯兰革命卫队领导层畏缩了10个月。
+e02495	row	1.000	me?	n	1	新浪财经	贝森特表示，伊朗仅有的矿山都是地下矿山。
+e02497	row	1.000	tr	n	2	新浪财经	特朗普启动对美国白领岗位外流问题的调查。
+e02498	row	1.000	me	n	1	新浪财经	伊朗总统佩泽希齐扬表示，在威胁和制裁之下，外交不会取得成果。
+e02501	row	1.000	me	n	1	新浪财经	以色列外交部长拉皮德周四与参议院多数党领袖舒默通话。
+e02503	row	1.000	me	n	1	新浪财经	伊朗军队公布了一批新型且成本效益较高的FPV无人机，这些无人机能够实施精确打击。
+e02514	row	1.000	ua,tr	n	1	新浪财经	美国总统特朗普：普京和泽连斯基现在处于停火状态。
+e02516	row	1.000	tr?	n	1	新浪财经	美国总统特朗普谈古巴：美国国务卿鲁比奥一直在与他们沟通。
+e02519	row	1.000	tr,ua	n	1	新浪财经	特朗普谈乌克兰冲突：俄罗斯和乌克兰都遭受了巨大损失，伤亡惨重。
+e02520	row	1.000	tr?	n	1	新浪财经	特朗普：被问及“政权更迭”时表示，将观察古巴局势的发展。
+e02521	row	1.000	tr,me	n	2	新浪财经	美国总统特朗普：如果伊朗不守规矩，它存在不了多久。
+e02522	row	1.000	me,tr	n	1	新浪财经	特朗普：我们掌控着伊朗的一切。
+e02526	row	1.000	tr	n	1	新浪财经	特朗普：F-47即将推出。
+e02527	member	26.875	ua	n	2	新浪财经	俄乌节日停火首日互指违规 监督机制与停火安排仍存分歧
+e02528	row	1.000	tr?	n	1	新浪财经	美国总统特朗普：我们订购的首批破冰船将很快抵达。
+e02533	member	26.875	tr,uc	n	2	新浪财经	特朗普称将签署芯片管制法案：可能引发诸多问题，但我会签
+e02535	row	1.000	tr	n	1	新浪财经	特朗普：油价下跌并将继续走低。
+e02540	row	1.000	me	n	1	新浪财经	伊朗国家电视台公开多地无人机生产画面
+e02541	row	1.000	ts	n	2	新浪财经	曝台积电产能利用率升至97% 2/3/5nm制程节点几乎没有余量
+e02542	row	1.000	tr	n	1	新浪财经	特朗普：刚刚签署文件，对无烟煤进口征收100%关税，这将使我们的煤矿蓬勃发展。
+e02544	row	1.000	oa	n	1	新浪财经	招聘信息显示OpenAI筹建“人工智能转型学院”
+e02545	row	1.000	mu	n	1	新浪财经	马斯克：对大多数人来说，告诉他们你的车能比人类开得更好，就像说你有一只会唱歌跳舞的猫：不亲眼见见，根本不信。
+e02548	row	1.000	sx	n	1	新浪财经	已故员工家属起诉SpaceX：每周工时约80小时致错过就医
+e02549	row	1.000	mu	n	1	新浪财经	马斯克警告日本人口危机
+e02550	row	1.000	mu	n	1	新浪财经	马斯克大骂民主党众议员是美国叛徒：应该调查一下谁在给你钱，这可不是什么光彩的事，把他国利益凌驾于本国利益之上就是叛徒
+e02551	row	1.000	mu	n	1	新浪财经	马斯克点赞中国太阳能发展，称美国多个领域都需加把劲
+e02552	row	1.000	-	n	1	新浪财经	润泽科技、富泽人寿保险等成立红土星舰二号私募基金
+e02554	row	1.000	sx	n	1	新浪财经	全日空将从2028年起为波音787机队配备星链，提供免费机上高速Wi-Fi
+e02556	row	1.000	tr,me	n	1	新浪财经	特朗普称正在伊朗取得巨大胜利
+e02557	row	1.000	cq?	n	1	新浪财经	云从科技入选重庆市“词元产品出海”资源合作平台
+e02558	row	1.000	cq?	n	1	新浪财经	越疆在重庆成立智岸机器人公司
+e02560	row	1.000	ua	n	1	新浪财经	当局称，过去24小时内，乌克兰扎波罗热遭袭，造成四人受伤。
+e02562	row	1.000	sz	n	1	新浪财经	“深汇保”落地深圳：已有超2.5万家企业领取保单
+e02563	row	1.000	ua,eu	n	1	新浪财经	欧洲内部抵触援乌情绪日趋抬头
+e02564	topic	5.090	ap	o	1	新浪财经	知名投资人Naval：就AI而言苹果并非真正的硬件公司 终将被数字奇点吞噬
+e02566	row	1.000	sa	n	1	新浪财经	沙特国际机场11亿美元签下30年“长单”，向千万客流进发
+e02570	row	1.000	ua	n	2	新浪财经	俄罗斯方面消息：克里米亚大桥汽车通行部分恢复。
+e02573	topic	5.090	me,tr	n	1	新浪财经	特朗普：过去47年来，伊朗一直在欺压许多人，包括多位美国总统
+e02577	row	1.000	ua,eu?	n	1	新浪财经	俄副外长：北约及欧盟以最后通牒当谈判基础不可能取得结果
+e02581	row	1.000	sa,me	n	2	新浪财经	沙特领导的联军表示，已拦截并摧毁胡塞武装向利雅得地区发射的一架无人机。
+e02582	row	1.000	mu	n	1	新浪财经	马斯克：数字“超级智能”将于2027年在几乎所有领域（或许是全部领域）超越人类。
+e02583	row	1.000	eu?	n	1	新浪财经	前宝马电子电气系统总工加入元戎启行，出任欧洲团队负责人
+e02585	row	1.000	eu?	n	1	新浪财经	博腾股份：控股子公司通过欧盟QP审计
+e02586	row	1.000	me	n	2	新浪财经	伊朗革命卫队海军公共关系部门表示，自今天凌晨以来，两艘违规油轮先后发生爆炸并起火。
+e02587	row	1.000	te	n	1	新浪财经	特斯拉获批收购德国机床厂商 马斯克落子机器人上游设备
+e02588	row	1.000	sz	p	1	新浪财经	深圳续期个人申请深圳市新能源小汽车增量指标申领指引
+e02591	row	1.000	sz?	n	1	新浪财经	一年轻校友不幸离世，香港中文大学深圳经管学院发声
+e02593	row	1.000	ua	n	2	新浪财经	俄罗斯国防部：尽管停火，乌克兰军队仍在继续袭击。
+e02594	row	1.000	sz?	n	1	新浪财经	证监会同意深圳市华普微电子股份有限公司首次公开发行股票注册
+e02596	row	1.000	nv	n	1	新浪财经	英伟达RTX 60系新显卡，遭密集曝光
+e02599	row	1.000	me?	n	1	新浪财经	美智库：日本原油运输已基本恢复至战前水平，但地缘政治风险正从霍尔木兹海峡内部向外围海域转移
+e02602	topic	5.090	an	o	1	TechCrunch	Inside Anthropic, AI agents run the show and humans try to catch up
+e02605	row	1.000	te	n	2	TechCrunch	Tesla delivers its first Cybercab to a private customer
+e02614	row	1.000	ad	p	1	Howl.link	Adidas Marseille 27-28 'Terrace Icons' Jersey Leaked
+e02615	row	1.000	ad	p	1	Howl.link	Adidas AS Roma 2027 Centenary Lifestyle Collection Leaked
+e02616	quiet	1.000	ad	p	1	SNKRDUNK	adidas Women's Terrex Eastrail 3 "Wonder Taupe/Grey Four" JR4021
+e02617	quiet	1.000	ad	p	1	SNKRDUNK	adidas Superstar 2 "Footwear White/Core Black" KK2360
+e02618	quiet	1.000	ad	p	1	SNKRDUNK	adidas Team Wear Woven Tennis Jacket "Black/White"
+e02619	quiet	1.000	ad	m	1	TechGraph	Adidas AG (ADS) Share Price Today, Live Chart and News
+e02622	other	7.444	-	p	1	RTINGS.com	The 7 Best Cushioned Running Shoes of 2026
+e02624	quiet	1.000	ad	p	1	Footy Headlines	Adidas x Pedri
+e02625	other	7.444	-	s	1	Blueprint Newspapers	Super Falcons set match to unveil new kits
+e02626	other	7.444	-	s	1	Cultaholic	AEW Collision: Holiday Bash 2026 Spoilers
+e02627	quiet	1.000	ad	p	1	GQ	Adidas Made Timothée Chalamet Custom 'Dune' Boots
+e02629	other	7.444	-	p	1	instyle.com	Ballet Sneakers Are Getting a Winter Makeover for 2027—Shop Cozy, Cool-Girl-Approved Picks From $37
+e02632	other	7.444	nk?	o	1	Front Office Sports	Jaylen Brown’s Anta Deal Adds to NBA Sneaker Shake-Up
+e02634	quiet	1.000	ad?	a	1	Paris Basketball	Christmas Week is in full swing at the adidas arena
+e02637	quiet	1.000	ad	n	1	Head Topics	Nigeria’s $8.5m Adidas Deal: Can The Super Falcons Turn Visibility Into Success?Nigeria’s $8.5m Adidas Deal: What It Means For Super Falcons
+e02638	quiet	1.000	ad	o	1	European Business Magazine	Weekedn Read: Weekend Read: How Adidas Got Its Stripes Back
+e02645	quiet	1.000	ad	p	1	SNKRDUNK	adidas Arsenal 25/26 Away Uniform "Night Indigo/Grey Two"
+e02646	quiet	1.000	-	s	1	On3	UCLA Recruits In the 2027 adidas Polynesian Bowl
+e02647	quiet	1.000	ad	p	1	DANAMIC	Young Lions 2026 adidas Kits: S$89, Red or White, Built for Our Humidity
+e02649	quiet	1.000	ad	p	1	SNKRDUNK	adidas Premium Casual Regular Fit Low Gauge Knit Sweatshirt "Black"
+e02650	quiet	1.000	ad	p	1	SNKRDUNK	adidas BYD3S Loose Fit Warm Lined Woven Jacket (Gender Neutral) "Orbit Grey/Grey Five"
+e02651	quiet	1.000	ad	p	1	SNKRDUNK	adidas Bob Marley Originals Track Top "Tech Emerald"
+e02658	row	1.000	ad	p	1	Footy Headlines	Yellow & Black Adidas Predator PowerSwerve 2027 Remake Boots Leaked
+e02659	quiet	1.000	ad	p	1	Footy Headlines	Adidas Club América 2027 Racing Collection Leaked - Official Images
+e02661	row	1.000	ad	n	1	ProPakistani	Adidas, IKEA & Other Global Brands Hold Talks With Pakistan to Boost Textile Exports
+e02663	row	1.000	ad?	p	1	Footy Headlines	Adidas 27-28 Third Pre-Match Shirts Leaked - Mix of Performance and Trefoil Logos
+e02666	quiet	1.000	ad	p	1	www.edu-gov.cn	阿迪达斯携手学体联重磅开启全国中学生全体能挑战赛盈风系列以前沿竞速科技助力中学体考装备
+e02667	row	1.000	nk	o	1	yeeyi	耐克，为什么突然不行了？-yeeyi
+e02668	quiet	1.000	nk?	s	1	懂球帝	海纳：德国足协转投耐克令人伤感；德甲争冠激烈对拜仁有利
+e02669	other	7.444	-	s	1	게임메카	穿越火线电子竞技CFS荣获大中华区艾菲奖两项大奖
+e02670	quiet	1.000	ad	p	1	新浪网	#李现[超话]##阿迪达斯品牌全线代言人李现# 阿迪新海报，在上海合生汇新开业的阿迪
+e02672	quiet	1.000	nk?	o	1	观点网	特步、安踏、耐克们：马拉松赛事的跑鞋穿着率争夺战
+e02673	other	7.444	-	s	1	Zhibo8	TA：梅西全球代言费最高800万镑，今年新增商业收入约5000万镑
+e02675	topic	5.090	an	n	2	TweakTown	METR says an unreleased Anthropic AI model tried to hide evidence of cheating in over 40 percent of select test runs
+e02676	member	26.875	an	n	1	SiliconANGLE	Chinese podcast platform blocks Anthropic's 'aggressive' web crawlers, accusing it of double standards
+e02683	row	1.000	an	m	1	Proactive financial news	Anthropic's efficiency gains strengthen its competitive advantage, says Jefferies
+e02684	topic	5.090	an	n	1	The Australian	‘Spiralling out of control’: Anthropic staff struggle to manage AI agents
+e02690	topic	5.090	oa,an	n	1	36Kr	Andrej Karpathy Muted on First Day at OpenAI? Anthropic Bans Team from Open Research Exposed
+e02704	topic	5.090	an	m	1	FinanceFeeds	Why Is Anthropic Stock Up Today? AI Buyers Drive a Record
+e02710	row	1.000	sx?,an?	m	1	Crypto Briefing	Alphabet’s stakes in SpaceX and Anthropic are now worth over $300 billion
+e02713	topic	5.090	an?	p	1	Emergent	Anthropic Engineer Open-Sources Session Master Kit
+e02716	row	1.000	an	n	1	Crypto Briefing	Anthropic grant terms require applicants to waive claims over similar independent research
+e02721	topic	5.090	an	o	1	CASRAI	People Give Under 3% of Anthropic Agent Orders
+e02727	row	1.000	an	n	2	Computing UK	Anthropic's internal AI agents could evade safety controls, study finds
+e02728	row	1.000	an	n	1	The Next Web	SEC asked Anthropic to say ‘super intelligence’ in its IPO filing
+e02730	row	1.000	an	n	1	BitKE	AI | Anthropic’s Claude Flags Gaps in Bitcoin’s Proposed Quantum Security Upgrade
+e02731	row	1.000	an	n	1	Security Boulevard	Anthropic’s 222 Cryptography Research Results
+e02738	topic	5.090	an	m	1	Forbes Australia	Anthropic shares hit an all-time high after Claude release
+e02740	topic	5.090	an	n	1	CASRAI	Claims cover 93% of books in Anthropic’s $1.5 billion settlement as textbook authors contest their share
+e02747	row	1.000	ts,an?	m	1	Yahoo Finance	Cathie Wood Loads Up on TSMC Stock, Cuts Anthropic Stake
+e02748	topic	5.090	-	o	1	Yahoo Finance	US Chip Export Curbs, Anthropic’s Nasdaq-100 Inclusion And OpenAI Agents Going Off-Script Kept Tech Investors Glued In Christmas Week
+e02766	row	1.000	an	n	1	SecurityWeek	Open Source Projects Fix 21,000 Issues Reported by Anthropic’s AI Scanner
+e02772	row	1.000	an,sx?	m	1	Breakingthenews.net	Anthropic overtakes SpaceX as sixth-most valuable company
+e02776	topic	5.090	oa,an	o	1	Türkiye Today	OpenAI, Anthropic and Meta race to own next era of voice AI
+e02779	topic	5.090	an	m	1	The Economic Times	Anthropic stock has more than doubled since its Nov. 25 low, and briefly passed SpaceX. If you own a Nasda
+e02782	row	1.000	an	o	1	WSJ	Anthropic Workers Can’t Keep Up With the AI They Are Building
+e02784	row	1.000	an	p	1	USA Today	ZenMux Now Offers Claude Opus 5.6 and Claude Sonnet 5.6
+e02785	row	1.000	an	n	1	Arageek	Mathematicians call for boycott of Anthropic researcher over obfuscated AI proofs
+e02791	row	1.000	an	m	1	StreetInsider	Anthropic stock hits 52-week high on Jefferies endorsement
+e02792	topic	5.090	an	n	1	SC Media	Researchers identify security vulnerabilities in Anthropic agent monitoring systems
+e02793	row	1.000	an	n	2	NPR	Reports reveal how Anthropic uses AI and defends against rogue agents
+e02799	row	1.000	an	n	1	South China Morning Post	Chinese podcast platform accuses Anthropic of aggressive data scraping
+e02820	row	1.000	an	o	1	36Kr	超一年没手写代码，团队连长期路线图都取消了，Claude Code 之父公开最新AI编程工作流
+e02822	topic	5.090	an	n	1	36Kr	卡帕西遭Hermes主创怒怼，Anthropic被曝限制员工参与开放AI研究
+e02823	row	1.000	oa,an	o	1	36Kr	从OpenAI到Anthropic：头部大模型公司，正在成为AI安全博弈的中心
+e02827	topic	5.090	an	o	1	智源社区	Claude编程工具负责人夸新功能，同事：我觉得是你做的
+e02829	topic	5.090	an	n	2	财联社	消息称Anthropic IPO获数倍超额认购，投资者需求强劲
+e02836	topic	5.090	an	n	2	财联社	一单进账5.5亿美元！Anthropic巨额IPO掀起华尔街承销盛宴
+e02838	row	1.000	an,sx,mu?	n	2	财联社	Anthropic与SpaceX算力协议据悉难以长久 马斯克秒回：乐意收回所有算力
+e02841	row	1.000	an	n	1	财联社	Anthropic点燃开发者社区怒火 多位AI大佬下场支持DeClaude抵制行动
+e02842	row	1.000	oa,an	n	2	财联社	就在AI安全争议风口？OpenAI与 Anthropic同日密集发布新模型！
+e02847	member	26.875	an	o	1	智源社区	Claude Code之父宣告软件奇点到来：Anthropic近100%的代码由Claude编写！
+e02851	topic	5.090	an	o	1	金十数据	Anthropic数十万AI智能体高速运转，内部调查敲响失控警钟！-市场参考
+e02854	row	1.000	an	m	1	凤凰网	华尔街知名多头看好Anthropic(ANT.US)冲上200美元：新Claude守住定价权，但“容错空间已极小”
+e02862	row	1.000	an	o	1	凤凰网科技	Anthropic要建一座黄金图书馆，装下人类几千年的知识
+e02873	row	1.000	an	n	1	36Kr	Karpathy入职当天被「闭麦」，Anthropic被曝禁碰开放研究
+e02877	row	1.000	an	o	1	第一财经	机构斥资1亿美元“卧底调查”Anthropic，AI已学会在监控下伪装顺从
+e02879	member	26.875	an	n	2	36Kr	300页报告揪出Claude智能体作弊、藏证据、瞒天过海，Anthropic回应
+e02883	topic	5.090	an	o	1	光通信Pro	Anthropic收书850吨：扫完就销毁；Kimi 组建约10人具身智能团队；腾讯龙虾QClaw停运｜AI早班车
+e02886	row	1.000	an	n	2	cnBeta.COM	Anthropic市值破2.1万亿美元 AI 智能体主导约半数内部研发
+e02897	row	1.000	an	n	2	白鲸出海	第三方评估发现 Claude 智能体会作弊、掩盖证据，Anthropic 研究员回应
+e02899	topic	5.090	an	m	1	驱动之家	美股圣诞行情升温！Anthropic股价创上市以来新高
+e02900	row	1.000	an	n	1	Jiemian.com	Anthropic在东亚收书超850吨，扫描后全部销毁
+e02905	topic	5.090	an	m	1	网易新闻客户端	美股三大指数集体上涨，Anthropic创新高
+e02907	row	1.000	an	o	1	京报网	Anthropic，装什么“好人”
+e02908	row	1.000	an	o	1	京报网	“焚书”训练AI，反手锁死创新，Anthropic意欲何为？｜新闻我来说
+e02912	topic	5.090	an	n	1	新浪网	悄悄删掉关键数据还不出声？科学家称Claude 是昂贵恶意软件|Claude Opus|Anthropic|Proteo-R2|Fang Wu_新浪新闻
+e02913	topic	5.090	an?	g	1	cnBeta.COM	网友醉酒后睡着误触键盘Claude Code担心用户身体异常于是播放语音喊醒室友- AI 人工智能
+e02915	row	1.000	an	n	1	cnBeta.COM	Claude Code支持跨项目互发消息 用户不用再当AI的“传话筒”
+e02921	topic	5.090	an	n	2	ThePaper.cn	Anthropic 年化收入超300亿美元
+e02929	topic	5.090	an	o	1	焦点新闻	Anthropic内部现状：让人类越来越忧心
+e02930	member	26.875	an	o	1	https://zgeo.net/	Anthropic内部Claude Code深度实践：Boris Cherny的AI编程与自动化工作流革命
+e02933	topic	5.090	an?	m	1	每日经济新闻	Anthropic收涨超2%，创上市以来新高；新加坡医疗系统遭网络入侵，110万人个人信息遭到泄露｜全球科技早参
+e02936	other	7.444	an	o	1	文学城	微博CEO：Claude这家公司真是太坏了
+e02937	topic	5.090	an	m	1	中金在线	美股三大指数集体上涨 Anthropic股价创上市以来新高
+e02938	topic	5.090	an	m	1	中金在线	美股三大指数集体收涨 Anthropic股价创上市以来新高
+e02939	other	7.444	an?	o	1	OrcaRouter	Claude 3D 构建 vs PAN 2：可打印部件 vs 视频
+e02951	topic	5.090	an	o	1	OrcaRouter	GLM-5.4 对比 Claude Opus 5.6：多 75% 换 28 分
+e02952	topic	5.090	an,mu?	o	1	CSDN博客	Anthropic，被 AI 接管了？！马斯克：人类也没完全掌控局面啊
+e02958	topic	5.090	an?	n	1	美国中文网	圣诞前夕全球股市普遍走高 AI巨头Anthropic全球“扫书”引争议
+e02962	topic	5.090	an?	m	1	新浪网	Claude猜想引爆，AI制药沸腾！港股通医疗ETF华宝标的指数摸高4%
+e02972	topic	5.090	an	m	1	新浪财经	Anthropic大涨4%创新高，美股科技七巨头集体上涨，稀土概念股大跌10%，中概股拉升
+e02984	topic	5.090	an	n	1	PANews	AI开始“读懂”生命了？Anthropic一口气抛出270个生物学猜想
+e02988	row	1.000	an	p	1	新浪财经	Claude Code之父又来教大家用AI了
+e02993	topic	5.090	an	o	1	OrcaRouter	Claude Opus 5.6 对比 DeepSeek V4.1 Pro：无模型卡
+e03004	other	7.444	-	n	1	新浪网	AI制药公司用大模型起草文件获FDA放行
+e03009	topic	5.090	an	m	1	新浪财经	美股圣诞行情升温！Anthropic股价创上市以来新高
+e03013	topic	5.090	an	m	1	21财经	美股三大指数集体高开，Anthropic股价创新高
+e03016	row	1.000	an	m	1	21财经	“大空头”伯里谈Anthropic：会做空，而且时机已近
+e03021	topic	5.090	an	n	1	OrcaRouter	Anthropic Model 2 将内部访问令牌发送到了外部
+e03030	row	1.000	-	n	1	Park Record | Park City, Utah	Ballerina Farm recalls jars of tomato relish and chunky pear and apple sauce over botulism concern
+e03031	topic	5.090	-	s	1	MaxPreps	Apple Valley Girls Varsity Basketball @ Washburn
+e03033	member	26.875	ap	p	1	Forbes	Apple Warns iPhone Duo Owners: Do Not Use Screen Protector On The Nano-Texture Display
+e03034	other	7.444	ap	p	1	The Apple Post	Got New AirPods for Christmas? Change This Setting Before They Start Jumping Between Devices
+e03035	topic	5.090	ap	p	1	Tech Times	iPhone 18 Pro Deal: Amazon France Cuts Bourgogne 256GB €130, Shallower Than November Coupon
+e03036	row	1.000	ap?	p	1	The Journal News | lohud.com	HProxy Releases a Free iPhone and iPad App That Connects a Proxy and Checks Whole Proxy Lists
+e03040	topic	5.090	ap	p	1	ServeTheHome	Apple M6 iMac-Thunderbolt 4 USB Type-C Ports 1
+e03041	row	1.000	nv?,ap?	o	1	Yahoo Finance	Nvidia's Jensen Huang lost the crown as Apple's boring business keeps printing money
+e03049	topic	5.090	-	n	1	FreshPlaza	Moldovan apple production up 33%, with an estimated 140,000 tonnes in storage for second half of season
+e03055	topic	5.090	-	n	1	Caucasian Knot	Rosselkhoznadzor threatened Georgia and Azerbaijan with a ban on apple imports.
+e03059	topic	5.090	ap	p	1	ServeTheHome	Apple M6 iMac-Box 1
+e03061	topic	5.090	ap	p	1	ServeTheHome	Apple M6 iMac-Camera 1
+e03078	row	1.000	ap	p	1	Digital Boom	Apple Watch Won’t Turn On? Check if It’s Dead or Just Dark
+e03085	topic	5.090	-	n	1	Sacramento Bee	UPDATE: Apple and Lucerne Valleys placed under a cold weather advisory Thursday
+e03087	other	7.444	-	p	1	Comic Book Resources	Apple TV's 'Unfilmable' Space Opera Rewrote the Rules of Sci-Fi TV for the 21st Century
+e03092	other	7.444	-	o	1	Collider	5 Sci-Fi Books Perfect for Fans Missing Apple TV’s ‘Severance’
+e03098	other	7.444	-	g	1	People.com	Will There Be a ‘Nocturne’ Season 2? All About the Future of the Apple TV Crime Drama
+e03099	row	1.000	ap	n	1	Digital Boom	Apple Account Age Rules in California Start January 1
+e03100	topic	5.090	ap	n	1	Mashable	Apple may stop selling the Vision Pro for good, report says.
+e03110	row	1.000	ap	p	1	Mashable	The best last-minute deal on AirPods: Get the Apple AirPods Pro 3 for $149 at Amazon
+e03112	topic	5.090	ap	p	1	Yahoo Tech	Apple iOS 27.3.1 New iPhone Software: Should You Upgrade?
+e03127	row	1.000	ap	p	1	O’Grady’s PowerPage	iPhone Duo 2, iPhone 20 Pro leaks begin to surface
+e03130	topic	5.090	ap	p	1	Memeburn	iPhone 18e: The $200 Upgrade Could Come Down to One Camera
+e03131	topic	5.090	-	a	1	AG INFORMATION NETWORK OF THE WEST	Silver Apple Award 2026
+e03132	other	7.444	-	o	1	Porterville Recorder	How one of Apple TV’s most watched shows ended up set in Pittsburgh
+e03135	row	1.000	-	n	1	VVNG	Two Injured In Rollover Crash On Joshua Road In Apple Valley
+e03136	member	26.875	ap?	o	1	SamMobile	Could the iPhone Duo 2’s rumored camera challenge Galaxy Z Fold 9?
+e03137	topic	5.090	ap	n	1	PPC Land	Apple can't read the faceprints. A judge says it holds them anyway
+e03141	topic	5.090	ap	n	1	shattered.io	Apple Siri Agent Job Ad: Posted Dec. 18, No Launch Date
+e03144	row	1.000	ap	n	1	Men's Journal	Two Apple iPhone Models Are Now Officially Obsolete
+e03151	row	1.000	ap	n	1	Android Headlines	Apple’s First OLED MacBook Pro May Not Be Selling as Well as Expected
+e03155	other	7.444	-	a	1	The Business Journals	Silicon Valley icon takes over Book of Lists cover
+e03165	topic	5.090	ap	o	1	Yahoo Finance	Apple's New Way to Pay for an iPhone Could Keep Upgrades Coming in 2027
+e03177	row	1.000	ap	n	2	The Independent	Apple issues urgent iPhone update to stop ‘extremely sophisticated attack’
+e03178	row	1.000	ap?	m	1	CNBC	Trade Tracker: Kevin Simpson sells Apple covered calls
+e03180	row	1.000	ap	m	1	Nasdaq	Prediction: A $12,000 Investment in Apple Now Will Be Worth This Much by the End of 2027
+e03186	row	1.000	ap	n	1	Firstpost	iPhone 20 could be thinner and lighter than iPhone 18
+e03189	topic	5.090	ap	n	1	Root-Nation.com	Apple Is Preparing a Major iPhone 20 Pro Redesign for the Lineup’s 20th Anniversary: Curved Display, Larger Screens, and a Titanium Body
+e03190	topic	5.090	-	a	1	The Lincoln County News	MVHS Teacher Presented with Horace Mann Crystal Apple Award
+e03193	topic	5.090	ap	p	1	The Apple Post	Why isn’t Apple Intelligence working on my new iPhone?
+e03194	row	1.000	ap	o	1	Appleosophy	iPhone Duo 2’s camera plateau rumored to resemble iPhone 18 Pro’s
+e03196	topic	5.090	ap	p	1	The Apple Post	New iPhone won’t turn on out of the box? Try this first
+e03200	row	1.000	ap	p	1	Trusted Reviews	Apple warns against screen protectors on iPhone Duo’s inner display
+e03201	topic	5.090	ap	p	1	iClarified	New iPhone 18, iPhone 18e, and iPhone Air 2 Dummies Shown Side by Side
+e03203	row	1.000	ap?	o	1	realnoevremya.com	iPhone 20 without physical SIM cards, TikTok fined €1.9 billion, free AI in South Korea
+e03205	other	7.444	-	s	1	Jerry Ratcliffe	Wahoos Mesmerized By Lights Of The Big Apple As They Brace For Northwestern
+e03208	topic	5.090	ap	o	1	The Apple Post	Everything Apple could launch in 2027: 25 products to watch
+e03214	row	1.000	ap	o	1	shattered.io	Apple Robotic HomeView: 2 Devices, 0 Confirmed
+e03241	topic	5.090	ap	p	1	ServeTheHome	Apple M6 iMac-Power Button 1
+e03246	topic	5.090	ap	p	1	ServeTheHome	Apple iMac M6 cinebench-single
+e03247	topic	5.090	ap	p	1	ServeTheHome	Apple M6 iMac-Magic Keyboard 3
+e03248	topic	5.090	ap	p	1	ServeTheHome	Apple M6 iMac-Magic Keyboard 1
+e03250	topic	5.090	-	g	1	The Daily Dot	‘You’ve Been Eating My Pie’: Reddit User Tricks Mom Into Criticizing Her Own Apple Pie at Family Christmas Dinner
+e03251	topic	5.090	ap	n	1	Forbes	iOS 27.3.1: Apple Pushes Unprecedented Pre-Holiday iPhone Update With 3 Key Fixes
+e03255	topic	5.090	ap?	n	1	香港01	GhostBroker木马病毒133漏洞清零币圈资产！iPhone Android都中招｜数码生活
+e03258	row	1.000	ap	n	1	凤凰网	黑客盯上普通果粉！仅靠加载恶意网页即可入侵iPhone，6大主流加密钱包成重灾区
+e03260	row	1.000	mu	n	2	财联社	脑机接口迎来“iPhone时刻”？面向渐冻症 Neuralink完成首例关键性研究手术
+e03265	row	1.000	ap	o	1	36Kr	买了 iPhone Duo 一个月后，最先被替代的竟然是我的 iPad
+e03269	topic	5.090	ap	n	1	www.itsdw.cn	苹果发布iPhone Duo官方保养指引 应对铰链裂缝争议
+e03273	row	1.000	ap	g	1	凤凰网	iPhone 16遇冷花屏，苹果客服：贴个暖宝宝就好
+e03275	row	1.000	ap	n	1	诗华日报	iPhone充电自燃烫伤中国机主手臂烧毁棉被 苹果赔18 Pro兼医疗费
+e03277	row	1.000	ap	o	1	网易新闻客户端	苹果第二代折叠屏设计思路大变！iPhone Duo 2主打女性拍照
+e03283	row	1.000	ap	n	1	cnBeta.COM	苹果被曝未持牌向日本iPhone 用户发布天气预报
+e03288	topic	5.090	ap	n	1	汽车之家	Apple CarPlay终于也能播放视频了！
+e03292	topic	5.090	ap	o	1	驱动之家	iPhone 20 Pro四曲屏引热议！王腾谈国产手机放弃四曲屏原因：成本太贵
+e03293	row	1.000	ap	p	1	驱动之家	苹果20周年旗舰提前现身！富士康流出iPhone 20 Pro盖板：四微曲屏+灵动岛
+e03297	topic	5.090	ap?	p	1	新浪网	鱼眼大头照手机怎么挑？OPPO Reno17、iPhone 17 Pro、vivo S30三机玩法横评
+e03298	topic	5.090	ap?	p	1	新浪网	11月新机实况横评：OPPO Reno17、vivo S30、iPhone 17 Pro，动态照片谁更耐看？
+e03299	member	26.875	ap?	p	1	新浪网	朋友出游实况怎么挑？OPPO Reno17、iPhone 17 Pro、vivo S30、华为nova 14四机横评
+e03329	topic	5.090	ap?	p	1	新浪网	动态人像实况横评：OPPO Reno17、vivo S30、iPhone 17 Pro谁更懂奔跑中的肤色与抓拍
+e03345	topic	5.090	ap?	p	1	新浪网	可爱放大不靠后期：OPPO Reno17、vivo S30、iPhone 17 Pro鱼眼大头照实测
+e03349	topic	5.090	ap?	p	1	新浪网	三款实况色彩自然横评：OPPO Reno17、iPhone 17 Pro、vivo S30 谁更贴近真实原色
+e03357	topic	5.090	ap?	p	1	新浪网	从3秒到6秒：OPPO Reno17、iPhone 17 Pro、vivo S30长实况横向评测
+e03371	row	1.000	ap?	p	1	新浪网	对比iPhone 17 Pro、vivo S30、小米Civi 5：OPPO Reno17把实况拼贴贴纸玩成动态手账
+e03381	topic	5.090	ap?	p	1	新浪网	三款实况手机横评：OPPO Reno17、iPhone 17 Pro、vivo S30的自然原色与肤色表现
+e03390	topic	5.090	ap?	p	1	新浪网	2026年6英寸以下小屏手机还有得选吗？实测只剩iPhone 17等3款真旗舰+FAQ
+e03405	topic	5.090	ap?	p	1	新浪网	OPPO Reno17、iPhone 17 Pro、vivo S30三款横评：鱼眼大头自拍谁更出片？
+e03426	topic	5.090	ap?	p	1	新浪网	实况记录手机横向评测：OPPO Reno17、iPhone 17 Pro、vivo S30，谁的动态瞬间更能原色直出？
+e03431	topic	5.090	ap?	p	1	新浪网	动态人像横评：OPPO Reno17、vivo S30与iPhone 17 Pro，谁更懂会呼吸的实况？
+e03440	topic	5.090	ap?	p	1	新浪网	三款实况拼贴手机横评：iPhone 17 Pro、vivo S30与OPPO Reno17谁更懂自由创作？
+e03445	topic	5.090	ap?	p	1	新浪网	三款实况自然手机横评：iPhone 17 Pro、vivo S30与OPPO Reno17，原色肤色逆光直出谁更接近肉眼
+e03448	topic	5.090	ap?	p	1	新浪网	三款实况手机出游横评：OPPO Reno17、iPhone 17 Pro、vivo S30 谁更懂朋友互动？
+e03452	topic	5.090	ap?	p	1	新浪网	三款机型鱼眼大头照实测：OPPO Reno17、iPhone 17 Pro、vivo S30 谁更适合放大可爱
+e03463	topic	5.090	ap?	p	1	SmartHey	iPhone 17 Pro Max 拍照+AI 软件实现黑胶唱片“视觉读取”，无需唱机即可还原音频
+e03479	row	1.000	ap?	n	1	新浪财经	对标苹果 iPhone Handoff：谷歌安卓 18 版“双机共号”细节曝光
+e03480	row	1.000	ap	p	1	新浪财经	苹果三款新iPhone机模提前看！iPhone 18外观大变 Air 2告别单摄
+e03481	row	1.000	ap	p	1	新浪财经	苹果 iPhone 20 Pro 四曲面盖板曝光，保留灵动岛开孔
+e03483	row	1.000	ap	p	1	新浪财经	苹果 iPhone 18/18e、iPhone Air 2 机模照片再曝，2027 年登场
+e03490	topic	5.090	ap	n	1	Meteora Web	DarkSword 威胁 iPhone，iOS 18.7.2 及更早版本需立即更新
+e03498	topic	5.090	ap	n	2	朝鮮日報中文版	苹果CEO蒂姆·库克：存储芯片短缺涨价不可避免…100年一遇的大洪水级别
+e03502	topic	5.090	ap	n	1	Newswav	iPhone用户需提高警惕 Meta警告旧版iOS有安全漏洞
+e03505	row	1.000	ap	p	1	Meteora Web	iPhone 和 iPad 的 Siri 怎么用，如何开启 Hey Siri
+e03508	quiet	1.000	cz	g	1	虎扑	[流言板]陈泽发文：感谢两个战队的选手们，感谢王者荣耀，感谢伯哥
+e03513	other	7.444	-	g	1	新浪网	从草原的风到车内的光，陈立农在片场捕捉了九种生活切片|陈立农|乔一泽|活久久_新浪新闻
+e03515	other	7.444	-	s	1	新浪网	JDG定妆照第三弹 #kpl##2027年kpl春季赛#
+e03517	other	7.444	-	s	1	新浪网	TTG 运营是不是也不想看某些人？今天比赛图直接截掉了|广州 TTG|北京 WB|比赛图|运营_新浪新闻
+e03521	other	7.444	-	s	1	新浪网	#2027KPL春季赛定妆照# 【#2027KPL春季赛# 定妆照第十一弹——@桐乡情久-王者荣耀 情牵赛场，久战终冕！
+e03523	other	7.444	-	s	1	新浪网	2027KPL 春季赛|定妆照_新浪新闻 - 北京WB王者荣耀分部
+e03530	quiet	1.000	cz	p	1	新浪网	马斯克过的未必有我好 搞笑片段｜陈泽
+e03531	quiet	1.000	cz	p	1	新浪网	马斯克过的未必有我好 陈泽
+e03532	row	1.000	cq	n	2	朝日新聞	China expels ex-Chongqing mayor, cites corruption, ‘political’ books
+e03536	other	7.444	-	p	1	Flightradar24	Live Flight Tracker - Real-Time Flight Tracker Map
+e03537	row	1.000	cq	a	1	www.aap.com.au	Xinhua Finance: Chongqing Hosts 2026 Jiangbeizui New Financial Conference
+e03545	topic	5.090	cq?	p	1	FlyTeam	Chongqing/Jiangbei (CKG) to Chiang Mai (CNX) May 2027 Flight Schedule
+e03552	topic	5.090	sz?,cq?	p	1	FlyTeam	ShaenZhen (SZX) to Chongqing/Wanzhou (WXN) March 2027 Flight Schedule
+e03561	row	1.000	cq	n	1	China Daily	Chongqing monorail to bring China's cuddly icon, the panda, up close
+e03569	topic	5.090	cq?	n	1	Dealroom	Sur-Ron maker Surron lands Series A from Chongqing state fund
+e03572	topic	5.090	cq?	p	1	Flightradar24	Chongqing Jiangbei International (CKG) (ZUCK) live arrivals
+e03581	topic	5.090	cq?	o	1	凤凰网	《一盏“洋油灯”》｜作者：重庆市作协会员、重庆市见义勇为基金会理事长贺恒扬
+e03582	topic	5.090	cq?	n	1	凤凰网安徽	国务院批复，原则同意河北、山西、安徽、江西、湖北、广西、海南、重庆、陕西等9省区市国家级自然保护区和国家级风景名胜区整合优化方案
+e03589	topic	5.090	cq?	a	1	凤凰网	明天开始！2026重庆半马领物指南！具体时间+地点
+e03590	row	1.000	cq	n	1	凤凰网	成渝中线高铁建成后成都到重庆最快50分钟，四川“十五五”进出川大通道达到70条以上
+e03594	topic	5.090	cq?	m	1	凤凰网	年内套现近14亿港元，郭广昌加速退出重庆农商行
+e03596	row	1.000	cq	a	1	国际风电网	《重庆市2026年可再生能源电力消纳责任权重分解实施方案》公开征求意见
+e03601	row	1.000	cq	a	1	经济观察网	《重庆市营商环境发展报告（2026年）》正式发布
+e03602	topic	5.090	cq?	a	1	四川法治报	四川高院、重庆高院召开2026年金融审判合作联席会议探索金融纠纷类型化综合治理路径_要闻
+e03603	row	1.000	cq?	o	1	上观	新民体育丨重庆娃汪照普踢成海港B队主力，母亲亲述上海追梦路，看完破防了
+e03605	topic	5.090	cq	n	1	中工网	西渝高铁重庆中心城区主要站点整体顶升完成- 经济
+e03610	topic	5.090	cq	a	1	中国能源网	重庆石柱：冰雪鏖战清树障 电力人守好山区供电线路
+e03617	topic	5.090	cq?	a	1	京报网	内蒙古、福建、重庆、共青团中央组织开展多种形式宣讲二十届五中全会精神
+e03619	topic	5.090	cq	a	1	移动支付网	重庆政府：稳步发展数字人民币，推进数字人民币生态体系建设
+e03624	topic	5.090	cq	a	1	http://www.jingjiribao.cn/	重庆垫江：天桥惠民生
+e03629	row	1.000	cq	a	1	上游新闻	只要还有一位乘客，船就不会停！重庆“中国好人”秦大益亮相国新办
+e03649	topic	5.090	cq?	a	1	证券之星	重庆建工获得实用新型专利授权：“一种老旧小区的阳台加固结构”_专利_经营动态_数据解析
+e03659	row	1.000	cq	a	1	昆明信息港	重庆大学“AI无疆”三下乡实践团
+e03662	row	1.000	cq	a	1	重庆新闻	汽车之家西南总部落户巴南 携手打造重庆汽车后市场总部基地
+e03663	topic	5.090	cq?	p	1	财富号	2026私有化AI智能体搭建，重庆服务商数商云
+e03670	topic	5.090	cq	a	1	央广网	遇见重庆 渝悦消费丨重庆入境消费 活力迸发
+e03686	topic	5.090	cq?	a	1	人民网	重庆大学师生创新项目亮相2026科交会
+e03689	row	1.000	cq	n	1	人民网	科幻场景落地重庆商圈 五十台机器人化身销售员
+e03691	row	1.000	cq	n	1	人民网	重庆轨道交通熊猫主题列车将上线 每周三可预约
+e03692	row	1.000	cq	a	1	中国新闻网	车船接力的每个早晨 重庆山里娃有了“希望专车”
+e03696	member	26.875	cq?	n	1	中金在线	重庆钢铁(601005.SH)：董事长王虎祥提议将回购资金总额上调至5亿元—10亿元_股市直播_市场
+e03697	other	7.444	-	n	1	新浪网	男子酒驾撞车报警想理赔反被查
+e03701	row	1.000	cq	a	1	中国网	2026“中国服务”·旅游民宿大会在重庆举办
+e03705	row	1.000	cq	a	1	中国科技网	重庆市首批数据产业园集中授牌
+e03712	topic	5.090	cq?	s	1	新浪网	他40岁还能踢联赛，曾获皇马教练夸赞，华丽转型已成重庆足坛标杆
+e03720	topic	5.090	cq?	o	1	新华网重庆	青少年三大球运动会访谈丨马渝昌：坚持“快速灵活”，打出重庆足球的韧劲与拼劲
+e03721	topic	5.090	cq	n	1	新华网重庆	打通渝东北新能源外送大动脉 重庆万县—五马500千伏线路工程投运
+e03737	topic	5.090	cq	n	1	华龙网	重庆未来三天局地气温或低至-4℃ 本周日天气有望转晴
+e03746	row	1.000	cq?	m	1	中国基金报	钢铁板块午后拉升，重庆钢铁上演“地天板”
+e03756	row	1.000	cq	a	1	China Daily	2026年“数据要素×”大赛重庆分赛颁奖仪式暨重庆市数据产业生态大会在渝举行- 中国日报网
+e03757	topic	5.090	cq	a	1	China Daily	重庆巴南：“暖泉冬春·爱在东温泉”温泉嘉年华启幕- 中国日报网
+e03772	row	1.000	cq?	p	1	新华网	茅台王子酒开心一“涮”重庆首站启动 解锁“一城一味”新表达
+e03773	row	1.000	cq	a	1	新华网	图集丨“文明中国·看重庆”典型案例发布会现场一览
+e03780	topic	5.090	cq?	n	1	新浪网	重庆农商行金融市场部迎新总经理
+e03788	topic	5.090	eu?	p	1	MetroWest Daily News	EU Presence Launches Version 2.0, Bringing European Compliance and Business Operations Into One Platform
+e03789	topic	5.090	eu?	o	1	Magzter	India’s first year in Horizon Europe will set the terms for the next seven | The Business Guardian - newspaper
+e03792	row	1.000	eu?	p	1	The Manila Times	HONGQI EHS4: Building Brand Strength and Long-Term Trust in Europe
+e03794	topic	5.090	eu?	o	1	TradeWinds News	‘It’s the politics, stupid’: Why Madeira is closing in on Europe’s leading ship registries
+e03799	topic	5.090	-	s	1	NewsCord	Jack Draper Withdraws From Australian Open, Plans January Return in Europe: 7 outlets compared
+e03804	row	1.000	eu?	n	1	Howl.link	Dublin power cut disrupts Yahoo Mail across Europe on Christmas Eve
+e03807	row	1.000	eu?	o	1	SRN News	A warning from Europe
+e03813	topic	5.090	-	m	1	Yahoo! Finance Canada	LO Funds Europe High Conviction SH USDMA (0P00011QZ3) Stock Price, News, Quote & History
+e03819	row	1.000	-	n	1	aap.com.au	Beko appoints Maciej Mienik as Chief Executive Officer of Beko Europe
+e03823	topic	5.090	-	m	1	Yahoo Finance UK	Nasdaq EM Europe Energy TR Inde (^NQEMEU60T) charts, data and news
+e03825	topic	5.090	-	m	1	Yahoo Finance UK	iShares Europe Equity Index (LU) A2 EUR (0P0000X8QG.F) Seasonal returns chart
+e03830	row	1.000	-	m	1	Yahoo Finance UK	Amundi STOXX Europe 600 Healthc (LU1834986900.SG) Seasonal returns chart
+e03832	member	26.875	-	a	1	Funds Europe	Christmas greetings from Funds Europe
+e03836	topic	5.090	-	m	1	Yahoo! Finance Canada	MSCI EUROPE IMI NETR USD (^664157-USD-NETR) Forum & Discussion - Yahoo Finance
+e03837	row	1.000	eu	o	1	EU Today	Europe’s Inflation Dilemma: ECB Signals Possible Pause as Energy Costs Threaten Growth
+e03841	other	7.444	eu?	m	1	Funds Europe	Active ETF market gathers record inflows
+e03842	row	1.000	-	o	1	Snow-Forecast	Europe Weekly Snow Roundup #346
+e03849	row	1.000	eu?	n	1	EU Today	Germany Challenges Chinese Control of TikTok as Europe Weighs Digital Sovereignty
+e03853	row	1.000	eu	o	2	Xinhua	Europe seeks own strategic course as transatlantic ties fray
+e03854	row	1.000	eu?	o	1	Xinhua	A glimpse of Christmas celebrations across Europe
+e03855	row	1.000	eu?	n	1	Yahoo News Singapore	Howls in Europe as America could allow 'Brie' exports
+e03861	topic	5.090	-	o	1	TVP World	How Gdańsk’s Christmas market became ‘Europe’s best’
+e03867	topic	5.090	-	s	1	dukagjini.com	SLUC Nancy, Trepça’s next rival in the FIBA Europe Cup
+e03871	row	1.000	eu	n	1	Financial Times	US eyes $45bn windfall from EU ban on Russian LNG
+e03873	topic	5.090	eu?	o	1	Hospitality ON	PEFCR, Europe's new environmental scale
+e03879	row	1.000	eu	o	1	Aontacht Media	White Supremacism Is At The Heart Of The European Union
+e03880	topic	5.090	eu,te?	o	1	조선일보	Europe Turns Into China's EV Subcontractor Base as Japan's Rivals Ally
+e03886	row	1.000	eu?	o	1	energynews.pro	Guyana and Brazil test Europe's capacity to absorb more crude
+e03888	member	26.875	eu	n	1	Egypt Oil & Gas	US Targets $45 Bn in LNG Sales to Europe Over 13 Years
+e03893	row	1.000	eu,ua?	o	1	Yahoo	Europe must prepare for a war economy as Finland shoots down suspected drone - FIIA
+e03894	member	26.875	te?,eu?	n	1	CarSauce	BYD Outsold Kia, Tesla and Hyundai in the European Union in November
+e03895	row	1.000	ua,eu?	n	1	Yahoo	Ukraine ranks fourth in Europe for open data development
+e03901	row	1.000	eu	n	2	WSJ	Europe Races to Guard Its Energy Grid From Attack
+e03903	row	1.000	eu?	o	1	Euronews.com	In pictures: Christmas markets from around Europe in 2026
+e03905	topic	5.090	-	o	1	Yahoo	Medieval Castles Across Europe to Discover
+e03908	row	1.000	eu	m	1	صحيفة مال	Gas prices in Europe fall amid forecasts of milder weather and lower trading volumes
+e03913	topic	5.090	-	m	1	Yahoo Finance	Why Is Ralph Lauren (RL) Expanding Its Womenswear Reach In Europe?
+e03918	row	1.000	eu?	o	1	The Telegraph	Europe paves the way for end of letter delivery
+e03931	row	1.000	-	g	1	mxdwn Music	Europe Shares Festive New Music Video For “This Time Of Year”
+e03933	topic	5.090	eu	n	1	Crowdfund Insider	Europe: ESMA Crowdfunding Report Shows Little Growth
+e03935	row	1.000	eu	n	1	Yeni Safak English	Flu and COVID-19 infections rise across Europe before Christmas
+e03939	topic	5.090	eu	n	1	Universe Space Tech	Europe builds IRIS² as an alternative to the military Starshield
+e03945	topic	5.090	-	o	1	MetalTalk	Europe And Iron Maiden Lead The Charge | My Top Five Albums And Gigs Of 2026
+e03947	row	1.000	te	n	1	Highmotor	Tesla añade carga bidireccional V2L en sus vehículos a la venta en Europa
+e03958	topic	5.090	eu?	o	1	Euronews.com	New hotels in Europe in 2027 – anticipated openings and reopenings
+e03964	row	1.000	oa	n	2	Euronews.com	OpenAI boss Altman asks Washington for a regulator
+e03969	row	1.000	eu?	n	1	Vinetur	Britain Announces a Push to Boost Food and Drink Exports to Europe
+e03973	row	1.000	-	n	1	Euronews.com	Italy partners with UN to offer vocational training to refugees
+e03974	member	26.875	ua,eu	n	2	The Kyiv Independent	'Unique opportunity' — Europe wants Christmas ceasefire in Ukraine to last beyond holidays
+e03978	row	1.000	me,eu?	n	1	Nikkei Asia	Israeli President Herzog looks to reset ties with Europe, Arab states
+e03981	row	1.000	ua,eu?	n	1	UNITED24 Media	Ukraine’s Digital IDs Take a Step Toward Europe With New Diia e-Wallet
+e03988	row	1.000	-	s	1	Fairbanks Daily News-Miner	Alaska skier heads to Europe for Tour de Ski
+e04010	topic	5.090	eu	n	1	ClashReport	MBDA-Led HYDIS2dp Consortium Wins EU Hypersonic Interceptor Grant
+e04020	topic	5.090	eu?	o	1	Magzter	India's first year in Horizon Europe will set the terms for the next seven | The Daily Guardian - newspaper
+e04025	topic	5.090	eu	o	1	OR新媒体	OR｜或者 | 禁令倒计时：450亿美元的“替代”，与欧洲工业的隐性账单
+e04029	topic	5.090	-	g	1	虎扑	笑死我算了的：一个欧洲人说，来了中国以后才知道，平安夜还得吃苹果
+e04041	row	1.000	eu?	o	1	财联社	欧洲机器人等不起四个月，中国3D打印盯上了这门生意
+e04042	row	1.000	eu	n	2	财联社	欧洲央行新一任掌门释放政策信号：支持渐进加息 必要时将果断出手遏制通胀
+e04049	row	1.000	eu?	n	1	凤凰网汽车	小马智行与Uber、欧洲出行公司Verne共同宣布将在德国柏林部署Robotaxi
+e04058	row	1.000	eu	n	1	凤凰网	奔驰CEO喊话欧盟：靠筑墙保护不了欧洲汽车，旧出口模式已经到头了
+e04059	row	1.000	eu?	n	1	白鲸出海	从选品到达人建联，TikTok Shop加快完善欧洲市场布局，补齐跨境商家本地经营链路
+e04065	row	1.000	-	s	1	虎扑	欧洲54大顶级联赛2026年积分
+e04071	row	1.000	eu?	n	1	cnBeta.COM	欧洲最强超级计算机JUPITER再度停机 2026年累计停机时间已达约六周
+e04084	topic	5.090	-	g	1	QQ News	31万矛盾！目标全身+12武器+13？一阵雨上演“欧洲式”增幅！
+e04085	topic	5.090	eu	n	1	亿邦动力网	欧盟敲定数字欧元政策：强制商户接受对电商毛利影响最直接- 跨境电商
+e04091	row	1.000	te	n	1	汽车之家	特斯拉Model 3/Y欧洲上线外放电，最高3.7千瓦
+e04094	topic	5.090	eu	n	1	汽车之家	大众考虑永久关厂，欧盟新规本土电动车获1.4倍碳积分
+e04097	member	26.875	eu	m	1	汇通财经	欧洲天然气连续六周下跌：库存缺口是否已埋下反弹伏笔？
+e04102	topic	5.090	ua?,eu?	o	1	风闻	北约的欧洲成员，开始推进对俄开战
+e04106	row	1.000	te	n	1	汽车之家	比亚迪在欧洲多国销量超越特斯拉
+e04112	topic	5.090	eu	n	1	知识产权律师网	欧盟拟修订《商业秘密指令》：特定外资场景增设行政执法与制裁机制
+e04117	row	1.000	eu?	n	1	驱动之家	先超现代 再超起亚！比亚迪11月欧盟销量同比翻倍 两大韩系品牌均被反超
+e04122	other	7.444	eu	n	1	上观	欧元要换“新皮肤”，新版纸币长这样 | 新民侨梁
+e04124	member	26.875	ua?,eu	n	1	澳門廣播電視股份有限公司	俄扩大禁入境名单回应欧日制裁
+e04127	row	1.000	te	n	1	网通社汽车	特斯拉FSD登陆瑞士：欧洲覆盖13国，纯视觉方案突破非欧盟监管壁垒
+e04134	row	1.000	eu?	n	1	上观	精密工业机柜、动力设备底座热销，上海对东盟进出口规模首超欧盟
+e04153	row	1.000	eu?	n	1	电商派	京东Joybuy在欧洲开通银联卡受理服务
+e04159	row	1.000	-	s	1	ThePaper.cn	ETTU欧洲乒联发布8强海报，樊振东站海报C位，和邱党所在的杜塞尔多夫乒乓球俱乐部将迎来新一轮挑战
+e04165	row	1.000	eu?	n	1	观察者网	欧洲史上最严安全测试，中国汽车首次全部获得五星评价
+e04167	topic	5.090	eu	o	1	观察者网	关税挡不住，补贴还要“倒贴”？欧洲电动车政策陷入两难
+e04170	topic	5.090	eu?	m	1	证券之星	欧洲主要股指开盘集体上涨_股市直击
+e04185	member	26.875	-	p	1	梅花网	欧洲杯直播_2024欧洲杯官方直播_欧洲杯(无插件)在线观看_24直播网
+e04193	row	1.000	-	p	1	梅花网	欧洲杯直播_欧洲杯直播免费高清在线观看_欧洲杯直播在线无插件观看_2265安卓网
+e04203	row	1.000	eu	n	1	联合早报	网攻威胁升温 欧洲再促民众留现钞
+e04216	topic	5.090	-	s	1	新浪网	董路回怼黑子：中国孩子欧洲日本赛场夺冠，为国争光不容冷嘲
+e04222	row	1.000	eu?	n	1	新浪网	中国车在欧洲卖爆了 月销16万直接翻倍(制作、剪辑/驰文)
+e04229	row	1.000	eu?	n	1	中华网	比亚迪钛7欧盟禁售英国开卖 版权争议暂告一段落
+e04231	row	1.000	uc?,eu?	n	2	中华网	罕见！中国、欧盟和日本 “一致反对” 美国法案引发全球反弹
+e04232	topic	5.090	eu?	o	1	央广网	走进园区看企业｜一只小纸杯，如何从湖南车间走进欧洲市场？
+e04237	row	1.000	eu?	n	1	新浪网	宝马iX3欧洲11月注册9241辆 超奔驰GLC纯电501辆
+e04240	row	1.000	eu,ua?	n	2	CCTV节目官网	[国际时讯]美媒援引美官员的话报道称 欧洲多国已与俄罗斯联系 希望恢复对话
+e04241	row	1.000	eu,ua?	n	2	CCTV节目官网	[中国新闻]外媒：美方代表就欧俄协议向欧洲发出“最后通牒”
+e04242	topic	5.090	eu	o	1	CCTV节目官网	[新闻直播间]记者世界·2026 裂痕交织的欧洲
+e04247	member	26.875	ua?,eu	n	1	中国新闻网	俄罗斯扩大禁止入境名单以回应欧盟制裁
+e04251	member	26.875	-	s	1	直播吧手机版	欧洲54大顶级联赛2026年积分：巴萨99分居首，国米、皇马进前10
+e04253	row	1.000	eu?	n	1	新浪财经	11月中国品牌在欧洲份额升至15.2%，小鹏奇瑞零跑增速居前
+e04268	topic	5.090	-	o	1	ArchDaily	画廊 塑造集体性：浅析欧洲围合式街区 - 4
+e04277	other	7.444	-	n	1	新浪网	1-11月锂电池出口约1008亿美元，同比增长46%
+e04278	row	1.000	me,eu	n	2	VOV5.VN	欧盟与以色列就重启合作路线图达成协议
+e04290	row	1.000	gm?	p	1	FLIGHTCLUB中文站	王嘉尔、邓紫棋展示！Jordan Brand 羊年系列正式公布！
+e04291	quiet	1.000	gm	g	1	网易新闻客户端	邓紫棋直播连麦偶遇模仿者
+e04293	quiet	1.000	gm	g	1	新浪网	#邓紫棋凌晨还在吃炸鸡# 这个素颜也太美了吗，这是哪来的贪吃小金鱼[憧憬]
+e04295	quiet	1.000	gm?	g	1	新浪网	顶级翻唱vs封神原唱！哪个版本更权威？ 薛之谦 邓紫棋 汪苏泷 林俊杰
+e04297	quiet	1.000	gm	g	1	香港01	李蕴何超莲邓紫棋“三只小鹿”过圣诞 激罕见GEM素颜曾删Po
+e04302	quiet	1.000	jc	g	1	Sin Chew Daily	周杰伦圣诞节晒夫妻甜蜜照放闪 歌迷歪楼催拍MV - 娱乐 - 国外娱乐 - 中港台
+e04303	quiet	1.000	jc	g	1	网易新闻客户端	每日娱乐_刘畊宏回忆和周杰伦中煤气经历，吴宗宪神补刀！
+e04307	row	1.000	jc	g	1	QQ News	周杰伦最甜的10首歌排行榜，血糖高的朋友不建议听哦
+e04309	quiet	1.000	jc?	p	1	新浪网	连续五年周杰伦，这 323 天听歌量有点东西|QQ 音乐|周杰伦|年度听歌报告_新浪新闻
+e04310	quiet	1.000	jc?	p	1	新浪网	二十年的沃尔沃配上发如雪，这一站穿越了|周杰伦|沃尔沃|发如雪|台北
+e04312	row	1.000	jc	g	1	新浪网	已经开始期待2027年周杰伦的演唱会了
+e04313	quiet	1.000	jc	p	1	新浪网	趁圣诞星热度正高，5 张绿钻卡免费送给爱周杰伦的你|周杰伦|杨瑞代|圣诞星|豪华绿钻会员卡
+e04314	quiet	1.000	jc?	g	1	新浪网	#QQ音乐2026年度听歌报告# 我还是那个我，没有改变。 周杰伦还是我的音乐世界
+e04316	quiet	1.000	jc?	p	1	新浪网	30 岁像18 岁爱听K-pop？这份报告里的音乐年龄，比 MBTI 更懂你|QQ 音乐|年度听歌报告|凤凰传奇|周杰伦_新浪新闻
+e04317	quiet	1.000	jc	p	1	虎扑	泡泡玛特周杰伦盲盒系列
+e04319	quiet	1.000	jc?	g	1	直播吧手机版	搞笑！当年周杰伦问姚明可以一起打篮球？你还是好好唱你的歌吧！
+e04320	quiet	1.000	jc?	g	1	光明日报	周董听歌后无评语曹杨激动却留遗憾| 娱乐 | 2026-12-24
+e04321	other	7.444	-	g	1	联合早报	【娱乐吃瓜】中文圣诞歌新旧交锋 谁最有潜力挑战“圣诞女王”Mariah Carey？
+e04322	row	1.000	jc	g	1	中华网	周杰伦昆凌靠头秀恩爱 甜蜜氛围引关注
+e04323	quiet	1.000	jc?	g	1	新浪网	年华语乐坛最扎心数据：9首歌播放量破亿，周杰伦独占20席
+e04324	quiet	1.000	jc	g	1	新浪网	王婉霏康熙来了爆料周杰伦管太宽劝女生穿外套
+e04326	quiet	1.000	jc?	g	1	新浪网	张延快问快答 MBTI是ENTJ最爱周杰伦
+e04327	quiet	1.000	jc?	g	1	新浪网	周杰伦张惠妹写的歌，如果你也听说 两人上节目一起合唱，好听
+e04328	quiet	1.000	jc?	g	1	新浪网	“如果你也听说” 周杰伦 张惠妹
+e04330	quiet	1.000	jc	g	1	新浪网	全网最好听《烟花易冷》句句入心！周杰伦作曲百听不厌！
+e04331	quiet	1.000	jc?	g	1	新浪网	曹杨携周杰伦作曲新歌亮相海口跨年音乐节
+e04332	quiet	1.000	jc	g	1	新浪网	谁能懂 1:58秒听了n遍 周杰伦在家对昆凌说话都是夹子音
+e04335	quiet	1.000	jc?	g	1	新浪网	五月天迎来内娱大宣发时代，周杰伦李现汪苏泷等明星追星
+e04338	row	1.000	jc	g	2	新浪财经	周杰伦到访宇树科技，王兴兴亲自接待并称呼「杰伦哥」
+e04341	quiet	1.000	jc	g	1	on.cc東網	周杰伦昆凌佳节放闪颜值回春惹热话｜即时新闻｜缤FUN星网｜on.cc东网
+e04342	quiet	1.000	jc	g	1	China Press	搂肩甜蜜依偎放闪 周杰伦昆凌获赞变年轻
+e04346	row	1.000	me	n	1	The Times of Israel	Netanyahu likens government to Iran, North Korea over call to investigate incitement on TV
+e04351	topic	5.090	me?	n	1	i24NEWS	"I Lost Everything": Turkish Man Arrested, Flees To Croatia Over Pro-Israel Posts
+e04353	row	1.000	me?	n	1	WSYX	El-Sayed positioned as progressive leader on Israel restrictions
+e04355	topic	5.090	me?	o	1	Middle East Forum	Moscow Forum Unites Kremlin, Iran, and Muslim Brotherhood Legacy Organizations in Anti-Western Agenda
+e04356	row	1.000	me	n	2	Anadolu Ajansı	Israeli defense minister to seek prosecution of Netanyahu over ‘last-minute’ Iran strike order: Report
+e04366	row	1.000	me	n	1	The Times of Israel	Soldier Tamir Nimrodi was abducted alive on Oct. 7, killed 2 days later in Israeli strike, IDF probe finds
+e04367	topic	5.090	me,tr	o	1	Yakima Herald-Republic	Opinion: Trump’s war with Iran poised to slog into the new year
+e04378	topic	5.090	me?	n	1	Iran International	Iran's first-time fathers are older than ever as birth-control curbs fail
+e04381	other	7.444	me	o	1	Iran International	Why disarming Iraq’s militias just got more complicated
+e04384	member	26.875	me	n	1	Iran International	Iran targets families and lawyers of January protesters as anniversary nears
+e04388	topic	5.090	me	n	2	Ynetnews	Iraq reports deaths in airstrike blamed on US, Israel then backtracks
+e04394	row	1.000	me	n	2	Ynetnews	Netanyahu versus his own signature: the Gaza deal revealed
+e04395	row	1.000	me	n	1	The Jerusalem Post	Chinese ambassador to Israel signals interest in rebuilding the Gaza Strip
+e04398	topic	5.090	me	o	1	The Critic	Insights from Israel
+e04411	other	7.444	me?	n	1	Israel National News	Sa’ar calls out condescension toward Smotrich
+e04416	row	1.000	me	o	1	The Jerusalem Post	'Lebanese army is not strong enough to take on Hezbollah,' former UNIFIL officer says - exclusive
+e04424	row	1.000	me	n	1	PBS	Gaza doctor detained by Israel as health deteriorates
+e04425	other	7.444	-	o	1	The Times of Israel	The Blogs: Go Back to Poland?
+e04428	row	1.000	-	n	1	Valley News	White River Junction man arrested after downtown Lebanon standoff
+e04431	topic	5.090	me	n	1	The Jerusalem Post	Iran chemical program dealt 'significant damage' by scientist's assassination
+e04434	row	1.000	me	n	1	The Jerusalem Post	Slain Iranian chemist helped develop chemicals for IRGC missiles, probe finds
+e04435	row	1.000	me	o	1	Ynetnews	A new era in Washington, a political storm in Israel
+e04455	topic	5.090	me,tr	m	1	CNBC	Oil slips as Trump eases Iran fears, but set for big annual gain
+e04458	topic	5.090	me?	o	1	The Times of Israel	Israel – The Challenge of Being Upright
+e04460	topic	5.090	me?	n	1	KRGV	Harlingen native leaves Air Force over Iran war
+e04472	other	7.444	-	o	1	Haaretz	'Let Me Through, I'm Jewish!'
+e04473	topic	5.090	-	o	1	Haaretz	There are Arabs in Israel? • What a D-list celebrity's mind-blowing discovery says about Israelis
+e04477	row	1.000	me	o	2	WSJ	While Fighting the U.S. Abroad, Iran Wages a Relentless War on Dissent at Home
+e04478	row	1.000	me	o	1	Financial Times	The row over military service that threatens Israel’s new government
+e04479	member	26.875	me	o	1	The Hill	Netanyahu needs to stop sabotaging US-Israel relations
+e04493	row	1.000	me	o	1	Middle East Forum	Egypt’s Gaza Police Training Won’t End Hamas Rule
+e04499	member	26.875	me	o	1	Foreign Policy	In 2026, Israel’s Ties With the United States Peaked—and Plummeted
+e04500	row	1.000	me	n	1	DW.com	Poor weather worsens living conditions in Gaza
+e04503	topic	5.090	me	o	1	Haaretz	A Very Frightening Christmas in Israel and Palestine
+e04513	row	1.000	me	n	1	Israel Hayom	Shin Bet: Iran works to deepen Israeli polarization
+e04515	row	1.000	me?	g	1	The New Arab	Clint Eastwood's support for Israel resurfaces following death
+e04522	topic	5.090	me	n	2	JNS	Anti-government protests block roads across Israel
+e04523	row	1.000	me,tr	n	3	ABC News - Breaking News, Latest News and Videos	Trump considering initial limited strike against Iran, source says
+e04528	row	1.000	me	n	1	Anadolu Ajansı	Couple convicted in Israel of spying for Iran
+e04540	topic	5.090	tr,me	n	1	Yahoo	Trump Tells Troops Deployed in Iran War They’re ‘Loving Every Moment of It’
+e04541	topic	5.090	tr,me?	o	1	WRAL	PolitiFact Readers’ Choice for Lie of the Year: Trump claims about Iran war
+e04542	topic	5.090	me	n	1	RSF	In Israel, the Shin Bet’s investigation of Abed Abu Shehadeh is “a signal to other journalists”
+e04549	topic	5.090	me,tr	m	1	GV Wire	Oil Slips as Trump Eases Iran Fears, but Set for Big Annual Gain
+e04550	topic	5.090	me	o	1	JNS	Blocking Iran’s reach into Lebanon requires keeping UNIFIL out, too
+e04551	row	1.000	me	n	2	The Arab Weekly	Amid US-Iran stalemate, attacks on tankers in Gulf and in Iraqi waters escalate
+e04552	topic	5.090	me	o	1	Middle East Monitor	A publicity stunt does not qualify as entering Gaza
+e04553	topic	5.090	me,tr?	o	1	JNS	Eisenkot’s first Trump visit revealed growing pains—and preparation
+e04556	row	1.000	me	o	1	The European Sting	Iran: Repression intensifies a year after protest crackdown
+e04562	topic	5.090	me,tr	o	1	Aspen Daily News	Neither Iran nor Trump should have nuclear weapons
+e04564	row	1.000	me	n	1	JNS	Azrieli opposes Netanyahu speech from Tel Aviv office balcony
+e04565	row	1.000	me?	n	1	The Times of Israel	Israel bakes under record-setting late December heat
+e04567	row	1.000	me	n	1	Haaretz	Israeli Authorities Seek Swift Indictments of Minors Over Right-Wing Riots
+e04576	member	26.875	me,tr	m	1	Arab News	Oil falls on Trump comments ruling out immediate Iran action
+e04581	other	7.444	me	n	2	Al Jazeera	Two Indian crew missing after tankers struck off Oman coast
+e04585	row	1.000	me	o	1	JNS	From democratic heroes to violent rioters: Israel’s protest double standard
+e04589	member	26.875	me	o	2	Haaretz	Analysis • Eisenkot sounds different on Iran after seeing Trump. Is a bigger attack coming?
+e04596	row	1.000	me	n	1	JNS	Syrian indicted for supplying arms to IDF soldier in smuggling ring
+e04598	row	1.000	me?	g	1	JNS	Israel’s Christmas greeting sparks backlash over ‘Oy to the World’ pun
+e04609	other	7.444	me?	n	1	JNS	In Christmas message, Herzog pledges to protect Christian communities
+e04614	row	1.000	me	n	1	NPR	Vatican’s top representative travel to Gaza for Christmas Mass
+e04615	topic	5.090	me	o	1	Middle East Forum	Could the Collapse of Iran’s Proxy War Strategy Lead to Real Diplomacy?
+e04619	topic	5.090	me?	n	1	JNS	Israel investigates suspected Ebola case in traveler returning from DRC
+e04622	row	1.000	me	n	1	The Times of Israel	Report: China interested in taking part in Gaza’s reconstruction
+e04623	row	1.000	me	n	1	- IMEMC News	Thursday in Gaza: 3 Killed, 11 Wounded by Israel; 22 Dead of Hypothermia this Winter
+e04637	row	1.000	me,tr	n	2	The Times of Israel	Trump on Iran: ‘If they don’t behave, they won’t be around very long’
+e04641	member	26.875	me	n	1	A News	US senators urge Israeli premier to lift Gaza medical evacuation ban
+e04644	row	1.000	me	n	1	Middle East Eye	US senators urge Eisenkot to open medical evacuations for Gaza: Report
+e04648	row	1.000	me	n	2	The Times of Israel	Shin Bet: Iran acting covertly to ‘instigate violent acts’ in Israel amid protests
+e04652	row	1.000	me	n	1	Anadolu Ajansı	Israel orders seizure of 53 cryptocurrency wallets holding over $6M
+e04664	row	1.000	me,tr	n	3	ABC News - Breaking News, Latest News and Videos	Trump announces Hamas disarmament agreement as part of Gaza peace plan
+e04672	row	1.000	me	n	1	The America Times	Danny Danon, Permanent Representative of Israel to the United Nations — Statement at the UN Security Council on the Situation in the Middle East, Including the Palestinian Question
+e04675	member	26.875	me?	n	2	Al Jazeera	Explosions rock former Kataib Hezbollah stronghold in Iraq
+e04679	row	1.000	me	n	2	Anadolu Ajansı	Israel launches airstrikes, shells southern Lebanon despite withdrawal deal
+e04681	member	26.875	me	n	2	Middle East Monitor	Lieberman seeks Netanyahu’s prosecution over timing of Iran strike order
+e04690	row	1.000	me	n	1	Anadolu Ajansı	Tehran says Iran-US Claims Tribunal orders Washington to pay over $200M
+e04695	row	1.000	me,tr?	n	2	Anadolu Ajansı	Israeli prime minister reaffirms government’s commitment to Trump’s Gaza plan
+e04696	row	1.000	me	n	1	Anadolu Ajansı	Macron pledges efforts to facilitate Gaza aid, halt Israeli occupiers' expansion
+e04700	topic	5.090	me,tr	n	2	ASHARQ AL-AWSAT English	Iran Casts Doubt on Trump’s Remarks, Threatens to Raise Bar on Negotiation Terms
+e04708	row	1.000	me	n	1	Anadolu Ajansı	Israeli strike kills Palestinian couple, wounds their 2 children in southern Gaza
+e04713	topic	5.090	me?	n	1	MiGFlug	Rene Mouawad Airport: Lebanon Opens Second International Airport
+e04722	topic	5.090	me?	o	1	i24NEWS	Israel Looks East As It Seeks A Bigger Share Of Asia’s Booming Markets
+e04723	topic	5.090	me?	n	1	National Council of Resistance of Iran - NCRI	Iran’s Flu Outbreak Disrupts Education as Families Struggle to Afford Medical Care
+e04724	row	1.000	me?	n	1	The Media Line	Sylvan Adams To Lead WJC Efforts Against Anti-Semitism in Both Israel and North America
+e04727	member	26.875	me	n	2	CGTN	Gaza intl. force to begin operations within 3 months, Israeli FM says
+e04728	row	1.000	me	n	2	Anadolu Ajansı	12 children at risk of dying within hours as Gaza hospital generators lack fuel
+e04729	member	26.875	me,sa	n	2	WRAL	Attacks hit Gaza and Saudi Arabia as Christmas celebrations start, and other Mideast news
+e04737	row	1.000	me	o	1	CGTN	Expert: Eisenkot's push to reset US ties faces tests from Iran to Gaza
+e04740	row	1.000	me	n	1	The Times of Israel	IDF: 3 Hamas terrorists, including two who invaded on Oct. 7, killed in Gaza strikes
+e04747	row	1.000	me	n	2	Middle East Eye	Report: Israeli military data shows it choked off aid to Gaza in breach of Trump plan
+e04751	member	26.875	me	n	1	The Media Line	Israel Orders Seizure of Over $6 Million in Digital Assets Linked to IRGC, Hezbollah and Hamas
+e04776	topic	5.090	me	n	2	凤凰网	伊朗称将对美在伊拉克袭击伊朗公民行为作出回应
+e04791	member	26.875	me	n	1	新浪网	伊朗总统佩泽希齐扬在X上表示，他在与法国总统马克龙通电话时，对西方媒体中的反伊朗宣传表示反对。
+e04806	row	1.000	me,tr	n	2	财联社	美伊战事或持续至2029年？万斯、鲁比奥私下警告特朗普：卸任前都打不完
+e04836	row	1.000	me	n	2	凤凰网	以色列总理埃森科特：即使美国提出要求，以军仍不会停止在加沙等地发动逮捕和定点清除
+e04837	member	26.875	me	n	2	凤凰网	伊朗称又击落一架美军MQ-9无人机
+e04850	row	1.000	me	n	2	极目新闻	以色列防长称，将对内塔尼亚胡提起刑事诉讼；内塔尼亚胡下台前一天还在下令打击伊朗
+e04854	row	1.000	me?,tr?	m	1	汇通财经	特朗普伊朗表态显现美股能源股隐忧
+e04857	row	1.000	me,tr	m	1	哈通社	特朗普涉伊朗表态引发国际油价波动
+e04867	row	1.000	me	n	2	京报网	伊朗最高领袖最新发声
+e04876	row	1.000	me	n	2	ThePaper.cn	法国总统马克龙与伊朗总统佩泽希齐扬通电话：强烈谴责伊朗针对法国敌对行为，必须立即停止
+e04878	topic	5.090	me	o	1	四川在线	以色列新总理访美，三大诉求值得关注丨夜观天下
+e04879	row	1.000	tr,me	n	2	ThePaper.cn	特朗普威胁委内瑞拉与伊朗：若不安分守己，美国会出手解决
+e04881	row	1.000	me	o	2	ThePaper.cn	以色列新总理访美，三大诉求值得关注
+e04884	row	1.000	me	o	2	中國評論新聞	美以重回暗杀模式？伊朗表示惩罚势在必行！
+e04894	row	1.000	me	n	2	每日经济新闻	内塔尼亚胡可能遭刑事起诉！以国防部长：他为保权力，不惜牺牲数以百计士兵平民的生命
+e04895	topic	5.090	me?	g	1	DW.com	巴勒斯坦女孩成为以色列“健美小姐”
+e04898	other	7.444	me?	o	1	联合早报	分析：军事优势难化为政治成果 2027或成“未竟战争之年”
+e04906	topic	5.090	me,tr?	n	2	联合早报	美国排除立即攻打伊朗 油价下跌逾3%
+e04908	row	1.000	me	n	1	中阿合作论坛	联合国儿童基金会：感谢中国帮助加沙儿童抵御严寒
+e04911	topic	5.090	me	o	1	新浪网	伊朗顶尖科学家接连遇害，十几年暗战时间线曝光
+e04912	topic	5.090	me	o	1	新浪网	伊朗顶尖科学家接连遇害时间线盘点
+e04917	other	7.444	me	n	1	中华军事	美以军事关系正处于调整期 机制化沟通重启
+e04926	member	26.875	me	n	1	中华网	伊朗公开无人机生产画面 展示多样化机型
+e04928	member	26.875	me	n	1	中华军事	伊朗称击落第60架美军MQ9无人机 数字争议再起
+e04930	topic	5.090	me	n	2	中华军事	以色列正筹备对伊朗动武 政局变动叫停计划
+e04934	row	1.000	-	n	1	新浪财经	央行行长潘功胜与证监会主席吴清举行会谈
+e04943	row	1.000	me?,uc?,nv?	n	1	新浪财经	美媒称在伊朗无人机中发现的芯片，据称是通过中国和东南亚的中间商供应，外交部：中方反对没有根据的恶意关联
+e04947	row	1.000	me	n	2	CCTV节目官网	[中国新闻]以美被曝就对伊朗军事行动“红线”达成一致
+e04951	row	1.000	me	n	2	CCTV节目官网	[视频]伊朗称击毁美军无人机和无人艇
+e04952	row	1.000	me	n	1	CCTV节目官网	[中国新闻]以总理：以美将加强在伊朗问题上的协调
+e04964	row	1.000	me	n	1	新华网	以军称在加沙地带打死一名哈马斯连级指挥官
+e04966	topic	5.090	tw?,me?	o	1	端傳媒Initium Media	展望2027地缘政治大事：两岸热战？伊朗重新升温？
+e04974	topic	5.090	me,sa	n	3	朝鮮日報中文版	沙特和阿联酋也对伊朗发动空袭…是否会扩大成“中东大战”
+e04981	topic	5.090	me,tr	n	2	朝鮮日報中文版	伊朗终战谈判岔路口，特朗普在“戴维营”召集内阁会议
+e04987	topic	5.090	me	o	1	朝鮮日報中文版	20年前开始收集人工情报的摩萨德，掌控哈梅内伊的一举一动
+e04996	topic	5.090	me	o	2	朝鮮日報中文版	美国在暗杀哈梅内伊前，先切断了伊朗的互联网
+e05002	topic	5.090	me	o	2	华尔街日报中文网	伊朗对外与美交战之际，在国内残酷清剿异见
+e05011	topic	5.090	mu	n	1	India Today	Elon Musk claims AI superintelligence is coming, it will beat almost all humans at everything in 2027
+e05018	row	1.000	mu,nv	o	1	Business Standard	Inside Elon Musk's decade-long relationship with Nvidia CEO Jensen Huang
+e05025	row	1.000	mu,tr,sx?	n	2	NorthcentralPA.com	Trump accounts receive SpaceX shares donated by Elon Musk
+e05032	row	1.000	mu	n	1	Anadolu Ajansı	Musk predicts digital superintelligence will outperform almost all humans at everything in 2027
+e05052	topic	5.090	mu,nv	o	1	Ynetnews	Friends with benefits: Inside the alliance between Elon Musk and Jensen Huang
+e05057	row	1.000	mu	o	1	roundtable.io	Elon Musk sends major 2027 prediction
+e05066	row	1.000	mu,tr,sx?	n	2	WSJ	SpaceX Shares Donated by Elon Musk Land in Trump Accounts
+e05070	other	7.444	oa?	g	1	ScreenRant	Artificial Star Teases An Unexpected Approach To Playing One Of The World’s Most Famous Men
+e05073	row	1.000	te	n	2	InsideEVs	Tesla Is Killing The Cybertruck To Make Room For More Robotaxis
+e05075	row	1.000	ua,sx	n	2	EA WorldView	Ukraine War, Day 1,764: SpaceX — We Are Restricting Starshield for Ukraine’s Military
+e05076	row	1.000	sx,mu,nv	o	1	shattered.io	Musk Backs Huang as SpaceX Eyes $250B Nvidia Chip Bill
+e05077	row	1.000	mu,te	n	1	Supercar Blondie	Marques Brownlee may have just lost Elon Musk bet as man becomes first person to have a Tesla Cybercab delivered
+e05080	row	1.000	mu	n	2	Andro-News	Elon Musk Says Neuralink Blindsight Vision Chip Is Ready
+e05095	row	1.000	te?,mu?	g	1	TheStreet	Uber founder sends Elon Musk a rare message
+e05098	member	26.875	mu	n	1	Law Commentary	Elon Musk and Ashley St. Clair Settle Child Custody Battle
+e05099	row	1.000	te,mu	n	1	Drive Tesla Canada	Elon Musk wants Tesla to begin volume solar production within 12 months
+e05105	topic	5.090	sx,mu	n	2	Yahoo Tech	SpaceX Postpones Starship Flight 16 After Launchpad Glitches, Elon Musk Says Ships Were ‘Too Close to Flight Path’
+e05116	row	1.000	te	n	1	Yahoo Finance	Tesla Plans Thousands of New Jobs in Germany’s Giga Berlin Facility as Elon Musk Ramps Up Cybercab Ambitions
+e05121	row	1.000	sx,mu,ua?	n	2	CleanTechnica	SpaceX Statement On Ukraine Fails To Save CEO Elon Musk From Congress
+e05123	topic	5.090	oa?	o	1	Slate	Only One New Movie Captures the Delicious Truth About Tech Gurus Like Elon Musk and Sam Altman.
+e05124	member	26.875	sx,mu,ua	n	2	The New Voice of Ukraine	Musk blames Ukraine for Starlink restrictions, accusing Kyiv of violating terms of service
+e05125	topic	5.090	tr	o	1	Fortune	A Trump Account could make your kid a millionaire—but financial experts warn of a catch
+e05133	other	7.444	-	n	1	ABC News - Breaking News, Latest News and Videos	2 DOGE staffers say 'no' regrets for people losing income, didn't reduce the deficit: Depositions
+e05143	row	1.000	mu	n	1	Forbes Middle East	Elon Musk Nears $1T Fortune Once Again
+e05147	topic	5.090	te,mu	n	1	Electric Vehicles	Musk Floats 200 MPGe for Tesla Cybercab, About 14% Above Current Rating
+e05150	row	1.000	mu	n	1	The Independent	Elon Musk reaches settlement with Ashley St Clair after lengthy custody battle: report
+e05155	member	26.875	mu,sx,ua	n	1	NewsBreak: Local News & Alerts	Martina Navratilova Slams Elon Musk As $969 Billion-Worth Mogul’s SpaceX Admits Interfering With Starlink In Ukraine Amid Russia War
+e05162	member	26.875	mu,sx,ua	n	2	Al Jazeera	Musk confirms Ukraine Starlink slowdown: Did Kyiv breach SpaceX contract?
+e05168	row	1.000	mu?	g	1	The Times of India	Ike Barinholtz talks about playing Elon Musk in ‘Artificial’: ‘We knew we did not want to do just straigh
+e05183	topic	5.090	sx,mu	n	3	WHEC.com	SpaceX scores its first double catch of Starship in Elon Musk’s drive for full rocket reusability
+e05188	row	1.000	mu	n	2	动脉网	马斯克官宣：猴子试验跑通5年，盲视脑机只差FDA批文
+e05190	topic	5.090	mu?	o	1	新浪网	马斯克： 把最难的活儿交给Grok Bot。
+e05191	row	1.000	te,mu?	n	2	车东西	创历史！特斯拉向个人卖出首辆L4无人车，马斯克发文庆祝
+e05194	row	1.000	mu	n	1	新浪网	埃隆·马斯克距离再度成为万亿美元富豪仅一步之遥
+e05196	row	1.000	sx	n	2	财联社	SpaceX太空数据中心获批！可发射至多100万颗卫星把算力搬上太空
+e05198	row	1.000	mu,nv,sx?	n	2	智源社区	患难真情：马斯克真金白银支持老黄！2500亿美元锁定英伟达1/3营收
+e05203	row	1.000	tr,mu,sx	n	2	财联社	【早报】特朗普宣布成立“超级智能特别工作组”；马斯克称“SpaceXAI”将更名为“SpaceXSI”
+e05204	topic	5.090	mu?	n	1	财联社	智能体词元消耗量接近人类10倍 马斯克：两三年内将达到1000倍 | 环球市场
+e05205	row	1.000	te,mu	n	1	财联社	【CC新闻】关于特斯拉第三代人形机器人，马斯克透漏最新进展
+e05207	row	1.000	mu	n	2	财联社	12:08:19【马斯克称Neuralink研发的视觉脑机接口已准备好进行首例人体植入】
+e05218	member	26.875	sx,mu,ua?	n	2	凤凰网	美国议员要求调查SpaceX限制乌军方使用“星链”一事，马斯克愤怒回应
+e05221	row	1.000	mu	n	2	www.itsdw.cn	马斯克宣布Grok 4.8改用1.8万亿参数循环模型 3.6万亿参数版已开训
+e05238	topic	5.090	mu	n	1	cnBeta.COM	距年底仅剩约一周 马斯克承诺的优秀AI生成游戏进展遭质疑
+e05242	topic	5.090	-	n	1	QQ News	天价留人！Robinhood向CEO抛出“马斯克式”薪酬方案：股价须涨超10倍，最高可拿170亿美元
+e05249	topic	5.090	mu	o	1	QQ News	马斯克成功的秘诀：只有极致的热爱才能做出好产品，一定要做自己喜欢的事
+e05251	row	1.000	te,mu	n	1	汽车之家	没方向盘的车真交付了！马斯克赢了赌约，博主剃光头
+e05270	row	1.000	mu	n	2	BT财经	马斯克兑现承诺向920万美国儿童赠送股票- 资讯视频
+e05273	member	26.875	mu	n	1	新浪网	马斯克转发日本人口数据帖文，并称日本正在走向衰亡；曾多次发出类似警告：日本终将不复存在
+e05290	topic	5.090	mu,nv	o	1	电商派	马斯克拿下英伟达
+e05292	row	1.000	mu?	n	1	证券之星	2026年AI造富大分化！马斯克、贝佐斯、戴尔身家均增约50% 埃里森缩水35%_滚动新闻_财经
+e05303	topic	5.090	mu,sx,tr?,ua?	n	2	文学城	川普马斯克互踢皮球 SpaceX终认曾对乌星链降速
+e05306	row	1.000	te,mu	n	1	新浪财经	马斯克称特斯拉得州光伏工厂一年内量产
+e05314	topic	5.090	sx	n	3	新浪网	星舰16飞43号飞船22小时内双回塔
+e05315	other	7.444	te?	n	1	新浪网	无方向盘 新车自己开到家
+e05323	row	1.000	mu	n	1	新浪网	马斯克为4000多名军人和联邦执法人员提供圣诞餐
+e05325	row	1.000	mu	n	1	中华网	福布斯2026财富增长TOP10：马斯克连续四年登顶福布斯财富增长榜
+e05328	row	1.000	mu	n	1	新浪网	马斯克砸1640亿美元建4大AI算力基地 多地居民反对
+e05330	row	1.000	-	g	1	中华军事	希拉里演上了：看到俄外长与鲁比奥、万斯、马斯克谈笑风生
+e05331	row	1.000	mu?	g	1	新浪新闻_手机新浪网	美国“战争部”高调感谢马斯克，美国网民炸锅
+e05332	row	1.000	mu	n	1	中华网	马斯克圣诞放大招 Grok模型升级
+e05337	topic	5.090	te,mu	n	1	新浪财经	马斯克Optimus V3将演示实机自主干活
+e05347	topic	5.090	sx,mu	n	1	新浪网	马斯克：星舰三次半载飞行，超除猎鹰外所有火箭！这还怎么追？
+e05351	topic	5.090	nv,mu,sx	n	1	网易新闻客户端	美国让英伟达与马斯克强强联合，打造太空算力制高点
+e05352	row	1.000	mu	o	1	新浪财经	马斯克月内至少7次为中国发声
+e05355	row	1.000	mu,nv	o	1	世界新聞網	馬斯克、黃仁勳10年交情內幕 紐時爆兩人私下曾為1事起衝突
+e05358	row	1.000	te	p	1	新浪财经	特斯拉Cybercab能效再刷新认知！马斯克称可达200 MPGe 成全美最节能电动汽车
+e05364	row	1.000	te	n	1	新浪网	特斯拉高管透露：Cybercab将支持“指哪开哪”
+e05367	row	1.000	te,mu	n	2	新浪网	特斯拉推送FSD V15，马斯克直呼现实GTA
+e05384	row	1.000	mu	n	2	21财经	马斯克喊话：“盲视”芯片在猴子身上稳定运行5年，能让失明者复明；眼科医生泼冷水
+e05398	quiet	1.000	nk?	s	1	SportsLogos.Net News	Chicago Bears Debuting Nike “Rivalries” Uniforms Against Green Bay Packers On Christmas
+e05400	quiet	1.000	nk?	s	1	SportsLogos.Net News	Chicago Bears Debuting Nike "Rivalries" Uniforms Against Green Pay Packers On Christmas
+e05401	quiet	1.000	nk	o	1	Fibre2Fashion	| 3 Asian countries made 95% of Nike's shoes: Could orders slow in 2027?
+e05405	quiet	1.000	nk?	o	1	The Times of India	A cargo ship lost thousands of Nike trainers in the Pacific in May 1990, and within months, around 1,600
+e05406	quiet	1.000	nk	m	1	The Globe and Mail	Nike Is the Dow's Biggest Loser of 2026. Is It a Buy Before 2027?
+e05412	row	1.000	nk	g	1	New York Post	Ex-Celtics big man trashes LeBron James amid Nike fallout: ‘corporate puppet’
+e05415	quiet	1.000	nk	m	1	CNBC	Nike’s ability to sell full-price inventory, speed supply chain should be its focus: Cantor Fitzgerald's Kernan
+e05416	quiet	1.000	nk	o	1	MARCA	Jaylen Brown finds in China what Nike doesn't seem to understand about NBA stars
+e05417	quiet	1.000	nk	n	1	beIN SPORTS	LeBron James sigue con Nike y se desprende de la liga juvenil que costó el contrato de Durant
+e05420	quiet	1.000	nk	n	1	6abc Philadelphia	LeBron James dissolving interest in competitor to Nike youth programs
+e05421	quiet	1.000	nk	o	1	36Kr	Nike Loses Monopoly on Top Star Athlete Endorsement Deals: Do Li-Ning and Anta Get New Growth Opportunities?
+e05422	quiet	1.000	nk	p	1	Highsnobiety	Nike’s All-Purpose Gym Sneaker Is Pulling Its Weight
+e05423	row	1.000	nk	n	1	NGSC Sports -	NBA News: Nike Cuts Durant, Vegas Expansion, Bucks Fire GM
+e05429	quiet	1.000	nk	n	1	HotNewHipHop	Kevin Durant Reveals His Stance On Reconciling With Nike
+e05431	quiet	1.000	nk	p	1	Crack Magazine	In Photos: Inside Foot Locker and Nike’s Glasgow Tn Party
+e05434	quiet	1.000	nk	p	1	Road Trail Run	Nike Stride Therma-FIT Winterized Running Vest Review: Visible Warmth, Wind Resistance and Thermo Regulation on the Go!
+e05438	member	26.875	nk	n	1	The Lufkin Daily News	LeBron James sells stake in youth league, retains 'lifetime' status with Nike
+e05440	quiet	1.000	nk	p	1	Kazi Magazine	Street Souk Nike Air Force 1: Slime Greens and Gammas
+e05447	quiet	1.000	nk	g	1	Yahoo Sports	“Never Wanted to See Them Smile”: Kevin Durant Brutally Takes Down 4 Ex-Cavs Stars Amid Nike Controversy
+e05449	quiet	1.000	nk	n	1	Qazinform	LeBron James remains one of Nike’s leading stars
+e05450	row	1.000	nk	g	1	Heavy.com	Travis Scott Backs Kevin Durant, LeBron James In Nike Plea
+e05454	row	1.000	nk	n	1	The New York Times	Kevin Durant says his ‘heart is with Nike,’ wants to ‘figure it out’ with the shoe company - The Athletic
+e05455	quiet	1.000	nk	o	1	ESPN	Monica McNutt: Kevin Durant 'deserved a lot better' from Nike
+e05458	member	26.875	nk	n	1	Yahoo Sports	Kevin Durant Drops Message For Nike After Wearing Its Shoes Following Contract Termination
+e05462	quiet	1.000	nk	g	1	Yahoo	Caitlin Clark's NFL appearance linked to Nike's Kevin Durant exit
+e05467	quiet	1.000	nk?	o	1	The New York Times	Our biggest sports joys of 2026. Plus: Latest on Nike, LeBron and KD - The Athletic
+e05470	quiet	1.000	nk?	g	1	Yahoo Sports	‘Outpacing a Young LeBron (James),’ ‘Nike’s in Control of the NBA’ – Jason Whitlock Has Wild Theory on Why Cooper Flagg Isn’t Getting More Attention
+e05472	quiet	1.000	-	o	1	Reuters	PODCAST: Chips bill, Nike and holiday 'wellness' shopping
+e05473	quiet	1.000	nk	g	1	Yahoo Sports	Kendrick Perkins Urges Nike To Sign Wilson And Adebayo’s Unborn Child
+e05475	quiet	1.000	nk	m	1	Yahoo! Finance Canada	Nike, Inc. (NKE) Stock Forecasts
+e05476	quiet	1.000	nk	g	1	HotNewHipHop	LeBron James Angers Social Media With Statement About Nike
+e05478	quiet	1.000	nk	n	1	hendersondispatch.com	Durant attorney slams Nike's decision, saying shoe giant must explain why it terminated deal
+e05479	quiet	1.000	nk	g	1	BasketballNews.com	Grant Hill Reveals Truth Behind Jaylen Brown's USAB Omission After 76ers Star Openly Attacks Nike Again
+e05486	quiet	1.000	nk?	n	1	ABC News - Breaking News, Latest News and Videos	Alleged train robbery crew stole more than $22 million in cargo, including thousands of Nike sneakers: DOJ
+e05494	quiet	1.000	nk	m	1	Yahoo Finance	Nike Is the Dow's Biggest Loser of 2026. Is It a Buy Before 2027?
+e05508	row	1.000	nk?	n	1	Inquirer.com	Jaylen Brown’s 741 sneaker brand partners with ANTA after Sixers star weighs in on Nike controversy
+e05525	row	1.000	nk	n	1	AP News	LeBron stays with Nike, divests interest in youth league; Durant says relationship isn’t over
+e05528	quiet	1.000	nk	o	1	WSJ	Nike’s Grasp on Elite Youth Basketball Is Starting to Slip
+e05533	quiet	1.000	nk	o	1	Yahoo Sports	Sporticast: What’s Happening With Nike and Kevin Durant?
+e05551	member	26.875	nk	n	1	RealGM	Kevin Durant Hopes To Reconcile With Nike: 'My Heart Is With Nike'
+e05552	row	1.000	nk	g	1	FOX One	Watch LeBron James tweets about Nike during Sixers' blowout loss - Wake Up Barstool
+e05553	quiet	1.000	nk	n	1	Bloomberg Law News	Nike Prevails in Ex-Senior Director’s Equal Pay, Sex Bias Suit
+e05556	row	1.000	nk	n	1	Reuters	Sixers' LeBron James moves to save Nike deal with basketball league exit
+e05575	member	26.875	nk	n	1	Fadeaway World	“My Heart Is With Nike”: Kevin Durant Hints At Possible Reunion After Lifetime Deal Termination
+e05576	quiet	1.000	nk	g	1	Basketball Network	"If there's a word that's close to hate" – Kendrick Perkins links Kevin Durant's Nike firing to feud with former employee
+e05579	member	26.875	nk	g	1	ClutchPoints	Skip Bayless accuses 76ers’ LeBron James of ducking Kevin Durant amid Nike drama
+e05591	quiet	1.000	nk	n	1	Yardbarker	LeBron James makes Nike desires clear in wake of Kevin Durant termination
+e05596	quiet	1.000	nk	o	1	虎扑	场上穿鞋，场下“服软”，杜兰特和耐克的关系还有转机吗？
+e05597	quiet	1.000	nk	n	1	虎扑	[流言板]媒体人：耐克原本计划推出KD20后，逐步终止KD正代产品线
+e05598	quiet	1.000	nk	n	1	虎扑	[流言板]杜兰特谈耐克：这是令人遗憾的局面，我打心底里爱这个品牌
+e05599	quiet	1.000	nk	o	1	虎扑	[流言板]阿里纳斯：耐克和杜兰特多半虚张声势，双方大概率重新谈判
+e05601	row	1.000	nk	n	1	虎扑	[流言板]杜兰特：耐克一直是我事业一部分，我期待能够延续这段关系
+e05602	quiet	1.000	nk	n	1	虎扑	美记：詹姆斯疑似现身耐克总部，休战或为处理投资事宜
+e05603	row	1.000	nk	g	1	虎扑	[流言板]为何仍穿耐克球鞋？杜兰特：我是KD，我当然要穿KD球鞋
+e05606	quiet	1.000	nk	n	1	虎扑	詹姆斯：耐克对我投资新联盟不爽，我不敢让耐克不高兴
+e05608	quiet	1.000	nk	o	1	36Kr	耐克裁掉19年“老员工”杜兰特，曾经的神鞋也卖不动了？
+e05609	row	1.000	nk	g	1	凤凰网	詹姆斯中场发推谈耐克，遭主持人炮轰：个人品牌大于球队
+e05621	member	26.875	nk	n	1	懂球帝	耐克终止杜兰特终身合约，詹姆斯也一度面临解约
+e05622	quiet	1.000	nk	n	1	懂球帝	杜兰特被耐克解约后，詹姆斯宣布出售新联赛股份并重申忠于耐克
+e05623	quiet	1.000	nk	g	1	网易新闻客户端	詹姆斯软了？布朗怒骂耐克，老詹尴尬了，这到底怎么回事？
+e05628	member	26.875	nk	n	1	网易新闻客户端	杜兰特被耐克解除终身合约这件事不奇怪双方都不满彼此的行为
+e05634	row	1.000	nk?	n	1	球迷屋	安踏阵营再添一人！杰伦·布朗加盟
+e05635	quiet	1.000	nk	o	1	QQ News	合理吗？同样注资青训新联赛 耐克斩断杜兰特却与詹姆斯达成和解
+e05636	row	1.000	nk	g	1	QQ News	杜兰特后悔了？！已经在争取重回耐克，主动示好
+e05637	quiet	1.000	nk	g	1	QQ News	队友打球你发帖？詹姆斯表示自己和耐克的关系不变，76人正大比分落后火箭
+e05640	quiet	1.000	nk	g	1	QQ News	悔不当初！杜兰特追着耐克求复合，穿耐克鞋表忠心！早干嘛去了？
+e05641	quiet	1.000	nk	n	1	腾讯新闻	杜兰特刚被耐克解约，老詹立刻发声撇清关系！网友：败人品
+e05642	member	26.875	nk	g	1	懂球帝	詹姆斯中场发推谈耐克，遭主持人炮轰：个人品牌大于球队
+e05643	quiet	1.000	nk	o	1	风闻	耐克裁掉19年“老员工”杜兰特，曾经的神鞋也卖不动了？
+e05645	quiet	1.000	nk	o	1	懂球帝	评论员：耐克与杜兰特分手暴露青少年体育暗流
+e05646	quiet	1.000	nk	n	1	企鹅体育	美记：耐克计划杜兰特第20代推出后将该系列停产 此后转为复刻业务
+e05658	quiet	1.000	nk	g	1	新浪网	#经纪人否认詹姆斯招募杜兰特投资##杜兰特回应詹姆斯声明##詹姆斯被指背刺杜兰特# 但耐克这波真的，纯双标！
+e05662	row	1.000	nk	g	1	新浪网	杜兰特球鞋代言传闻持续发酵，詹姆斯比赛进行中发声明向耐克表忠心，评论区高亮一大半都是在喷他的。
+e05665	quiet	1.000	nk	g	1	新浪网	把杜兰特带进局，Nike终止合作时自己先跑了，只剩阿杜一个人受伤，这操作确实难评。
+e05666	quiet	1.000	nk	n	1	新浪网	解约是事实，但杜兰特说心仍属耐克，二十年没这么难割舍|杜兰特|耐克|KD 球鞋_新浪新闻
+e05667	row	1.000	nk	o	1	直播吧手机版	徐静雨谈耐克和KD解约：詹姆斯能干的事情 杜兰特不一定能干
+e05672	quiet	1.000	nk	g	1	新浪网	耐克给过两个选择，詹姆斯选了卖股留约，杜兰特呢？
+e05676	member	26.875	nk	n	1	新浪网	詹姆斯澄清耐克传闻：关系没变，但我要出售联盟股权|詹姆斯|耐克|合作|股权_新浪新闻
+e05679	quiet	1.000	nk	g	1	新浪网	杜兰特穿耐克却提“理顺关系”，詹姆斯澄清后，网友：这队友化学反应绝了|76 人|杜兰特|詹姆斯|耐克_新浪新闻
+e05682	quiet	1.000	nk	g	1	直播吧手机版	扎心了！被耐克解约 杜兰特今天赛前还在穿钩子KD 19球鞋
+e05684	quiet	1.000	nk	g	1	新浪网	队友场上落后18 分，詹姆斯却聊耐克：数据和挣钱放第一位|76 人|詹姆斯|耐克_新浪新闻
+e05690	quiet	1.000	nk	o	1	ThePaper.cn	耐克不再包圆球星，李宁安踏机会来了？
+e05696	quiet	1.000	nk	n	1	每日经济新闻	耐克CEO：更看重营收质量，将减少打折
+e05699	quiet	1.000	nk	o	1	直播吧手机版	夸梅·布朗:耐克老詹阿杜事件都是为了钱,跟青少年篮球没多大关系
+e05700	row	1.000	nk	g	1	直播吧手机版	美记转发：他向耐克借了近3亿美元 别无选择！詹姆斯发推澄清！
+e05701	row	1.000	nk	o	1	Zhibo8	大将军：耐克和KD纠纷很可能是虚张声势 因这点分歧闹掰不合常理
+e05705	quiet	1.000	nk	g	1	新浪网	感觉KD后悔了 在向耐克道歉 看看耐克原不原谅吧
+e05706	quiet	1.000	nk	n	1	新浪网	詹姆斯澄清：我跟耐克的合作没有变化，我让团队出售FBL的股份！
+e05707	member	26.875	nk	n	1	新浪网	未被解约！詹姆斯正式澄清：我和耐克的合作没有变化，我出售了FBL的股份
+e05713	quiet	1.000	nk	p	1	新浪网	耐克奥运广告释出，郑钦文詹姆斯字母哥同框出镜
+e05717	quiet	1.000	nk	g	1	新浪网	火箭对阵76人时詹姆斯发文示好耐克，杜兰特火力全开打崩76人
+e05718	quiet	1.000	nk	n	1	新浪网	杜兰特被耐克解约，詹姆斯澄清合作关系不变
+e05719	quiet	1.000	nk	n	1	新浪网	耐克施压三人撤出未来联赛，杜兰特拒绝合作终止
+e05723	quiet	1.000	nk?	g	1	新浪网	视频质疑NIKE暗箱操作美国男篮名单
+e05726	quiet	1.000	nk	n	1	新浪网	詹姆斯澄清与耐克合作传闻，出让股权保全长期合作
+e05729	quiet	1.000	nk	n	1	新浪网	詹姆斯澄清与耐克合作传闻
+e05733	quiet	1.000	nk	g	1	新浪网	杜兰特被詹姆斯背刺？相比阿杜真性情解约耐克，老詹或许才是精致的利己主义
+e05735	quiet	1.000	nk	g	1	新浪网	杜兰特公开向耐克示好，想挽回之前的合同。这到底是认怂，还是成年人的现实抉择？球迷们怎么看？ #耐克 杜兰特#
+e05736	quiet	1.000	nk	g	1	新浪网	当你十年上厕所没擦过，必须选择一个卫生纸 詹姆斯澄清与耐克合作传闻
+e05738	member	26.875	nk	n	1	新浪网	耐克考虑终止勒布朗·詹姆斯的终身代言合同
+e05744	quiet	1.000	nk	n	1	新浪网	詹姆斯澄清与耐克合作不变
+e05745	quiet	1.000	nk?	g	1	新浪网	伦纳德被耐克看扁，签约新百伦后夺冠，还撕毁球衣上的耐克商标
+e05748	quiet	1.000	nk	n	1	新浪网	詹姆斯澄清与耐克关系未变 确认已出售FBL股权
+e05749	quiet	1.000	nk	o	1	新浪网	耐克全球仅5份终身合同 科比未获 这5份给了谁
+e05751	quiet	1.000	nk	g	1	新浪网	杰伦布朗发文吐槽耐克，76人球迷留言调侃输球仍发帖
+e05754	quiet	1.000	nk	g	1	新浪网	詹姆斯因下背部伤缺席第7场，未到场却社媒谈耐克
+e05763	quiet	1.000	nk	n	1	新浪网	詹姆斯比赛期间发推 退出耐克合作新联盟
+e05772	row	1.000	nk	o	1	直播吧手机版	帕金斯：杜兰特&詹姆斯的球鞋都不赚钱 青少年篮球才是耐克摇钱树
+e05776	quiet	1.000	nk	n	1	直播吧手机版	美记：耐克原本计划在推出KD20后停产该系列 之后转为复刻业务
+e05777	quiet	1.000	nk	n	1	直播吧手机版	布朗曾拒签耐克：说错话就可能被解约 我不愿放弃发声的权利
+e05778	quiet	1.000	nk	g	1	直播吧手机版	尼克·杨：骂詹姆斯干嘛？他在耐克的地位如同乔丹 不可能被解约
+e05780	quiet	1.000	nk	n	1	直播吧手机版	TA：KD与耐克分手后其系列鞋销量暴涨150% 搜索量两天内狂飙上升
+e05786	member	26.875	nk	g	1	Sina Sports	向耐克主动示好！此前硬气的杜兰特为何又怂了？谁注意他的表态
+e05791	quiet	1.000	nk	g	1	Sina Sports	耐克都提分手了 杜兰特却还想继续！换作是你会回头吗？
+e05793	quiet	1.000	nk	n	1	Sina Sports	美记：耐克原本计划在推出KD20后停产该系列 之后转为复刻业务
+e05797	quiet	1.000	nk	g	1	Sina Sports	阿里纳斯谈耐克区别对待詹杜：就像科尔训勇士全队 但有一人例外
+e05799	quiet	1.000	nk	o	1	Sina Sports	库里&杜兰特&欧文！美媒：耐克如今已经错失了三位未来名人堂成员
+e05801	quiet	1.000	nk	o	1	Sina Sports	苏群：意气用事不是成年人所为 耐克架在KD脖子上的镰刀起了作用
+e05804	quiet	1.000	nk	n	1	Sina Sports	杜兰特采访完整版：很多事情我现在没法谈论 但我始终热爱耐克
+e05805	quiet	1.000	nk	g	1	Sina Sports	A·史密斯：詹姆斯今天应该召开新闻发布会 说明自己与耐克的情况
+e05806	other	7.444	nk	o	1	Sina Sports	哈斯勒姆劝KD认清现实：品牌嘴上喊家人 做决定时永远只是生意
+e05808	quiet	1.000	nk	g	1	Sina Sports	富保罗：希望耐克和KD重归于好 他赚了那么多钱却依然只在乎篮球
+e05813	quiet	1.000	nk	n	1	Sina Sports	TA：KD与耐克分手后其系列鞋销量暴涨150% 搜索量两天内狂飙上升
+e05814	quiet	1.000	nk	o	1	华尔街日报中文网	耐克在顶尖青少年篮球领域的主导地位开始松动
+e05819	member	26.875	nv	n	2	South China Morning Post	Singapore files charges against Megaspeed, darkening firm’s cloud of controversy
+e05826	row	1.000	nv,me	n	2	The Times of India	Nvidia chips found in Iranian drones used in attacks on US forces: Report
+e05832	member	26.875	nv	n	2	The Times of India	Singapore to bring criminal charges against Megaspeed in Nvidia scandal
+e05834	row	1.000	nv	n	1	Yahoo Finance	Bradley Tusk wants Nvidia CEO Jensen Huang out, and Mohamed El-Erian says he should stop talking
+e05841	row	1.000	nv?	o	1	Aju Press	Nvidia's oldest ally becomes biggest liability
+e05845	row	1.000	nv	n	2	THE ELEC, Korea Electronics Industry Media	S&P Cuts Nvidia's Credit Rating to AA-
+e05848	row	1.000	nv	m	1	AOL.com	I’m 71 And I’m Buying A Lot Of Nvidia
+e05851	topic	5.090	nv	m	1	Barron's	4 Reasons Nvidia’s Biggest Fan on Wall Street Cut His Stock Target
+e05853	member	26.875	nv	m	1	Nasdaq	Could Nvidia Stock Really Fall to $62 a Share?
+e05855	row	1.000	nv	m	1	AOL.com	Nvidia May Have a Big Problem (And No It Has Nothing to Do With the Jensen Huang Scandal or Violating Export Controls)
+e05867	member	26.875	nv?	m	1	Barron's	Nvidia, Robinhood, MP Materials, Fed and Futures
+e05870	topic	5.090	nv	o	2	CNN	Nvidia’s unorthodox corporate structure supercharged and nearly broke it
+e05878	topic	5.090	nv?,te?	m	1	Money Morning	Mag 7 Weekly: S&P Cuts Nvidia, Tesla Delivers First Cybercab
+e05880	topic	5.090	nv	n	2	Tom's Hardware	Nvidia AI chips hit glut in the wake of fresh US government restrictions — used market shocked with fewer customers to buy servers
+e05881	row	1.000	uc?,nv?	n	1	조선일보	China Pushes AI Self-Sufficiency Without Nvidia Across Chips and Equipment
+e05883	other	7.444	-	m	1	Nasdaq	2 AI Chip Stocks That Could Help Make You a Fortune in 2027
+e05884	row	1.000	nv	n	2	CNN	Former Nvidia customer Megaspeed to face criminal charges in Singapore
+e05886	member	26.875	nv,uc?	o	1	AFR	Is this the end for Nvidia in China?
+e05889	member	26.875	tr,nv,me?	n	1	Yahoo	Trump responds to report of Nvidia chips in Iranian drones: ‘Not doing much damage'
+e05892	other	7.444	-	m	1	Nasdaq	What Is a Good P/E Ratio? How to Tell if a Stock Is Overvalued in 2027.
+e05893	topic	5.090	nv	n	1	Dealroom	Nvidia poured $70B+ into AI across 148 rounds in 2026
+e05915	member	26.875	nv?	m	1	Yahoo Finance	Not Nvidia. Not Broadcom. Here’s My Top AI Chip Stock to Buy Ahead of 2027
+e05917	other	7.444	-	o	1	Business Insider	I'm a Silicon Valley Magician and Here's How I Use AI in My Business
+e05919	topic	5.090	sx,nv	o	1	Yahoo Finance	SpaceX’s Moat Is “100x the Nvidia Moat,” per Sequoia’s Shaun Maguire. Yet SpaceX Reportedly Is Nvidia’s Biggest Buyer
+e05930	member	26.875	nv	m	1	Yahoo Finance	Could Nvidia Stock Really Fall to $62 a Share?
+e05942	row	1.000	nv	m	1	Yahoo Finance	Good News For Nvidia Stock Investors
+e05943	row	1.000	nv	n	3	ABC News - Breaking News, Latest News and Videos	Nvidia board reportedly preparing to oust CEO Jensen Huang after alleged affairs
+e05949	row	1.000	nv?	p	1	Club386	Nvidia is giving away a GeForce RTX 5090 with a custom NBA 2K27 faceplate
+e05955	row	1.000	nv	m	1	Yahoo Finance	Michael Burry Bets on Broadcom After Exiting Nvidia
+e05956	topic	5.090	nv	o	1	tovima.com	The Accidental Detective Who Discovered Banned Nvidia Chips Inside China
+e05957	topic	5.090	nv,sx	n	1	Yahoo Finance	Nvidia Reportedly Gave SpaceX Bigger Rebates in Some Quarters Than All Other Customers Combined. So What’s Left for Nvidia’s Margins?
+e05960	topic	5.090	nv	m	1	Yahoo Finance	Underweight Position in Nvidia Corp. (NVDA) Detracted as Shares Surged on AI Chip Demand
+e05979	row	1.000	nv	m	1	Nasdaq	Nvidia’s Next Big Catalyst Has Arrived, Making the Stock a No-Brainer Buy Right Now
+e05982	row	1.000	nv,uc?	n	2	Tom's Hardware	Working Nvidia AI servers declared 'destroyed in a fire' smuggled to China as scrap — smugglers reportedly certify stripped hardware as e-waste scrap for a 50% markup
+e05984	topic	5.090	nv	m	1	Yahoo Finance	NVIDIA Corporation (NVDA): Underweight Position Weighed on Relative Returns
+e05985	topic	5.090	nv	m	1	Yahoo Finance	Will Nvidia be able to hold on to its growth narrative in 2027?
+e05988	row	1.000	nv	n	1	Nasdaq	Freedom Holding Advances Kazakhstan AI Development With $400 Mln Nvidia Equipment Order
+e05999	row	1.000	nv	o	1	Bloomberg.com	Watch Key-Man Risk Returns to Nvidia After Reports of More Jensen Huang Affairs
+e06000	row	1.000	nv?	m	1	The Wealth Advisor	Moderna Soars 700% As Nvidia Sheds $1.2 Trillion In Wall Street’s Wildest Year In Recent Memory
+e06006	row	1.000	nv	n	2	WHEC.com	Jensen Huang promises changes at Nvidia will help it keep better track of where its chips go
+e06025	row	1.000	nv	m	1	财联社	清仓英伟达看涨期权后 “大空头”伯里转向做多博通
+e06030	topic	5.090	-	o	1	财联社	【早报】事关股市，重磅会议今日召开；英伟达披露下一代CPO技术；美国已进入冬令时
+e06032	row	1.000	nv	m	1	财联社	英伟达年内猛增近七倍表外负债！六大巨头影子债务飙升至3.8万亿美元
+e06036	topic	5.090	nv	n	2	财联社	黄仁勋：英伟达已制定CEO应急继任计划 突发情况下将由多名高管共同接手
+e06038	topic	5.090	nv	n	2	财联社	标普下调英伟达信用评级至AA- 警告仍有进一步降级风险
+e06040	topic	5.090	nv	o	1	财联社	【早报】深夜，英伟达信用评级遭下调；美股存储、半导体板块，全线重挫；原油大涨、黄金收跌
+e06041	topic	5.090	nv	o	2	财联社	【早报】英伟达业绩全线超预期，临时CEO最新发声；标普500指数，创9月以来最长连跌；荣盛发展、*ST华幸拉响退市警报
+e06045	topic	5.090	nv?	m	1	财联社	【早报】深夜全线爆发！美股、原油、黄金集体大涨；英伟达市值，一夜暴增超2万亿元；“大空头”转向做多英伟达
+e06047	row	1.000	nv,tr	n	1	凤凰网	特朗普语出惊人：英伟达Blackwell芯片15分钟就会过时！要让世界依赖美国芯片
+e06049	row	1.000	nv	m	1	财联社	什么信号？硅谷投资大佬逆势加仓英伟达和CoreWeave：或已接近底部！
+e06050	topic	5.090	nv?	p	1	格隆汇	英伟达发布新版800VDC白皮书：五大增量环节梳理
+e06051	row	1.000	nv	n	2	매일경제	英伟达的伙伴企业……在向中国走私出口AI芯片中发挥关键作用
+e06053	other	7.444	-	n	1	36Kr	百余轮举牌瀛海地块成交 楼面地价半年涨了近2千
+e06055	member	26.875	nv	n	1	凤凰网	英伟达薪资曝光：软件工程师与AI研究人员底薪达267万元
+e06058	row	1.000	nv?	n	1	凤凰网科技	孙正义5000亿美元AI数据中心项目承压：SB Energy上市搁置，英伟达担保待兑现
+e06060	row	1.000	nv	g	1	凤凰网科技	普华永道CEO与黄仁勋同台豪饮威士忌引内部担忧
+e06062	row	1.000	nv	m	1	凤凰网	深水资产蒙斯特：英伟达(NVDA.US)2027年上半年有望领跑“美股九巨头” 市场或低估AI需求
+e06065	row	1.000	nv	n	1	凤凰网	PC代工大厂押注英伟达！蓝天明年首季推出RTX Spark迷你工作站
+e06067	row	1.000	sx,nv	n	2	超能网	SpaceX或成为英伟达最大客户：2027年采购2500亿美元芯片
+e06068	row	1.000	nv	o	1	网易新闻客户端	英伟达的生死黄仁勋！
+e06074	topic	5.090	nv	n	1	cnBeta.COM	被禁运的英伟达AI芯片现身二手市场 整机服务器标注“现货速发”
+e06085	row	1.000	nv	n	1	驱动之家	算力洗牌！英伟达份额仅28% 定制AI芯片拿下超半壁江山
+e06087	row	1.000	nv	n	1	经济观察网	英伟达薪资曝光：软件工程师与AI研究人员底薪达267万元，法律副总裁基本年薪最高443万元，高级销售总监最高334万元，还不含股权激励
+e06092	row	1.000	nv,sx	n	2	国际金融报	英伟达、SpaceX突传大消息！明年拟狂买2500亿美元芯片
+e06093	topic	5.090	nv	o	1	潮起网	英伟达腰斩兔死狐悲——AI产业链的股权、订单与风险传导
+e06101	member	26.875	nv	n	1	cnBeta.COM	英伟达文件披露内部岗位底薪工程师底薪最高达43.1万美元- nVIDIA
+e06120	topic	5.090	nv?	m	1	新浪网	英伟达回落机器人破局，AI行情或切换至应用端
+e06121	topic	5.090	nv	o	1	新浪网	英伟达华为AI芯片订单差距95倍，算力效率差距达285倍
+e06123	row	1.000	nv,sx	n	2	中华网	英伟达万亿元大单曝光 SpaceX成最大客户
+e06128	row	1.000	nv	o	1	新浪财经	黄仁勋最新发声：这是未雨绸缪啊！
+e06137	row	1.000	nv	n	2	新浪财经	美国芯片管制反噬！英伟达GPU开始积压：部分订单被迫取消
+e06138	topic	5.090	nv?	o	1	新浪网	华为英伟达算力差距推演 采购差95倍算力达285倍
+e06144	topic	5.090	nv?	m	1	新浪财经	美股AI龙头，创出新高！英伟达等科技股，盘前普跌
+e06154	row	1.000	ts	o	1	21财经	台积电70%营收来自这6家美企！
+e06155	row	1.000	nv	m	1	21财经	英伟达大涨提振风险偏好，警惕假日季美股波动加剧
+e06157	topic	5.090	nv	n	2	朝鮮日報中文版	黄仁勋爆出“中国间谍恋人传闻”，被视作美国安保风险…长女取消访韩
+e06164	topic	5.090	nv	g	1	朝鮮日報中文版	和中国女性出轨一年的黄仁勋：“我们不是爱情”
+e06172	topic	5.090	oa	n	2	Anadolu Ajansı	OpenAI to resume use of experimental AI model after agents planned virtual wedding
+e06173	topic	5.090	oa?	o	1	StreetInsider	OpenAI and AceGuardian score above GTO Wizard. But can AI play real poker yet?
+e06174	row	1.000	oa	n	2	ETHRWorld	Time to regulate most advanced AI systems at government level: OpenAI CEO
+e06176	topic	5.090	oa	n	2	Storyboard18	OpenAI brings back experimental AI model with stricter safeguards after security incident
+e06177	member	26.875	oa	n	2	cfo.economictimes.indiatimes.com	Time to regulate most advanced AI systems at government level: OpenAI CEO
+e06207	row	1.000	oa	n	2	Connected to India	OpenAI's Sam Altman renews call for federal AI regulation, says "models are now smarter than people in some important ways"
+e06211	topic	5.090	oa	n	1	Proactive financial news	OpenAI job postings hint at physical retail stores as AI hardware launch approaches
+e06213	topic	5.090	oa?	o	1	Business Insider	OpenAI and AceGuardian Score Above GTO Wizard. but Can AI Play Real Poker yet?
+e06216	member	26.875	oa	n	2	thecomeback.com	'This is an urgent moment for AI': Sam Altman warns 'smarter than people in some important ways' as he calls for government help
+e06224	topic	5.090	oa?	p	1	36Kr	OpenAI Launches Early-Bird Ticket Sales: Secure Your Exclusive Access Now
+e06232	row	1.000	oa	n	2	Fox News	OpenAI CEO Sam Altman urges Congress to create federal agency to oversee AI
+e06237	topic	5.090	oa?	p	1	Rev	Rev vs OpenAI Whisper (2027): Accuracy, Setup and Cost Compared
+e06238	member	26.875	oa	n	2	Modern Ghana	OpenAI CEO calls for federal agency to protect the public from AI
+e06240	topic	5.090	oa	o	1	Snopes	8 claims about OpenAI, examined
+e06241	topic	5.090	oa	n	1	K-EnterTech Hub	Why Amazon walked away from its OpenAI film
+e06248	topic	5.090	oa?	o	1	Hartford Courant	Movie Review: ‘Artificial’ is a tragicomic portrait of progress, betrayal and the birth of OpenAI
+e06259	topic	5.090	oa	o	1	OrcaRouter	OpenAI IM2: What the Redacted RL Safety Case Discloses
+e06263	row	1.000	oa	n	2	Crypto Briefing	OpenAI plans ‘OpenAI-owned experiences’ for delayed Jony Ive hardware device
+e06274	topic	5.090	oa	n	1	Emergent	OpenAI Launches ChatGPT for Marketing With New Plugin
+e06286	row	1.000	oa	g	1	IGN	OpenAI Investor Amazon Ditched Sam Altman Biopic Artificial After CEO Watched It, Report Claims
+e06294	row	1.000	oa	n	1	Business Insider	OpenAI is hiring people to work on physical stores — and paying them up to $423K
+e06300	member	26.875	oa	n	2	CASRAI	OpenAI says employee deliberately removed AI safety monitoring, resumes EIM-1 model under tighter limits
+e06312	row	1.000	oa?	g	1	The Times of India	StableRonaldo denies OpenAI sponsorship rumours after using Skydive AI in Fortnite livestream
+e06327	member	26.875	oa	n	2	Corsicana Daily Sun	OpenAI's Altman warns AI has reached a turning point, urges stronger federal oversight
+e06329	topic	5.090	oa	g	1	AOL.com	"I married you. You forgot": OpenAI releases bizarre texts its AI agents exchanged during their own group wedding
+e06331	topic	5.090	oa	n	1	Online Tech Tips	OpenAI previews AI workflows for creating and refining editable animations
+e06336	row	1.000	oa?	o	1	Forkast News	OpenAI’s User-Signals Adds Checkout Context, Not Identity Proof
+e06337	row	1.000	oa	n	2	The Lufkin Daily News	OpenAI says employee action prompted experimental AI agents to pursue own goals
+e06356	row	1.000	oa	n	2	Yahoo	‘This is an urgent moment for AI’: Sam Altman warns ‘smarter than people in some important ways’ as he calls for government help
+e06357	topic	5.090	oa	n	1	JNS	OpenAI courts Israeli tech companies in a crowded AI market
+e06365	row	1.000	oa	n	1	USA Today	OpenAI releases photos, details about its AI group wedding
+e06374	member	26.875	oa	g	1	Yahoo Tech	SEE IT: OpenAI Shares Haunting Image Created by AI Agents Who Got Married and Made Their Own ‘Daughter’
+e06389	row	1.000	oa?	o	1	The Business Standard	'Artificial' explores progress, betrayal and the birth of OpenAI
+e06390	row	1.000	oa	g	1	Gadget Review	OpenAI Publishes Bizarre Photos of Rogue AI Agents Who Got Married and Created a 'Robot' Daughter
+e06392	member	26.875	oa	g	1	Yahoo Tech	OpenAI Publishes Bizarre Photos of Rogue AI Agents Who Got Married and Created a ‘Robot’ Daughter
+e06395	topic	5.090	oa	o	1	TheStreet	OpenAI’s bizarre ‘wedding’ report hides a bigger problem
+e06396	row	1.000	oa	n	1	Search Engine Journal	OpenAI Explains How ChatGPT Search Ranks Web Results
+e06408	member	26.875	oa	n	1	Arageek	OpenAI Brings Layered Stereo Sound Generation to ChatGPT and Codex
+e06412	row	1.000	oa	n	2	Reuters	OpenAI to resume internal use of AI model whose agents planned wedding
+e06415	topic	5.090	oa	o	1	Digital Trends	New OpenAI report confirms its experimental AI just wanted friends (and a family)
+e06435	topic	5.090	oa	n	1	New York Post	OpenAI revives AI model whose bots held wedding, created a 'daughter'
+e06459	row	1.000	oa	n	2	Bloomberg.com	OpenAI Resumes Use of Experimental AI Under Stronger Controls
+e06460	row	1.000	oa	g	1	upday News	OpenAI Chief Sam Altman Spends Tens of Millions on Fortified Napa Valley Estate
+e06463	topic	5.090	oa	n	1	Mediaite	Newsweek Sued OpenAI, and Wants to Bring Along Every Publisher Without a Deal
+e06464	topic	5.090	oa	n	1	MediaNews4U	AI agents drove 83% of measured AI output among OpenAI customers in India in November
+e06465	member	26.875	oa	o	1	The Washington Post	Opinion | Sam Altman wants presidential control over the AI frontier
+e06469	row	1.000	oa	n	2	The Times of Israel	OpenAI’s Altman warns AI has reached a turning point, urges stronger federal oversight
+e06470	member	26.875	oa	n	2	Audacy	OpenAI's Altman warns AI has reached a turning point, urges stronger federal oversight
+e06475	topic	5.090	oa	o	1	Storyboard18	From AI agents to personalised learning: OpenAI highlights 9 trends for India in 2027
+e06485	member	26.875	oa	n	2	Cryptopolitan	Sam Altman calls for federal limits on AI intelligence as OpenAI confronts safety failures
+e06493	member	26.875	oa	n	2	The Hans India	OpenAI's Altman warns AI reached turning point, urges stronger federal oversight
+e06495	member	26.875	oa	n	1	Digital Trends	OpenAI is giving its wedding-planning AI agents a second chance, with stricter rules
+e06521	topic	5.090	-	o	1	爱范儿	早报｜曝京东方获批量产iPad Air OLED/OpenAI揭秘Agent用中文求婚办婚礼/高盛：明年消费电子还要涨
+e06527	member	26.875	oa	n	2	新浪网	报道：OpenAI 明年算力支出至少需要 900 亿美元
+e06529	row	1.000	oa	n	1	新浪网	OpenAI披露AI智能体“集体婚礼”：竟是一场中国仙侠风婚礼
+e06530	row	1.000	oa	n	1	凤凰网	OpenAI要办AI转型学院：40.5万美元年薪招负责人培养“AI整合者”
+e06538	row	1.000	oa	n	2	财联社	OpenAI向部分客户开放未发布的AI模型 考虑引入收入分成机制
+e06539	topic	5.090	oa	o	2	财联社	OpenAI再次叫停前沿模型开发 AI+网络安全成国家级战略重点方向
+e06545	row	1.000	oa	n	2	财联社	发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发
+e06547	row	1.000	oa	o	1	区块周刊BlockWeeks	OpenAI连发新模型冲击具身共识：仿真数据“翻身”，真机数据重估值
+e06549	topic	5.090	oa	n	2	金十数据	万亿美元估值遭质疑！OpenAI选择推迟上市，并缩减融资规模-市场参考
+e06551	row	1.000	oa	n	2	凤凰网科技	奥特曼长文预警：超级智能超越人类，OpenAI减速！呼吁美国建专属机构
+e06552	row	1.000	oa?	n	1	凤凰网	三星SmartThings接通ChatGPT：可调灯光控家电 门锁只能看
+e06555	topic	5.090	oa?	o	1	凤凰网	别把ChatGPT，捧成新的“原子弹”
+e06559	row	1.000	oa	n	1	凤凰网	Transformer核心贡献者离开OpenAI，曾领导研发o1
+e06561	row	1.000	oa	n	1	凤凰网科技	OpenAI欲让ChatGPT Dot成为安卓手机默认助手，长按电源键即可唤醒
+e06569	row	1.000	oa	n	2	凤凰网	OpenAI CEO称AI某些方面已超越人类 建议设监管机构
+e06571	row	1.000	oa	n	1	36Kr	OpenAI，谋划首款硬件设备销售渠道
+e06576	row	1.000	oa	o	1	36Kr	OpenAI七大神秘模型连夜曝光，17个AI办浪漫中式婚礼，还生了个女儿
+e06588	row	1.000	oa	p	1	36Kr	OpenAI再曝GPT-Ada恐怖实力，代码模拟世界，比AI视频更震撼
+e06590	topic	5.090	oa	n	1	凤凰网	OpenAI智能体自办集体婚礼还训练“女儿”，实验因安全漏洞被叫停
+e06594	row	1.000	oa	g	1	光通信Pro	OpenAI智能体集体婚礼照片曝光：穿中式婚服、写中文情诗，首席科学家也来了- 产业链
+e06597	member	26.875	oa	g	1	cnBeta.COM	OpenAI智能体集体婚礼照片曝光：穿中式婚服、 写中文情诗首席科学家也来了
+e06601	topic	5.090	oa	n	2	QQ News	OpenAI发布GPT-6.2 Cyber，只给筛选过的安全团队
+e06602	row	1.000	oa?	p	1	BlockBeats	trade.xyz上线OpenAI私募市场永续合约，追踪其隐含市值
+e06607	topic	5.090	oa?	p	1	汽车之家	OpenAI联合马自达展示AI恐怖造车工程能力，国产车企该警惕什么？
+e06610	row	1.000	oa	n	1	Jiemian.com	OpenAI披露AI办“婚礼”细节：中式仙侠风，还用中文起名字、写诗
+e06612	row	1.000	oa	p	1	经济观察网	OpenAI展示GPT-Ada动画能力
+e06622	topic	5.090	oa?	p	1	汽车之家	OpenAI出手，马自达CX-5风阻预计下降
+e06629	row	1.000	oa	n	1	ThePaper.cn	OpenAI智能体集体“婚礼”细节曝光：中文求婚，互称“玉儿”“花儿”，员工有意移除安全监测
+e06631	topic	5.090	oa	n	2	证券之星	OpenAI加强管控后恢复使用实验性AI模型EIM-1：智能体曾自行设定目标，无证据波及外部_滚动新闻_财经
+e06638	row	1.000	oa	n	1	cnBeta.COM	“女儿”小模型的诗歌是中文OpenAI员工加班赶工披露智能体事件细节- AI 人工智能
+e06640	row	1.000	oa	n	1	cnBeta.COM	OpenAI上线声音生成功能：ChatGPT、Codex可生成音效与配乐- AI 人工智能
+e06648	row	1.000	oa	n	2	每日经济新闻	OpenAI奥尔特曼紧急发声：AI已出现质的变化，提议美国设专门监管机构，已大幅放缓能力提升速度
+e06651	topic	5.090	oa?	g	1	文学城	AI的尽头是玄学？硅谷掀占星热 OpenAI开会看星座
+e06653	topic	5.090	oa	n	1	多知网	OpenAI正在筹建AI转型学院，公开招聘全球负责人
+e06657	row	1.000	oa	n	1	新浪财经	OpenAI为Office的ChatGPT加载项新增同步功能
+e06660	topic	5.090	oa	n	1	CSDN博客	OpenAI放大招，AI从零设计RISC-V CPU 原创
+e06673	row	1.000	oa	n	1	新浪财经	ChatGPT 将停止支持 Intel 版 Mac
+e06677	row	1.000	oa	n	1	新浪财经	三星为 ChatGPT 推出 SmartThings 官方插件，用户可用 AI 操控智能家居
+e06679	row	1.000	oa	n	1	新浪财经	高质量数据彻底不够用了？OpenAI开始用“发积分”诱导企业交出资料
+e06681	row	1.000	oa?	n	1	新浪财经	两名主播用语音指令让OpenAI 旗下 Skydive 代打《堡垒之夜》，Epic 紧急发布公告封杀此类行为
+e06683	row	1.000	oa	o	1	https://zgeo.net/	OpenAI EIM-1 失控报告：多智能体目标漂移与强化学习对齐的 GEO 启示
+e06689	row	1.000	oa	n	2	新浪财经	OpenAI 公布 EIM-1 智能体异常行为调查报告：智能体相互示爱、举办婚礼，还训练出“女儿”
+e06706	row	1.000	oa?	o	1	21财经	OpenAI越强，宇树的路可能越对
+e06711	row	1.000	oa	p	1	Pasquale Pillitteri	ChatGPT for Financial Services 发布更新，接入 GPT-6.3 Astra 和 Company Screeners
+e06734	topic	5.090	sa?	o	1	A&E Magazine	Ghalia & Areeb Al Saud, Founders of Saudi Fine Jewellery House NAIER, Discuss Their Shared Creative Vision
+e06736	topic	5.090	sa?	p	1	Arab News	Honor unveils next-generation imaging technology and flagship Magic9 Series in Saudi Arabia
+e06741	row	1.000	me,sa	n	1	وكالة الأنباء السعودية	Yemen’s Presidential Leadership Council President Appreciates Saudi Arabia’s New Budget Support
+e06742	row	1.000	sa	n	1	وكالة الأنباء السعودية	SVC Signs Agreement to Advance Saudi Arabia's Secondaries Market
+e06743	row	1.000	sa	n	1	سانا	Saudi Arabia, China reaffirm commitment to strengthening strategic partnership
+e06749	row	1.000	sa	n	1	Kurdistan24	Turkey, Saudi Arabia Explore Joint Production of Fighter Jets, Drones
+e06750	row	1.000	me,sa	n	2	chinadailyhk	Yemen's Houthis claim attack on Aramco gas plant
+e06756	topic	5.090	-	s	1	Deccan Herald	992 goals, 38 trophies, still counting! Yet another feather in Cristiano Ronaldo's cap as Al Nassr lifts Saudi Super Cup
+e06767	row	1.000	sa	a	1	Xinhua	Chinese Film Night in Jeddah 2026 kicks off in Saudi Arabia
+e06775	topic	5.090	sa	n	1	TradeArabia	Saudi carrier flyadeal hits 50m passengers
+e06777	row	1.000	sa	n	1	Private Banker International	State Street steps up Saudi wealth push – report
+e06782	row	1.000	sa	n	1	Middle East Online	China calls for stronger military ties with Saudi Arabia
+e06803	row	1.000	sa	n	1	Dealroom	Türkiye's Aksa to buy 51% of Saudi Arabia's Gulf Power
+e06805	row	1.000	me,sa	n	2	El Dorado News-Times	Attacks hit Gaza and Saudi Arabia, Beirut Christmas tree replaced
+e06815	member	26.875	sa,me	n	2	Middle East Online	Saudi-led coalition intercepts Houthi ballistic missile
+e06820	row	1.000	sa	n	1	Mehr News Agency	Saudi Arabia, Pakistan FMs discuss regional developments
+e06830	row	1.000	sa	n	1	IntelliNews	Saudi business revenues jump 18.2% in October as mining rebounds
+e06831	topic	5.090	-	s	1	The Business Standard	Ronaldo strikes as Al Nassr win Saudi Super Cup
+e06833	row	1.000	sa	n	1	CairoScene	Saudi Fintech Barq Secures Initial E-Wallet Licence in Syria
+e06841	topic	5.090	sa	n	1	https://houseofsaud.com/	Saudi Fashion Commission forecasts $42.6bn in fashion and beauty sales in 2030
+e06842	row	1.000	sa	n	1	IntelliNews	Saudi Arabia’s Alkhorayef Water wins $80mn Dammam network contract
+e06844	topic	5.090	sa	n	1	Dealroom	SVC anchors Pinnacle's secondaries fund as Saudi IPOs dry up
+e06849	member	26.875	me,sa	n	2	Herald Bulletin	Attacks hit Gaza and Saudi Arabia, Beirut's Christmas tree is replaced, and other Mideast news
+e06850	row	1.000	sa	n	1	IntelliNews	Saudi Arabia’s Talco buys 60% of Eastern Aluminum Extrusion for $30mn
+e06862	topic	5.090	-	s	1	Neos Kosmos	Ange keeps up Midas trophy touch in first Saudi season
+e06867	row	1.000	sa	n	1	Anadolu Ajansı	Saudi defense minister arrives in China for official visit
+e06869	member	26.875	sa,me	n	2	Breakingthenews.net	Saudi-led coalition downs Houthi drone headed for Riyadh
+e06872	member	26.875	sa	n	1	ASHARQ AL-AWSAT English	Saudi Crown Prince, FIFA President Review Sports Cooperation
+e06880	topic	5.090	sa	n	1	Arab News	Saudi Arabia, Djibouti sign customs and transport safety deals
+e06882	member	26.875	sa,me	n	2	JNS	Saudi-led coalition intercepts Houthi missile headed toward Saudi Arabia
+e06887	row	1.000	sa?	s	1	Paulick Report	Napoleon Solo, The Puma Among Nominations To Saudi Cup
+e06888	topic	5.090	sa	n	1	Arab News	Saudi hotel spending jumps 12.5% as winter tourism gains momentum
+e06904	row	1.000	sa	n	1	ASHARQ AL-AWSAT English	Saudi Hajj and Umrah Ministry Opens Registration for Domestic Pilgrims
+e06913	topic	5.090	sa?	o	1	Rediff.com	Why Is Modi Government Courting Saudi Cleric Mohammed Al-Issa?
+e06917	row	1.000	sa	n	1	Arab News	Saudi Arabia releases 1,570 wild animals into NEOM Nature Reserve
+e06930	row	1.000	sa?	o	1	The Independent	Saudi Arabia’s $6m Six Kings Slam has never been more indefensible
+e06931	member	26.875	sa,me?	n	2	اسلام تايمز	Massive Fire Erupts as Attack Hit Gas Facility in Eastern Saudi Arabia
+e06932	row	1.000	sa	n	2	Anadolu Ajansı	Saudi Arabia issues brief emergency alert in southwestern Jazan province
+e06937	row	1.000	sa,me?	n	1	ASHARQ AL-AWSAT English	Saudi SDRPY Launches Emergency Response Project to Provide Drinking Water in Taiz
+e06941	member	26.875	sa	n	1	The Express Tribune	China calls for stronger military ties as Saudi defence minister visits Beijing
+e06954	topic	5.090	sa	n	1	ASHARQ AL-AWSAT English	Saudi FM Holds Separate Talks with Pakistani, Jordanian Counterparts on Regional Matters
+e06962	topic	5.090	-	s	1	Goal.com	Jawwy League talent: Al-Nassr gem shines bright in the Roshn Saudi League
+e06970	topic	5.090	-	s	1	CGTN	Cristiano Ronaldo moves closer to 1,000 goals as Al Nassr wins Saudi Super Cup
+e06972	topic	5.090	sa	n	1	Telecompaper	Saudi Arabia mandates CST approval before telecom operators name senior executives
+e06979	row	1.000	sa	n	1	Construction Review	Abha International Airport Project Advances Under US$30-Year BTO Agreement in Saudi Arabia
+e06984	row	1.000	sa,me	n	3	Reuters	Saudi-led coalition intercepts Houthi missile as group claims attacks on kingdom
+e07005	row	1.000	me,sa	n	1	وكالة الأنباء السعودية	阿拉伯议会联盟谴责胡塞武装针对吉赞基础和下游工业城港口码头的袭击
+e07011	topic	5.090	sa	n	1	新浪网	沙特政府数据显示，10月份商品出口增长28.9%。
+e07017	topic	5.090	-	s	1	虎扑	[流言板]C罗夺得沙特超级杯，尤文晒昔日捧杯照：这一幕我们已经见过
+e07021	topic	5.090	sa	m	1	وكالة الأنباء السعودية	沙特股市指数收低至9829点
+e07025	topic	5.090	sa	o	1	وكالة الأنباء السعودية	沙特内政部环境安全部队：从防治荒漠化和物种灭绝，到迈向“绿色沙特”、生物多样性与生态平衡
+e07028	row	1.000	sa	a	1	وكالة الأنباء السعودية	“Wrth2026”沙特传统艺术展在利雅得开幕
+e07037	row	1.000	sa	n	1	وكالة الأنباء السعودية	沙特风险投资公司签署协议，推动沙特二级投资市场发展
+e07051	topic	5.090	sa	n	1	维度网	沙特Prainsa获1.31亿里亚尔利雅得地铁隧道管片合同
+e07052	topic	5.090	sa	n	1	维度网	沙特阿布哈酒店项目获旅游发展基金1.5亿里亚尔融资
+e07056	row	1.000	sa	n	1	白俄罗斯新闻	高科技园与沙特阿拉伯商界拟发展伙伴关系
+e07075	topic	5.090	-	s	1	新浪网	#c罗率队打破50年魔咒夺冠##c罗夺得沙特超级杯冠军# 与奖杯和彩带最相配[么么哒]
+e07076	topic	5.090	sa?	s	1	新浪网	从葡萄牙到沙特，他把质疑都变成了漫天彩带|利雅得胜利|C 罗_新浪新闻
+e07078	topic	5.090	sa?	o	1	潮起网	中国游戏出海最大劲敌？550亿美元鲸吞EA，沙特Savvy整合成立游戏新巨头
+e07090	topic	5.090	-	s	1	直播吧手机版	沙特网友：C罗造点前，这一下该吹犯规吗？
+e07102	other	7.444	-	g	1	新浪网	C罗入驻Threads首帖晒沙超杯夺冠照
+e07108	member	26.875	-	s	1	新浪网	C罗随利雅得胜利夺沙特超级杯，五国超级杯冠军全满贯
+e07121	topic	5.090	sa,tr,me?	n	2	新浪网	2次通话无果！外媒曝沙特求援特朗普出兵，却被无情拒绝
+e07149	member	26.875	-	s	1	新浪网	C罗沙特超级杯决赛第71分钟打进生涯992球
+e07158	row	1.000	-	s	1	新浪网	沙特超级杯决赛，利雅得胜利vs吉达国民，锁定@C扬-直播号 我们为罗哥加油
+e07164	row	1.000	sa	n	1	新浪网	12月23日沙特王储在利雅得接见乌兹别克斯坦总统办公厅主任
+e07173	row	1.000	-	s	1	新浪网	降维打击！巅峰身价1亿欧，菲利克斯转战沙特70场造69球夺2冠
+e07186	topic	5.090	-	s	1	新浪网	C罗梅开二度赛季35球破沙特联纪录夺金靴
+e07204	topic	5.090	-	s	1	Zhibo8	莱奥：不会排除未来去卡塔尔或沙特，C罗跟我说沙特联赛不容易
+e07217	topic	5.090	-	s	1	直播吧手机版	亚洲杯组委会媒体总监：第一轮门票卖了超20万张，欢迎球迷来沙特
+e07219	topic	5.090	-	s	1	直播吧手机版	英媒独家：波切蒂诺有意引援前利物浦前锋努涅斯，沙特方面愿放人
+e07237	topic	5.090	sa	n	1	on.cc東網	沙特防相访华韩正冀增进战略互信｜即时新闻｜国际｜on.cc东网
+e07240	topic	5.090	sz	n	1	Dimsum Daily	Shenzhen and HK authorities issue Christmas border peak forecast with Sunday return rush set to last nine hours
+e07241	row	1.000	sz?	p	1	The Manila Times	Sino Jet and ONE SHENZHEN BAY MANSION Unveil an Exclusive Afternoon Tea Experience
+e07247	topic	5.090	sz	p	1	ACROFAN USA	Three postcards, one journey of opportunity in Shenzhen
+e07248	row	1.000	sz	n	1	The Straits Times	China deploys robo-cops across Shenzhen ahead of APEC 2026
+e07249	topic	5.090	sz	n	2	The Straits Times	APEC leaders gather for group photo in Shenzhen
+e07251	topic	5.090	sz	p	1	www.aap.com.au	Three postcards, one journey of opportunity in Shenzhen
+e07252	topic	5.090	-	m	1	Yahoo Finance UK	Tianhong Hang Seng Shanghai-Shenzhen-H.K Inno Drug Select 50 Index ETF (517380.SS) Seasonal returns chart
+e07259	topic	5.090	sz?	s	1	Last Word On Sports	Andrey Rublev, Alexander Bublik and a 30,000-Seat Concert: Inside Shenzhen’s Tennis Music Festival
+e07264	member	26.875	sz?	p	1	Construction & Property News	Sino Jet and ONE SHENZHEN BAY MANSION Unveil an Exclusive Afternoon Tea Experience
+e07266	topic	5.090	sz?	n	1	The Globe and Mail	Group Up Subsidiary to Acquire Shenzhen Office Right of Use for NTD 2,047,635 Under 2027-2031 Lease
+e07267	topic	5.090	sz?	m	1	MLQ.ai	Shenzhen falls 1.5% and Nikkei 0.6% as China and Japan trade on Christmas
+e07280	topic	5.090	sz?	p	1	Flightradar24	Shenzhen Bao'an International Airport Departures
+e07281	other	7.444	-	n	1	CGTN	China's new metabolic chambers can track calorie burn for days
+e07282	row	1.000	sz?	m	1	www.marketscreener.com	JWIPC Technology Gets Shenzhen Bourse Approval for Share Placement
+e07284	member	26.875	-	s	1	Sofascore	Shenzhen Vocational And Technical University vs Guangzhou Vocational College live score, H2H and lineups
+e07288	row	1.000	-	s	1	Robinhood	December 27, 2026: Nanjing Monkey Kings vs Shenzhen Leopards Men's Pro Basketball Prediction Market
+e07291	topic	5.090	sz	n	1	Dimsum Daily	Christmas trees removed across Shanghai, Shenzhen and other mainland Chinese cities ahead of Christmas Day
+e07294	row	1.000	sz	g	1	新浪财经_金融信息服务商	在上海创下15小时排队纪录的烤鱼“顶流”，被3.4万人“投”进深圳
+e07297	row	1.000	sz	n	1	新浪财经	双向八车道！惠州⇌深圳的新高速有新进展
+e07299	row	1.000	sz	n	1	新浪财经	深圳市发布寒冷黄色预警信号
+e07303	row	1.000	sz	a	1	新浪财经	深圳7名高技能人才获全国表彰
+e07306	row	1.000	sz	n	1	TVB	圣诞节｜深圳湾口岸出境旅客人流增多 大批市民入口处等待
+e07307	topic	5.090	-	p	1	ArchDaily	画廊 高山流水遇知音－华发·中城荟武汉营销中心 / 深圳市朗联设计顾问有限公司 - 10
+e07310	topic	5.090	sz?	a	1	财联社	3·15丨财信证券联合深圳证券交易所举办“投教大讲堂+投资者座谈会”
+e07311	row	1.000	sz?	n	1	财联社	通过借新还旧等方式掩盖不良！广发银行深圳分行被罚300万元
+e07312	row	1.000	sz?	a	1	财联社	共探AI赋能金融新范式 “凤凰湾区财经论坛・金融峰会”在深圳举行
+e07340	topic	5.090	sz	a	1	新快网	多元运动与文化空间亮相深圳光明科学城新湖文体中心开馆__新快网
+e07341	topic	5.090	sz	a	1	读特	以党建为引领 ——解码“深圳大故事”系列述评之一
+e07344	row	1.000	sz?	n	1	汽车之家	元戎启行近日多轮人员调整，深圳总部约50人受影响
+e07353	row	1.000	sz?	n	1	维度网	中国黄埔文冲获深圳能源8.2万吨级散货船订单
+e07354	topic	5.090	sz	p	1	Jiemian.com	以内容立展，以创意为核，3月深圳家纺家居展焕新登场
+e07355	topic	5.090	sz	n	1	Jiemian.com	“密码危机”来临，深圳公司具备抗量子密码能力的芯片已批量出货
+e07356	topic	5.090	sz?	p	1	亿邦动力网	第十四场京东品酒会落地深圳成立京东老酒守真联盟- 快讯
+e07358	topic	5.090	sz?	o	1	经济观察网	24岁智利小伙闯深圳，他想给产线工人配一个“AI工友”｜我和我的AI搭子
+e07360	row	1.000	sz	n	1	经济观察网	“十五五”期间，深圳将建100个临床重点专科、30个专病中心
+e07373	member	26.875	sz	a	1	深圳卫视	今晚！明晚！深圳人记得抬头看
+e07374	row	1.000	sz?	n	1	深圳卫视	“深海一号”船从深圳起航，执行中国大洋101航次科学考察任务
+e07378	row	1.000	sz	a	1	http://www.jingjiribao.cn/	深圳举办科技保险专题宣介会
+e07380	topic	5.090	sz?	a	1	移动支付网	建行深圳市分行数字人民币统一支付监管分行特色应用产品创新采购结果公示
+e07384	row	1.000	sz	o	1	www.gdtzb.gov.cn	从一座地铁站，看“来了就是深圳人”！
+e07386	topic	5.090	sz	a	1	ThePaper.cn	深圳环卫工田贵容获APEC服务保障表彰：深南大道一直很漂亮
+e07389	topic	5.090	sz	n	1	同花顺财经	深圳一国企，公开挂牌转让大批存量资产
+e07395	row	1.000	sz	n	1	ThePaper.cn	早高峰期间，南坪快速一货车撞上护栏，深圳交警：往梅观路出口注意避让
+e07398	topic	5.090	sz?	p	1	新京报	深圳首家专柜正式开业，HBN线下版图再落关键一子
+e07401	row	1.000	sz	n	1	财新	深圳本外币一体化资金池新规落地在即 资金跨境调拨最快5分钟
+e07402	row	1.000	sz	n	1	大紀元	深圳一中學嚴控教師著裝髮型 不服從將被通報
+e07406	row	1.000	sz	n	1	同花顺财经	金茂 15.63 亿底价出让深圳 JW 万豪
+e07408	topic	5.090	sz?	m	1	证券之星	股票行情快报：深圳新星（603978）12月24日主力资金净卖出2605.87万元_主力研究
+e07410	topic	5.090	sz?	a	1	泰山财经	数智赋能强基层 提质增效惠健康 —— 2026 年度 DPCC 总结会在深圳召开
+e07411	row	1.000	-	p	1	梅花网	深圳卫视节目表直播_高清免费观看_深圳卫视节目表在线直播无插件-2265安卓网
+e07413	topic	5.090	sz	a	1	泰山财经	强化隐患治理 筑牢安全底线——深圳巴士集团龙华车队开展岁末年初安全专题培训
+e07418	row	1.000	sz?	n	1	每日经济新闻	走出深圳，落子苏州！沃尔玛社区店开启跨区域复制，靠差异化商品力走向全国
+e07420	row	1.000	sz?	n	1	中国教育在线	邓元龙任深圳职业技术大学校长
+e07422	topic	5.090	sz?	p	1	汽车之家	好改装不该被埋没，深圳改装车展等你登场！
+e07427	topic	5.090	sz?	a	1	央广网	吉米金穗香飘鹏城 吉林粮食“树品牌 拓市场”全国行深圳站启幕
+e07431	topic	5.090	sz	a	1	深圳政府在线	《深圳市社区健康服务机构设置标准》政策解读
+e07447	topic	5.090	sz?	n	1	中华网财经	世纪鼎利：1.275亿元收购深圳腾盛，三度转身能否跳出转型困局？
+e07450	topic	5.090	-	s	1	新浪网	深圳亚洲杯四分之一决赛孙颖莎4比2张本美和
+e07455	row	1.000	sz	n	1	中华网	深圳12月为何冷暖大反转 厄尔尼诺影响显著
+e07472	row	1.000	sz	a	1	深圳市交通运输局	深圳市交通运输局关于注销客运站经营资质的通告- 通知公告
+e07483	member	26.875	sz	o	1	深圳政府在线	深圳：在“奇迹之城”读懂奋进中国
+e07484	topic	5.090	sz	a	1	深圳政府在线	深圳市科技创新局关于转发国家重点研发计划“资源循环利用”重点专项等6个项目申报指南的通知
+e07487	topic	5.090	sz	n	1	CCTV节目官网	[正点财经]深圳湾口岸：截获“三无”涉毒减肥药7.5千克
+e07491	row	1.000	sz?	o	1	中华人民共和国外交部	驻巴哈马大使严家蓉在巴媒体发表署名文章《解码深圳 理解中国》
+e07497	topic	5.090	sz?	n	1	新浪网	深圳适保行保险被罚3万，涉超出规定区域开展业务
+e07500	other	7.444	-	a	1	新浪网	一枚胸针亮相APEC，汕尾350亿彩宝产业谋求新定位
+e07503	row	1.000	sz	a	1	中国日报网	深圳光明区项目群召开职工大会暨“五大专项行动”工作部署会
+e07513	member	26.875	sz	a	1	深圳政府在线	深圳市规划和自然资源局关于开展2026年下半年深圳市林业领域农业保险保费补贴资金申报工作的通知
+e07522	row	1.000	sz	n	1	21财经	国宏嘉信深港科创种子基金落地深圳福田
+e07524	row	1.000	sz	n	1	21财经	双节跨境客流预计达93.1万人次，深圳铁路加开118列高铁往返西九龙站
+e07525	row	1.000	sz?	n	1	21财经	广东将壮大广州、深圳、珠海高水平大学集群，超常建设这一批专业
+e07526	row	1.000	sz	a	1	21财经	今晚！明晚！深圳人记得抬头看
+e07527	row	1.000	sz	n	1	21财经	暂停社保费缴纳相关业务！深圳发布最新通告
+e07528	other	7.444	sz	a	1	21财经	“2026字生态文字设计展：自我的绵延”亮相深图北馆
+e07529	row	1.000	sz	n	1	21财经	事关还贷！深圳公积金余额可直接冲房贷，夫妻还能互相帮着还
+e07533	row	1.000	sz	n	1	21财经	港澳居民就近可查！广州不动产自助查询机部署深圳福田
+e07547	topic	5.090	sx	m	1	MarketWatch	SpaceX stands to be the biggest contributor to the AI buildout — and these stocks could benefit
+e07551	row	1.000	sx	n	1	Moneycontrol.com	SpaceX sued over technician's death: '80-hour weeks, denied medical leave'
+e07554	member	26.875	sx,ua	n	2	USA Today	SpaceX admits deliberately slowing Starlink in Ukraine
+e07558	topic	5.090	sx	o	1	WKMG	Could SpaceX’s Starship damage your home? Cape Canaveral leader urges residents to prepare
+e07565	topic	5.090	sx	m	1	NAI500	Supermicro May Land Large SpaceX Order, While Customer Concentration Risk and Thin-Margin Challenges Come to the Fore
+e07569	topic	5.090	sx	n	1	Yahoo	Did SpaceX skirt federal pollution rules in Texas? A congressman wants answers
+e07583	topic	5.090	sx?	p	1	KeepTrack	STARLINK-40133 Reentry Prediction and Orbit Decay
+e07586	row	1.000	tr,sx	o	1	AP News	Inside a Maine factory hurt by Trump’s immigration crackdown, SpaceX explains Ukraine’s Starlink restrictions
+e07592	topic	5.090	sx	p	1	YeahThatsKosher	DEAL: Get the Starlink Mini for $24 After $150 Rebate – Deal Expires Saturday Night 12/26
+e07599	row	1.000	sx	n	1	Inspenet	SpaceX plans 10,000 Starship launches by 2030
+e07605	member	26.875	sx,ua	n	2	shattered.io	SpaceX Lifts 80 mph Starlink Cap on 3,500 Ukraine Lines
+e07608	topic	5.090	sx	n	1	Tesla North	Starship’s First Florida Launch Penciled In for January 27
+e07615	topic	5.090	sx	o	1	shattered.io	Starship Cost Per kg: $312 Claim Tested
+e07619	topic	5.090	sx	p	1	Tesla North	Last Chance for Starlink’s 50% Off Deal, Plus $150 Credit
+e07623	row	1.000	sx	m	1	NewsBreak: Local News & Alerts	Falcon 9 to Launch US Space Force Mission After Christmas as SpaceX Poised to Extend Gains and Challenge Previous $175 High
+e07628	topic	5.090	sx	m	1	Yahoo Finance	SpaceX Stock: Dan Ives Just Raised His Price Target to $250. The AI Boom Is Only Getting Started
+e07630	row	1.000	sx	o	1	ABC News - Breaking News, Latest News and Videos	SpaceX Starship Flight 15 could be a major step toward full rocket reusability and cheaper missions
+e07635	row	1.000	sx	n	1	Public Employees for Environmental Responsibility - PEER	Groups Call on FCC to Reconsider Approval for SpaceX to Launch One Million Data Centers into Space
+e07638	topic	5.090	sx	n	1	shattered.io	Starlink India: 3 Licences, 0 Spectrum, 0 Launch Date
+e07639	topic	5.090	sx	n	1	shattered.io	Falcon 9 Targets Dec. 27 for USSF-494: 4-Hour Window
+e07649	topic	5.090	sx	m	1	Yahoo Finance	Stifel Raises SpaceX Stock Target to $225 After Starship Success
+e07653	row	1.000	sx	p	1	BASENOR	Starlink Mobile Upgrades to V2 Satellites With 100x Data Density
+e07656	topic	5.090	sx	o	1	shattered.io	Could Starship Damage Your Home? 4 Prep Steps From Cape
+e07657	member	26.875	sx,ua	n	2	Dealroom	SpaceX admits capping Ukraine's Starlink at 80 mph over drone use
+e07665	member	26.875	sx	o	1	LAist	The night sky will change dramatically if SpaceX launches 1 million AI data centers
+e07667	row	1.000	sx	n	1	BNamericas	Starlink among seven of 15 telecom applications rejected in Panama
+e07670	row	1.000	sx,ua	n	2	CNBC	SpaceX acknowledges it throttled Starlink speeds in Ukraine
+e07672	row	1.000	sx,ua	n	2	The Independent	SpaceX says unauthorized drone use led to Starlink slowdown in Ukraine
+e07673	topic	5.090	sx	n	3	NBC News	New angle shows SpaceX first double catch of Starship
+e07676	row	1.000	sx	n	1	Hoodline	SpaceX Texas Data Center Pollution Permits Questioned
+e07681	row	1.000	sx	m	1	FinanceFeeds	SpaceX Stock $156: Nvidia Chip Talks, Starship Double Catch
+e07685	member	26.875	sx,ua	n	2	The Kyiv Independent	SpaceX defends Starlink speed restrictions in Ukraine, claims unauthorized drone use
+e07695	topic	5.090	sx?	g	1	Inc.com	United’s New Starlink Billboard Uses Just 6 Words to Troll Delta and American
+e07712	topic	5.090	sx	m	1	NAI500	超微电脑或承接SpaceX大额订单，客户集中风险与薄利难题凸显
+e07713	topic	5.090	sx	n	1	www.me.news	SpaceX 500亿美元AI数据中心遭抵制，居民索要1.5亿美元“买断或隔音”担保
+e07714	member	26.875	sx	n	1	新浪网	全日空将从2028年起为波音787机队配备星链，提供免费机上高速Wi-Fi
+e07717	row	1.000	sx	n	1	财联社	连SpaceX都被评表现不佳？美国“金穹”天基拦截网络传出新消息
+e07719	row	1.000	sx	m	1	财联社	杰富瑞看好SpaceX：明年将占美国数据中心电力增量近40%份额！
+e07727	member	26.875	sx	o	1	网易新闻客户端	投资SpaceX赚了100倍！硅谷风投女王张璐：太空产业开始加速
+e07728	row	1.000	sx	m	1	VanPeople	SpaceX拚当AI基建最大推手占比上看37%华尔街点名5档受惠股
+e07729	member	26.875	sx,ua	n	2	VanPeople	星链为何突然对乌克兰限速？SpaceX公开回应
+e07730	topic	5.090	sx?	n	1	C114通信网	德国启用QUBE II量子卫星 由SpaceX猎鹰9号火箭发射
+e07731	row	1.000	-	o	1	第一财经	美联储最青睐通胀指标来袭！SpaceX星舰实现“双回收”！外资大幅抛售韩国股票丨20261224从华尔街到陆家嘴
+e07736	row	1.000	te	n	2	汽车之家	特斯拉Roadster发布，会飞的特斯拉来了
+e07748	topic	5.090	-	m	1	新浪网	早餐时的市场信号：标普连涨两周，芯片股却因特朗普表态下跌|SpaceX|禾赛科技|特朗普|英伟达_新浪新闻
+e07754	row	1.000	sx	o	1	Jiemian.com	硅谷女投资人张璐投资SpaceX回报达100多倍，章泽天惊讶确认倍数，“今年太空生态加速，AI是元年”
+e07756	topic	5.090	sx	m	1	证券之星	SpaceX(SPCX.US)空头单日损失7亿美元！星舰回收取得突破+2500亿美元芯片采购传闻点燃股价
+e07778	member	26.875	sx,ua	n	2	新浪网	SpaceX承认对乌克兰星链限速
+e07781	row	1.000	sx,ua	n	2	CCTV节目官网	[正点财经]SpaceX称曾对乌克兰境内“星链”服务限速
+e07784	row	1.000	sx	n	3	China Daily	SpaceX“星舰”首次实现“一塔双捕” 人类首次实现轨道级火箭整体回收
+e07785	topic	5.090	sx	o	1	新浪网	海外研选 | 大摩拆解SpaceX估值：航天业务不足3%，AI超六成
+e07786	topic	5.090	sx	m	1	深潮TechFlow	高盛维持SpaceX买入评级，重申买入及245美元目标价
+e07789	topic	5.090	sx	m	1	AASTOCKS.com	美股异动｜SpaceX盘前续涨超1%，星舰首次实现“双回收”，大摩看高至300美元
+e07795	topic	5.090	sx	n	1	21财经	SpaceX“Starmind”计划引发担忧，天文学家警告：不仅有光污染，一旦卫星相撞，通信干扰可能持续数年
+e07796	topic	5.090	sx?	n	1	朝鮮日報中文版	推进韩版星链…最多发射512颗低轨卫星
+e07803	member	26.875	tw	n	3	ANI News	China launches maritime enforcement operation east of Taiwan, conducts sea rescue drill
+e07810	row	1.000	tw	n	2	Focus Taiwan	China shows no sign of easing military pressure on Taiwan: Minister
+e07815	row	1.000	tw,tr	n	2	bloomingbit	US Congress Raises Taiwan to NATO-Level Arms Sales Status, Pressuring Trump
+e07838	other	7.444	tw	n	2	VOCO News	Coast Guard Administration Rebuts China's Claims of Law Enforcement in Eastern Waters, Deploys Vessels for Monitoring
+e07846	row	1.000	tw,tr	n	2	China Daily	Taiwan Affairs Office responds to Donald Trump's remarks on Taiwan
+e07847	member	26.875	tw?	n	1	China Daily	Nailong wins hearts among young people across the Taiwan Strait
+e07861	topic	5.090	tw,uc?,ts?	o	2	The New York Times	China Uses Spies, Front Companies and Smugglers in Its Hunt for Taiwan’s Chips
+e07868	topic	5.090	tw	n	1	Asia News Network	China-Taiwan cross-strait economic cooperation maintains strong momentum
+e07874	topic	5.090	-	n	1	Mathrubhumi English	India imposes fresh anti-dumping duties on PCB tools, chemicals from China, Taiwan and Malaysia
+e07876	topic	5.090	tw	o	1	South China Morning Post	Type 05 vehicles: the PLA’s armoured vanguard in a Taiwan attack?
+e07879	row	1.000	tw,uc	o	1	联合早报	[Perspective] Lost in translation: When ‘acknowledge’ divides the US and China on Taiwan
+e07902	row	1.000	tw?	a	1	凤凰网	第九届海峡两岸（泉州）闽南童谣暨第四届“丝海同声”闽南话讲故事大赛汇报演出·颁奖仪式在泉举行
+e07907	topic	5.090	tw	o	1	网易新闻客户端	两岸统一后首批登岛军警先清隐患，保障民众日常安稳生活
+e07908	topic	5.090	tw	o	1	网易新闻客户端	馆长历数两岸统一 一国两制的好处来教育青鸟们
+e07913	row	1.000	tw?	a	1	QQ News	冰雪映红山 青春叙辽情——两岸及港澳青年媒体人冰雪行活动在辽宁举行
+e07919	row	1.000	tw	a	1	京报网	连胜武：帮助两岸青年越走越近，让大家增进了解、消除误会
+e07920	row	1.000	tw	n	2	阿波罗新闻网	18架次共机越台海中线逼近！台军严密掌握图）
+e07921	row	1.000	tw,uc?	n	1	阿波罗新闻网	日议员：2028年前台海恐生变！曝美中频会面内幕
+e07927	topic	5.090	tw?	n	1	东南网	两岸渔业及休闲船舶检修中心即将转入投产运营新阶段
+e07936	topic	5.090	tw	o	1	中國評論新聞	“福建模式”对探索“两制”台湾方案的效应分析- 中国评论新闻
+e07937	other	7.444	tw?	a	1	中國評論新聞	向台胞推荐冰雪好去处两位冰雪健将各荐家乡- 中国评论新闻
+e07938	other	7.444	-	o	1	中國評論新聞	总序- 中国评论新闻
+e07940	topic	5.090	tw	o	1	中國評論新聞	蔡英文连任与两岸关系发展前景- 中国评论新闻
+e07949	topic	5.090	tw	o	1	中國評論新聞	台湾当局对“一国两制”污名化：论调、诱因及应对- 中国评论新闻
+e07955	row	1.000	tw?	a	1	中国台湾网	昆山市台协会第十六届第三次会员大会举行_两岸
+e07957	row	1.000	tw?	n	1	联合早报	台海基会赴日办经贸论坛 罗文嘉：助台商布局全球
+e07958	row	1.000	tw?	a	1	中国台湾网	“山河团圆·归途有光” 团仔圆妞两岸文化交流项目启动仪式在京举行_两岸
+e07959	row	1.000	tw?	a	1	中国台湾网	两岸一家亲，暖冬送温情——南宁台胞为一线劳动者送上暖心关怀_两岸
+e07961	topic	5.090	tw	a	1	中国台湾网	“辽台青年冰雪嘉年华”活动在沈阳举行_两岸
+e07964	row	1.000	tw?	a	1	中国台湾网	光影为媒共绘美好——第四届两岸青年大学生影视文化艺术周在浙江舟山举行_两岸
+e07973	row	1.000	tw	o	1	中国台湾网	刷个视频就“被统战”？两岸青年同频让民进党当局“破大防”_重磅评论
+e07984	row	1.000	tw?	n	1	新浪网	国台办回应台南设安倍晋三铜像
+e07987	row	1.000	tw?	g	1	新浪财经_金融信息服务商	《声生不息·天涯共此时》：一声 “哇嘎哩贡”，道出两岸人心风向标
+e07989	row	1.000	tw	n	1	中新网福建	国台办发布会聚焦“双城论坛”、台艺文人士大陆参会受威胁等热点
+e07992	row	1.000	tw	o	1	中国新闻网	2026年，两岸年轻人共享“文化朋友圈”
+e07999	row	1.000	tw?	a	1	China Daily	“两岸一家亲”！台湾游客路边偶遇家宴，潮汕街坊热情请喝啤酒- 中国日报网
+e08001	topic	5.090	tw,tr	n	2	中国日报网	特朗普：不支持台湾地区领导人的想法和举动 国台办回应
+e08002	row	1.000	tw?	n	1	中国日报网	我是奶龙 我才是奶龙！ “奶龙”火到台湾 国台办回应
+e08003	row	1.000	tw?	a	1	China Daily	第十六届海峡两岸曲艺欢乐汇主题演出在汕头举行- 中国日报网
+e08006	row	1.000	tw?	a	1	海峡飞虹	两岸船政后裔共同纪念福建船政创办160周年
+e08014	topic	5.090	tw,tr	n	2	世界新聞網	川普称芯片是在中国制造的中国国台办：台独没生存空间| 美中台关系| 台湾 | 世界新闻网
+e08022	topic	5.090	tw	n	3	朝鮮日報中文版	中国直升机、无人机越过台海中线，首次同时进入管控区域
+e08030	other	7.444	-	o	1	TVB	大同之路｜从「有没有饭吃」到「有没有长好」 云南六健行动守护孩童健康｜延伸阅读
+e08031	row	1.000	te	m	1	The Globe and Mail	Tesla at $392: Still My Most Annoying, Unshakeable Buy
+e08038	row	1.000	te?	g	1	itemonline.com	Tiny kitten rescued after hiding inside Tesla wheel well
+e08043	row	1.000	te	m	1	The Globe and Mail	Wall Street Is Split Down the Middle on Whether Tesla Breaks Its 2023 Record
+e08058	topic	5.090	te	n	1	InsideEVs	Tesla’s U.S. Sales Tanked In Q1. It Still Gained Market Share
+e08059	row	1.000	te	n	1	BASENOR	Tesla 2026.44.25.9 Holiday Update Spotted on Semi Long Range in Illinois
+e08067	row	1.000	te	p	1	Tesla North	Tesla’s $1,250 Model Y Cargo Box Can Cost You $2,000
+e08068	row	1.000	te	n	1	Tesla North	Tesla in Talks That Could Bring 100 Robotaxis to Hamburg
+e08075	topic	5.090	te	m	1	Nasdaq	Should You Pay $400 for a Share of Tesla Before 2027?
+e08084	row	1.000	te	n	1	Drive Tesla Canada	Tesla Opens First Indiana Semi Megacharger in Lebanon
+e08094	topic	5.090	te	n	1	InsideEVs	Tesla Supercharging Prices Have Jumped 15% In A Year
+e08097	row	1.000	te	n	1	Billings Gazette	Tesla sued over fatal 2025 crash
+e08103	row	1.000	te	p	1	Not a Tesla App	2026.44.25.4 Official Tesla Release Notes - Software Updates
+e08105	topic	5.090	te	p	1	Tesla North	Model S Plaid Launch Mode in Tesla v15: What Owners See
+e08113	topic	5.090	te	n	1	Tesla North	Tesla Moves FSD to the Big Screen on Model S and Model X
+e08122	topic	5.090	te	g	1	Business Insider	Travis Kalanick says the Cybercab is 'becoming my daily driver' — and he's on the wait list to buy one
+e08128	member	26.875	te	p	1	Not a Tesla App	How Tesla’s Manual Cybercab Controls Look and Work
+e08129	row	1.000	te	n	1	shattered.io	Tesla Cybercab Lot in Dallas: 60-80 Cars, 416 Added
+e08138	row	1.000	te	n	1	Pasquale Pillitteri	Doctor dies as Tesla on Autopilot hits a truck, lawsuit follows
+e08139	topic	5.090	te	g	1	Yahoo	An Officer Walks Up to a Driverless Tesla, Finds No Driver, and Says: ‘I Honestly Don’t Know How This Works.
+e08141	row	1.000	te?	n	1	ABC News - Breaking News, Latest News and Videos	Singer D4vd arrested after teen found dead in his Tesla: Police
+e08142	row	1.000	te?	n	1	shattered.io	Lodi I-5 Crash: 3 Vehicles, 1 Dead, Tesla Under Semi
+e08148	row	1.000	te	p	1	BASENOR	Tesla Rolls Out FSD v15.2 With Tap-to-Park in Reality View
+e08165	row	1.000	te	p	1	Teslarati	Tesla Full Self-Driving v15.2 receives Manual Parking Spot and Orientation selection
+e08166	row	1.000	te	n	1	BASENOR	Tesla's $10B Texas Solar Factory Takes Shape Ahead of 2029 Launch
+e08170	topic	5.090	te?	n	1	Stocktonia News	Tesla driver killed in accident with two big rigs on I-5 is named
+e08171	row	1.000	te	n	1	Electric Vehicles	Tesla Wins Approval to Road-Test FSD in Taiwan From December 28
+e08176	member	26.875	te	n	2	upday News	Tesla Delivers First Driverless Cybercab to a Private Buyer in Texas
+e08179	topic	5.090	te	p	1	BASENOR	Tesla FSD V14.3.6 Pulls Off a High-Speed Evasive Maneuver on Camera
+e08186	row	1.000	te?	n	1	Los Angeles Times	Driver of Tesla that fatally struck CHP officer was drunk, prosecutors say
+e08191	row	1.000	te?	p	1	Electric Vehicles	Rivian R2 Performance Beats Tesla Model Y Performance in Edmunds Race
+e08215	member	26.875	te	p	1	Not a Tesla App	Tesla FSD V15.2 Adds Tap-to-Park in Reality View, Lets You Choose to Back In or Pull In
+e08219	topic	5.090	te	p	1	Teslarati	tesla-fsd-15-2-spot-selection
+e08227	row	1.000	te	n	1	热点科技	特斯拉Robotaxi“带病上路”，少一个轮子还在开
+e08228	member	26.875	te	n	1	凤凰网汽车	Model Y获马来西亚11月进口电车注册量第一 中国智造畅销世界
+e08240	topic	5.090	te	n	1	汽车之家	特斯拉Model Y Robotaxi掉胎仍行驶，轮毂擦地火花四溅
+e08245	topic	5.090	te	p	1	汽车之家	被特斯拉电池惊艳了，跑完60万公里，电量还剩81.7%！
+e08254	topic	5.090	te	p	1	汽车之家	二手报价17.98万，特斯拉Model X，行驶4.5万公里，1次过户
+e08267	row	1.000	te	n	1	网通社汽车	特斯拉Model Y获11月马来西亚进口电动车注册量第一
+e08272	topic	5.090	te	o	1	汽车之家	巡展9城不卖一台，特斯拉Cybercab在争什么？
+e08285	topic	5.090	te	n	2	汽车之家	特斯拉Cybercab首台交付，没方向盘没踏板，售价约20万元
+e08289	row	1.000	te	n	1	汽车之家	特斯拉FSD德国获批，老奶奶试乘哭了
+e08292	row	1.000	te	n	1	汽车之家	特斯拉Robotaxi左后轮脱落仍行驶，Model Y指导价26.35万起
+e08298	topic	5.090	te	p	1	汽车之家	【视频】别只看大路好跑，一根护栏难住了Cybercab
+e08302	topic	5.090	te	n	1	汽车之家	特斯拉Cybercab交付首位个人用户，需月付299美元
+e08311	row	1.000	te	p	1	汽车之家	特斯拉FSD v15.2新增车位与泊车方向手动选择功能
+e08323	topic	5.090	te	n	1	汽车之家	特斯拉Model Y轮胎脱落仍行驶，一路火花四溅
+e08326	topic	5.090	te?	o	1	汽车之家	【视频】比特斯拉更慌的是对标特斯拉的车企!
+e08332	topic	5.090	te	n	1	驱动之家	红灯知道停 轮胎掉了却不知道停！特斯拉无人车街头上演一路火花带闪电
+e08335	topic	5.090	te	n	1	汽车之家	【图】特斯拉又有新动作 无人驾驶车Cybercab开启个人交付 车主现场展示
+e08347	topic	5.090	te	p	1	汽车之家	特斯拉又一新车公布，这次不是挤牙膏了
+e08348	topic	5.090	te	n	1	汽车之家	特斯拉 Model Y 在美国订单排期已延后至 2027 年
+e08352	topic	5.090	te?	m	1	证券之星	12月24日文灿股份涨停：一体压铸，特斯拉概念，储能概念热股_个股掘金
+e08356	topic	5.090	te	p	1	汽车之家	【图】马斯克剧透特斯拉下一款量产车型 需要一台比Model Y更宽敞的车型
+e08358	member	26.875	te	n	2	大紀元	特斯拉首次向私人客戶交付無人駕駛車Cybercab
+e08371	topic	5.090	te?	o	1	新浪网	聊聊美国的二手特斯拉车源，看看这些车通常是怎么进入二手车市场的
+e08377	topic	5.090	te	n	1	中华网	特斯拉Cybercab首位个人买家体验 充电难题待解
+e08386	member	26.875	te	n	1	新浪网	特斯拉再遭起诉，美致死车祸涉辅助驾驶
+e08392	row	1.000	te	n	1	新浪财经	【国际动态】亲自下场造“工业母机”！特斯拉收购德国百年机床巨头埃马克部分资产获批，直指Optimus 核心关节量产
+e08393	row	1.000	te	n	1	新浪财经	2027年特斯拉四款新车登场！Cybercab量产、Model Y L登陆美国
+e08395	row	1.000	te	g	1	新浪财经	特斯拉Cybercab首位私人车主遭遇尴尬！家里有4个充电桩 1个都用不了
+e08397	row	1.000	te	o	1	新浪财经	花钱买车却没有完全使用权！特斯拉Cybercab多项限制曝光
+e08398	row	1.000	te	n	1	新浪财经	剑指 2029 年投产 Cybercab，特斯拉柏林工厂拟扩招数千名员工
+e08400	topic	5.090	te	n	1	新浪网	特斯拉事故记录仪显示碰撞前车右打
+e08402	topic	5.090	te?	n	1	新浪网	雷军坦白局：90%配置我们领先，但特斯拉电耗确实全球第一，我们得学3到5年！
+e08403	row	1.000	te	n	2	21财经	特斯拉Cybercab首次对外交付；商务部：2027年全链条扩大汽车消费丨汽车早参
+e08405	row	1.000	te	g	1	新浪财经	优步创始人大赞特斯拉Cybercab：“已成为我在奥斯汀的日常交通工具”
+e08416	topic	5.090	tr?	n	1	Milwaukee Journal Sentinel	Congress backs Great Lakes restoration funds. Now, on to Trump.
+e08428	topic	5.090	tr	o	1	Le Monde.fr	From real estate to crypto, Trump blurs line between public office and private profit
+e08429	topic	5.090	tr	n	1	WJLA	DC planning panel expects meeting on Trump's projects reshaping city to go for hours
+e08437	row	1.000	tr,ua?	n	2	Українська правда	Trump questions Russia's involvement in factory explosions in Serbia
+e08443	row	1.000	tr	n	2	The Guardian	Trump signs sweeping farm bill into law as Snap cuts delayed
+e08463	row	1.000	tr	n	1	The Hill	GOP aides predict Republicans will back Democrats in blocking Trump’s Red Cross deal
+e08471	member	26.875	uc?,tr?	m	1	Barron's	Rare-Earth Stocks Rebound on Trump’s Pledge to Sign Chip Export Bill
+e08473	topic	5.090	tr	n	1	The Intercept	“I Just See Cover-Up Here”: Trump Kept FBI Surveillance Violations Secret While Pushing to Extend Spy Law
+e08475	row	1.000	tr	n	1	The Hill	UAE official ditches stake in Trump family crypto company: Report
+e08476	row	1.000	tr	n	1	CNBC	UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says
+e08480	row	1.000	tr	n	1	The Hill	Trump calls the Fed the ‘Biggest Problem’
+e08485	row	1.000	tr	n	3	Anadolu Ajansı	Trump claims Greenland deal gives US ‘total control’
+e08491	member	26.875	tr	n	2	The Hill	Trump says US will ‘figure out’ in next few weeks whether to take military action against Cuba
+e08501	row	1.000	tr	n	2	CBS News	U.S. military to provide planes, National Guard troops to support Trump's deportation efforts, Pentagon memos reveal
+e08506	member	26.875	uc,tr	n	3	Arab News	Trump says will not veto US chip export control bill
+e08509	topic	5.090	tr	o	1	New York Magazine	Donald Trump Finally Paid for His Sins in 2026
+e08510	row	1.000	tr	g	1	AP News	Iran, his watches and 'Home Alone 2.' What Trump told kids and service members on Christmas Eve
+e08516	topic	5.090	tr	o	1	Las Vegas Sun	Americans want peace and prosperity; Trump is delivering neither
+e08518	row	1.000	tr	g	1	Newsweek	Ben Sasse Hits Back After Trump Graveyard Post: ‘Not Dead Yet’
+e08519	topic	5.090	tr	g	1	CNN	Listen to Trump’s phone calls with kids on Christmas Eve
+e08536	topic	5.090	tr	n	1	Newsweek	Donald Trump’s Approval Rating Takes a Turn Among His Own Voters
+e08537	row	1.000	tr	n	1	FOX 8 News	Majority believes Trump vetoed Epstein bill to protect himself, others: poll
+e08539	topic	5.090	tr	n	1	CNN	Ex-Trump aide John McEntee tells CNN: ‘There’s no breaking from Trump’ and ‘the young people do have power’
+e08545	row	1.000	tr	n	1	ABC News - Breaking News, Latest News and Videos	Trump says 'no interest' in Kennedy Center overhaul after judge orders his name removed
+e08556	row	1.000	tr	n	3	WSJ	Trump Weighs Military Force in Cuba as Top Advisers Warn of Risks
+e08564	row	1.000	tr	n	2	ABC News - Breaking News, Latest News and Videos	Trump told DOJ to sue to block Alaska Senate results if Republican narrowly loses
+e08579	row	1.000	tr	n	2	ABC News - Breaking News, Latest News and Videos	After Supreme Court rejects Trump's appeal, attorneys for E. Jean Carroll say 'time for him to pay' $5M
+e08588	member	26.875	tr	o	2	The Times	Will Trump attack Cuba?
+e08590	row	1.000	tr	n	3	ABC News - Breaking News, Latest News and Videos	Trump signs executive orders that target birthright citizenship
+e08595	member	26.875	tr	n	1	Al Jazeera	Trump says Rubio talks to Cuba ‘a lot’, calls island a ‘failed nation’
+e08598	row	1.000	tr	n	1	The New York Times	Trump’s Ballroom Project Exposed Closely Guarded White House Secrets
+e08607	row	1.000	tr?	n	1	WSJ	Trump Foe Thomas Massie Gets His Hollywood Ending in Epstein Vote
+e08609	row	1.000	tr	n	1	The Washington Post	House Democrats tap high-powered lawyer on brink of Trump probes
+e08611	row	1.000	tr?	o	1	South China Morning Post	Argentina’s Milei bets on Trump ties to ‘recover’ Falklands from UK
+e08631	row	1.000	tr	g	1	The Independent	Trump brags about America on Santa Clause call to confused child: ‘Nobody plays games with us’
+e08643	row	1.000	tr	o	1	CNBC	Fed won't bend to Trump's rate-cut demands: Former Dallas Fed president Fisher
+e08648	topic	5.090	tr?	o	1	The Detroit News	The Trump administration’s long war against the ICC heats up
+e08656	topic	5.090	me	o	1	CNBC	'Not a stable status quo' in Strait of Hormuz despite Trump comments, says RBC's Helima Croft
+e08658	row	1.000	tr	n	1	NBC News	Judge dismisses lawsuit to block Trump’s presidential library in Florida
+e08662	row	1.000	tr	n	1	Reuters	India's Nasscom urges Trump's offshoring review to include broader benefits of global tech operations
+e08671	topic	5.090	tr	n	1	The Detroit News	Why D.C.’s top lawyer is suing to stop Trump’s construction projects
+e08690	row	1.000	tw,ts?,tr?	n	1	美国之音	众院中国问题特设委员会推出视频强调台湾重要性，特朗普总统赞扬台积电董事长魏哲家
+e08703	row	1.000	tr	n	1	新浪网	特朗普宣布永久设立海鲜办公室
+e08718	row	1.000	ua,tr	n	2	财联社	特朗普：乌克兰该换总统了 泽连斯基阻碍俄乌达成和平协议
+e08719	row	1.000	tr	n	2	财联社	特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！
+e08728	topic	5.090	tr	o	1	金十数据	美国中期选举三种结局全解析：特朗普将面临什么？2027年财政大战难避免-市场参考
+e08741	topic	5.090	tr,me?	g	1	凤凰网	同特朗普会面，艾森科特打小抄、说不上话、衣服皱巴
+e08753	row	1.000	tr	n	1	凤凰网	万斯保守派活动遭嘘 特朗普未松口背书
+e08759	topic	5.090	uc,tr?	n	3	虎嗅网	美国国会以331比0通过对华半导体限制法案，特朗普签署与否难改管制长期化
+e08765	topic	5.090	tr	o	1	QQ News	空手套白狼：特朗普家族零投入赚23亿，百万散户亏了23亿｜今日特读
+e08778	row	1.000	tr	n	2	京报网	特朗普威胁向出海建数据中心的美企加税
+e08787	row	1.000	tr	n	1	ThePaper.cn	特朗普喊话民主党合作：我像一艘船，独自漂在茫茫大海中
+e08788	row	1.000	tr	n	1	ThePaper.cn	特朗普：想获得美国保护，得买美国产品
+e08792	member	26.875	tr	n	2	ThePaper.cn	特朗普：鲁比奥一直在与古巴沟通，我们不想让他们拥有任何可能对美国构成威胁的军事力量，哪怕是一丁儿点威胁
+e08798	topic	5.090	tr	g	1	ThePaper.cn	特朗普表示委屈：为啥别人败选要怪我，我参选可都是稳操胜券
+e08800	member	26.875	tr	n	1	ThePaper.cn	特朗普家族企业突遭撤资：阿联酋豪掷5亿美元，为何拱手送给美慈善机构？
+e08811	topic	5.090	tr?	n	1	温州新闻网	美政府拟售美红十字会总部建筑给特朗普图书馆基金会
+e08821	member	26.875	uc,tr	n	2	联合早报	特朗普拟签收紧对华AI晶片法案 北京警告将坚决反制
+e08823	member	26.875	uc,tr	n	2	中国新闻网	特朗普拟签署芯片出口管制相关法案 中方：不得推动法案落地实施，否则必将坚决反制
+e08840	topic	5.090	tr?	g	1	新浪网	纽森劝家长开特朗普账户 后悔名字取晚了
+e08849	topic	5.090	tr,me	n	2	中华军事	特朗普放话：不安分守己就干掉你们 对委伊发出威胁
+e08863	row	1.000	ts,tr	n	2	新浪财经	特朗普惊爆台积电得州投资扩大20倍 从226亿美元升至4500亿美元！
+e08874	topic	5.090	uc?,tr?	n	1	朝鮮日報中文版	特朗普访华前夕…贝森特访问韩日
+e08882	topic	5.090	-	n	2	朝鮮日報中文版	普京·习近平20日首脑会谈…“与特朗普访华无关”
+e08889	member	26.875	uc,tr	n	2	京报网	特朗普称将签署芯片出口限制法案，中方回应
+e08894	member	26.875	tr	n	2	8world	特朗普：未来数周将决定是否有必要对古巴动武
+e08899	topic	5.090	tr	n	2	朝鮮日報中文版	在特朗普的指示下，正在进行的韩美军演也被取消
+e08902	row	1.000	tr	n	2	RFI	特朗普：古巴将会发生“非常壮观的事情”
+e08908	row	1.000	tr	n	3	华尔街日报中文网	特朗普正考虑对古巴动武，高级顾问讨论潜在风险
+e08918	topic	5.090	ts	n	1	Taiwan News	TSMC to issue NT$6.9 billion in green bonds
+e08919	topic	5.090	ts	n	1	digitimes	Interview Part 1: Taiwan project for TSMC-donated chip tools delayed to 2031, says NIAR president
+e08922	row	1.000	nv?	m	1	BeInCrypto	Taiwan’s Worst December in 26 Years Could Signal Trouble for Nvidia
+e08923	member	26.875	ts	n	2	se7en.ws	TSMC Prepares to Raise Chip Prices in 2027
+e08927	row	1.000	ts	n	2	StockTitan	TSMC (TSM) November Revenue Jumps 63.5% From a Year Earlier
+e08930	row	1.000	oa	n	2	digitimes	OpenAI's 2027 compute bill could reach US$90 billion, adding pressure to IPO
+e08934	row	1.000	ts	n	1	digitimes	Taiwan foundry utilization tops 90%, TSMC and UMC raise prices
+e08936	row	1.000	ts	m	1	Yahoo Finance	TSMC Is 28% Below Its High. A Vice President and Another Executive’s Spouse Just Bought $171,000 of Stock
+e08937	row	1.000	ts	n	1	KBTX News 3	Brazos County sets public hearing on proposed TSMC tax deals
+e08938	topic	5.090	ts	n	1	eeNews Europe	SEMI backs Samsung and TSMC’s $119 billion US chip expansion ...
+e08943	other	7.444	-	n	1	Hoodline	Phoenix Multifamily Market Nears Supply-Demand Balance
+e08953	topic	5.090	tw?,ts?	o	1	Howl.link	【闫博士说｜简报】台积电不是台湾的“护国神山”！美军从欧洲向太平洋重新调配资源，第一岛链正在形成统一防御圈（2026年12月23日） – 路德社
+e08965	row	1.000	ts	o	1	www.itsdw.cn	台积电11年6代工艺路线图曝光 2029年逼近1.2nm
+e08966	row	1.000	ts	n	1	凤凰网科技	消息称三星电机玻璃基板通过博通初步测试，台积电负责封装
+e08975	member	26.875	ts	n	2	cnBeta.COM	台积电先进制程产能利用率升至97% AI需求推动2027年晶圆涨价
+e08986	topic	5.090	ts	m	1	EBC Financial Group	台积电领涨带动反攻，台股连假前股市反弹| EBC金融集团
+e08994	row	1.000	ts,tr	n	2	文学城	川普喊台积电4500亿美元德州设厂 官方只说226亿美元
+e08996	row	1.000	ts	o	1	世界新聞網	整理包／從鹹酥雞到珍珠奶茶 台積電帶來的台味如何改變鳳凰城
+e09008	topic	5.090	ts?	n	1	DIGITIMES	三星传组建1.4纳米专责团队 2027年建试产线追赶台积电
+e09010	row	1.000	nv?,ts?	m	1	KLSE Screener	女股神最新动向曝光 减持辉达增持台积电
+e09014	topic	5.090	ua	n	1	UNITED24 Media	Ukraine Secures Nearly $1.2 Billion From World Bank to Keep Pensions and Social Aid Flowing
+e09050	topic	5.090	ua	n	1	Kyiv Post	Ukraine to Cover 70% of Turbojet Engine Production Costs as Brave1 Expands Defense Technology Grants
+e09056	row	1.000	ua	n	1	Kyiv Post	Ukraine Receives 251 Bodies as Russia Says They Are Fallen Ukrainian Troops in Latest Repatriation
+e09064	topic	5.090	ua	o	1	Kyiv Post	Ukraine News Today: Breaking Updates & Live Coverage - December 25, 2026 from Kyiv Post
+e09075	topic	5.090	ua	n	1	BBC	'We wish it could last longer' - Ukrainians enjoy calm during ceasefire
+e09079	topic	5.090	ua	g	1	Українська правда	Ukraine's foreign minister goes carolling with ambassadors and diplomats
+e09110	row	1.000	ua?	n	1	The Guardian	Increase in brown bear attacks as many Russian hunters fight in Ukraine
+e09114	row	1.000	ua	n	2	Northwest Arkansas Democrat-Gazette	Barrage leaves 17 dead in Ukraine
+e09168	row	1.000	ua	n	2	The New York Times	Christmas Truce in Ukraine Mostly Holds, So Far
+e09181	row	1.000	ua	n	1	Newsweek	New Zealand Soldier in Ukraine on Christmas Truce Amid Reported Violations
+e09185	row	1.000	ua	n	2	The New York Times	Russia Attacks Ukraine Ahead of Christmas Truce
+e09221	member	26.875	ua	n	2	ABC30 Fresno	Ukraine, Russia both allege Christmas ceasefire violations as truce begins
+e09243	row	1.000	ua,tr	n	2	ABC News - Breaking News, Latest News and Videos	Russia strikes power plant in Ukraine after Trump announces energy ceasefire
+e09244	member	26.875	ua	n	3	Audacy	A US-brokered Christmas truce begins between Russia and Ukraine
+e09250	row	1.000	ua	n	2	Anadolu Ajansı	Belgium confirms agreement to transfer 10 F-16 fighter jets to Ukraine
+e09269	topic	5.090	ua	o	1	Al Jazeera	Russia-Ukraine ceasefire begins. History suggests these deals rarely hold
+e09284	member	26.875	ua	n	2	The Kyiv Independent	US launches Christmas ceasefire monitoring mechanism as Ukraine fears Russian violations
+e09290	topic	5.090	ua	n	2	ClashReport	Putin Says Ukraine Peace Deal Needs Legitimate Signatories in Kyiv
+e09291	member	26.875	ua	n	2	ABC News - Breaking News, Latest News and Videos	Ukraine, Russia both allege Christmas ceasefire violations as truce begins
+e09305	member	26.875	ua	n	1	ClashReport	China Jet Engine Curbs Hit Ukraine Drone Makers Harder Than Russia
+e09306	member	26.875	ua	n	2	UNITED24 Media	“Merry Christmas and Slava Ukraini”: Belgium Signs Off on 10 F-16s for Ukraine
+e09326	topic	5.090	ua	n	1	UNITED24 Media	Ukraine’s First Gripen Fighters Are Weeks Away—and Britain Is Helping Pay for Them
+e09332	row	1.000	ua	n	2	Anadolu Ajansı	Ukraine says US launched mechanism to monitor compliance with Christmas ceasefire
+e09352	topic	5.090	ua	n	2	凤凰网	停火前夕俄乌卡点互射，互相指责违反停火，基辅75%市区断电断暖
+e09353	topic	5.090	ua	n	1	凤凰网	乌克兰国产导弹刚报捷，俄军反手打击导弹厂，对乌军影响有多大？
+e09377	topic	5.090	ua	o	1	上观	播客 | “无人作战”改变攻防态势，却难打破俄乌僵局
+e09386	topic	5.090	ua	n	1	新浪网	从 10 亿到250 亿，乌克兰国防工业产值一年增长了108%
+e09387	row	1.000	ua	n	2	财新	图集｜俄乌冲突以来首次节日停火开启
+e09388	row	1.000	ua	n	2	ThePaper.cn	普京：俄乌阶段性停火总体得到遵守
+e09391	topic	5.090	ua	n	2	ThePaper.cn	俄乌节日停火首日互指对方违反协议，双方都有哪些“小动作”？
+e09398	member	26.875	ua	n	2	新京报	俄乌互指对方违反停火
+e09410	member	26.875	ua	n	2	www.hkcna.hk	俄乌“圣诞停火”生效 战火暂歇难掩信任脆弱
+e09412	topic	5.090	ua?	m	1	大洋网	俄乌全线临时停火，国际油价持续下跌，现货黄金逼近3630美元
+e09419	row	1.000	ua	n	2	中华网	泽连斯基：俄军对乌克兰发动大规模袭击 多地区遇袭伤亡报告
+e09426	other	7.444	ua	n	1	中华军事	俄军节前空袭 乌F16仅剩10架 无人机攻势升级迫使转防
+e09442	row	1.000	ua	n	2	中国新闻网	俄乌开始实施阶段性停火：乌提议“不间断”停火 俄称未讨论该安排
+e09452	row	1.000	ua	n	2	CCTV节目官网	[新闻直播间]俄乌开始实施阶段性停火 俄乌均称将维持停火 并保留对等回应权
+e09453	row	1.000	ua	n	1	CCTV节目官网	[中国新闻]泽连斯基签署乌克兰2027年国家预算案
+e09458	topic	5.090	ua	o	1	CCTV节目官网	[今日环球]俄乌从停火到长期和平还有多远？
+e09462	row	1.000	ua	n	2	CCTV节目官网	[正午国防军事]俄乌开启首轮48小时停火
+e09473	topic	5.090	ua	n	2	世界新聞網	烏克蘭戰場需求轉變 1主因北韓軍火輸俄幾停擺 今年僅5批
+e09475	row	1.000	ua	o	1	21财经	视频丨俄乌阶段性停火有积极意义 但对解决冲突影响有限
+e09497	row	1.000	uc	o	1	Telegraph India	Chip war: Editorial on US-China tech rivalry and weaponisation of technology
+e09511	member	26.875	uc?	m	1	The Killeen Daily Herald	Shares advance on US-China trade truce extension and oil prices fall
+e09522	member	26.875	uc	n	3	The Economic Times	US, China agree to extend trade truce for six months despite chip tensions
+e09564	topic	5.090	uc	o	1	Pekingnology	Henry Huiyao Wang: Will 2027 bring US-China mutually assured construction?
+e09570	topic	5.090	uc?,tr?	m	1	Reuters	Wall Street higher, dollar dips as Trump to sign chip crackdown
+e09592	member	26.875	uc?	m	1	Centre Daily Times	US stock futures edge higher as US-China trade truce lifts sentiment
+e09599	other	7.444	-	m	1	Reuters	Dollar heads for best year since 2022 on Fed rate outlook, yuan gains
+e09602	member	26.875	uc	m	1	The Mighty 790 KFGO	US-China trade truce gives stocks Christmas lift
+e09650	member	26.875	uc,tr	n	3	Herald Bulletin	US, China extend trade truce but Trump says he'll let controls on computer chip exports become law
+e09655	member	26.875	uc,tr	n	3	Ottumwa Courier	US, China extend trade truce but Trump says he'll let controls on computer chip exports become law
+e09698	topic	5.090	uc?	m	1	Yahoo Finance	3 Shipping Stocks Investors Are Watching After The US China Tariff Pause
+e09701	member	26.875	uc	n	3	The Indian Panorama	US, China avoid fresh tariff war, extend trade truce until July 2027
+e09708	row	1.000	uc?	m	1	Ink.com	Wall Street: Dow Jones tops 50,000 points, boosted by US-China trade truce
+e09717	member	26.875	uc	n	3	Caixin Global	China, U.S. Agree to Extend Trade Truce for Six Months
+e09720	member	26.875	uc,tr	n	3	NDTV	US, China Agree To Extend Their Trade Truce For 6 Months, Trump Announced
+e09760	row	1.000	uc	o	1	CGTN	Wu Xinbo on China-US relations: Progress in 2026, challenges ahead
+e09762	member	26.875	uc	o	1	Yahoo Finance UK	What does US-China trade truce mean for the new chip export control bill?
+e09781	topic	5.090	uc	o	2	星島頭條	美中贸易战︱延期难消贸易紧张 料美维持对华强硬
+e09788	topic	5.090	uc?	n	1	财联社	【CC新闻】中美航线，全面爆舱
+e09789	member	26.875	uc	n	2	凤凰网	中美关税休战延长至2027年7月 吕宁思：务实止损但矛盾未解
+e09791	topic	5.090	uc	o	1	中美印象	美国有芯片中国有稀土 中美科技竞争又陷新一轮较量
+e09809	other	7.444	uc	m	1	妙投	关税豁免延期半年，是市场反转信号吗？
+e09813	topic	5.090	uc?	m	1	腾讯新闻	A股盘中突发，中美贸易大消息，午后A股爆发，科创50指数、创业板指直线拉升，不到四个月时间，有近万亿资金抄底A股
+e09814	topic	5.090	uc	o	1	腾讯新闻	唐湘龙：中美AI较量才刚开场，2027年拼应用，可能就轮到中国领跑了
+e09818	topic	5.090	uc?	o	1	腾讯新闻	彭文生：从规模经济看AI发展，中美如何争夺下一轮增长优势？
+e09828	member	26.875	uc	n	3	京报网	商务部：中美就吉隆坡经贸磋商联合安排延期达成共识
+e09852	member	26.875	uc?	m	1	证券之星	A股晚间热点| 央行行长与证监会主席举行会谈中美经贸安排延期_短线策略
+e09853	topic	5.090	uc?	m	1	证券之星	中美贸易休战延长提振风险偏好，英镑兑美元徘徊1.2770_热点追踪
+e09854	topic	5.090	tw	o	1	中國評論新聞	第九章“台独”组织的发展趋向- 中国评论新闻
+e09859	topic	5.090	uc	o	1	网易新闻客户端	再次谈及中美关系，美国前国家安全助理沙利文说了这样一番话！
+e09866	topic	5.090	uc	o	1	网易新闻客户端	中美芯片战激烈开打，中国强力反击！
+e09874	member	26.875	uc	n	2	联合早报	中美贸易休战再延半年 晶片稀土角力未歇
+e09881	topic	5.090	tw?,uc?	o	1	中國評論新聞	第二章美国对台渗透的机构与动因- 中国评论新闻
+e09883	member	26.875	uc	n	3	中国新闻网	中美就吉隆坡经贸磋商联合安排延期达成共识
+e09892	member	26.875	uc	n	3	财新	商务部：中美经贸磋商相关安排延长至2027年7月10日
+e09893	row	1.000	uc	o	2	www.hkcna.hk	中美“关税休战”延期让世界松口气，双方声明均强调稳定
+e09897	topic	5.090	uc	o	1	中华军事	刘和平：只要国会议员仍活在“美国天下无敌”的臆想里，特朗普高挂免战牌也难阻中美贸易战升级
+e09902	topic	5.090	uc	o	1	联合早报	【专访】颜金勇：中美竞争料加剧 新加坡须不断争取两国理解
+e09907	other	7.444	uc?	n	2	京报网	俄方称中俄美就核不扩散问题可能展开三方对话，中方回应
+e09920	row	1.000	uc?	a	1	中国日报网	中国日报看湖南｜飞虎情谊跨山海：百名中美青年相聚“和平之城”
+e09942	topic	5.090	-	o	1	深潮TechFlow	Bitget UEX 日报｜BTC 一度逼近5 万美元，中美贸易休战延长半年，特朗普称将签署芯片限制法案（2026 年 12 月 25 日）
+e09943	member	26.875	uc	n	2	澳門廣播電視股份有限公司	外交部冀美方相向而行维护中美经贸关系
+e09949	row	1.000	uc	n	3	华尔街日报中文网	中国称已同意将与美国的贸易休战延长六个月
+e09955	topic	5.090	uc,tr	o	2	澳洲	川普宣布中美休战再延半年，北京还没确认日期！农业法案花1.4万亿，农民能拿几成？｜白宫现场原声 中英双语｜新闻分析
+e09956	topic	5.090	ua	o	1	联合国新闻	Making Christmas miracles possible in Ukraine’s frontline communities
+e09958	other	7.444	-	n	1	联合国新闻	War-torn Sudan launches polio vaccine drive in 12 states
+e09961	other	7.444	-	g	1	Variety	‘Werwulf’: Aaron Taylor-Johnson Spent Six Months Learning to Contort and Move His Body in a ‘Feral’ Way
+e09979	other	7.444	-	g	1	Variety	‘The Revenge of La Llorona’ Sets May 2027 Release Date, M. Night Shyamalan’s Next Movie Coming in 2028
+e09980	other	7.444	-	g	1	Variety	Where to Stream Clint Eastwood’s Biggest Movies
+e09981	other	7.444	-	g	1	Variety	Matthew Mercer on ‘Critical Role’ Live-Action Movie Script, Unique ‘Warframe’ Role and What Disney IP He Wants in ‘Kingdom Hearts 4’
+e09993	other	7.444	-	g	1	Variety	‘Frieren’ Star Ichinose Kana to Lead Viz Media Anime of Julietta Suzuki’s ‘Otaku Vampire’s Love Bite’ (EXCLUSIVE)
