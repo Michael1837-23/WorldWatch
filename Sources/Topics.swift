@@ -348,8 +348,16 @@ private let primaryOutletNames = [
     "los angeles times", "usa today", "the times", "the telegraph", "the information", "semafor", "voice of america", "美国之音", "techcrunch", "the verge",
     "新华", "人民日报", "人民网", "央视", "cctv", "中国新闻网", "中新网", "中国日报", "财联社", "第一财经", "新京报", "澎湃", "财新", "21财经", "21世纪经济",
     "经济观察", "界面", "每日经济新闻", "证券时报", "上观", "解放日报", "南方都市报", "中央社", "中央通讯社", "联合早报", "南华早报", "scmp", "south china morning post",
-    "外交部", "国务院", "国台办", "国防部", "gov.cn", "新浪财经", "united nations", "联合国"
+    "外交部", "国务院", "国台办", "国防部", "gov.cn", "新浪财经", "united nations", "联合国",
+    // 2.17.1: the English or site names of outlets above, national news agencies and major newsrooms that were missing.
+    // Left out on purpose (docs/acceptance/升级验收记录-2.17.1.md): The Globe and Mail (its feed republishes stock columns), TASS, IRNA, Ukrinform.
+    "xinhua", "china daily", "chinadaily", "people's daily", "people’s daily", "cgtn", "jiemian", "thepaper.cn", "caixin", "yicai", "央广网", "共同网",
+    "anadolu", "saudi press agency", "沙特通讯社", "وكالة الأنباء السعودية", "press trust of india",
+    "le monde", "the straits times", "海峡时报", "the japan times", "euronews"
 ]
+// Too short or too common to look for inside a longer name: "efe" is in Defense, "ansa" in Kansas, "spa" in Space,
+// "the independent" in many local papers.
+private let primaryOutletExactNames: Set<String> = ["dw", "spa", "efe", "ansa", "dpa", "pti", "pbs", "pbs news", "un news", "the independent"]
 // Market chatter, stock-picking sites and self-media platforms: dropped from aggregator feeds.
 private let lowOutletNames = [
     "benzinga", "motley fool", "fool.com", "24/7 wall", "tradingview", "investing.com", "英为财情", "seeking alpha", "zacks", "moomoo", "富途", "老虎证券",
@@ -373,7 +381,7 @@ func outletTier(publisher: String?, sourceID: String) -> OutletTier {
     return publisherTiers.value(publisher) {
         let name = topicMatchText(publisher)
         if lowOutletNames.contains(where: name.contains) { return .low }
-        if name == "dw" || primaryOutletNames.contains(where: name.contains) { return .primary }
+        if primaryOutletExactNames.contains(name) || primaryOutletNames.contains(where: name.contains) { return .primary }
         return .ordinary
     }
 }
@@ -681,19 +689,29 @@ private func topicTerms(_ topic: FollowTopic) -> Set<String> {
 /// Whether enough of an event's outlets mention a topic: half of them, or at least two and a quarter.
 func topicSupported(_ outlets: Int, of total: Int) -> Bool { outlets * 2 >= total || (outlets >= 2 && outlets * 4 >= total) }
 
-/// The topics of a joined row. 2.17: the attribution rule is applied again to all its outlets together; the plain union
-/// put 俄乌战争 and 欧洲 on a 76-outlet story about chip exports because two small stories inside it mentioned them.
-private func threadTopics(_ group: [WorldEvent], members: [WorldEvent], facts: [HeadlineFacts], attributed: Bool, topics: [FollowTopic]) -> [String]? {
+/// So many outlets naming a topic make it part of a joined row, however large the row is.
+let threadTopicOutlets = 10
+
+/// The topics of a joined row, out of those its stories have: the attribution rule applied to all its outlets together,
+/// or named in the headline on show, or named by `threadTopicOutlets` outlets. The plain union (until 2.16) put 俄乌战争
+/// and 欧洲 on a story about chip exports; the share alone (2.17) took 特朗普 off "特朗普说俄乌圣诞节停火已生效".
+private func threadTopics(_ group: [WorldEvent], shown: WorldEvent, members: [WorldEvent], fact: (WorldEvent) -> HeadlineFacts, attributed: Bool, topics: [FollowTopic]) -> [String]? {
     let union = Set(group.flatMap { $0.followTopics ?? [] })
     guard !union.isEmpty else { return nil }
     guard attributed else { return topics.map(\.id).filter(union.contains) }   // hand-built rows without topic matching
+    func names(_ facts: HeadlineFacts, _ topic: FollowTopic) -> Bool { facts.topicIDs.contains(topic.id) && !(topic.hideFootball && facts.football) }
     var support: [String: Set<String>] = [:], all = Set<String>()
-    for (member, fact) in zip(members, facts) {
-        let outlet = fact.outlet ?? member.sourceID
+    for member in members {
+        let facts = fact(member), outlet = facts.outlet ?? member.sourceID
         all.insert(outlet)
-        for topic in topics where union.contains(topic.id) && fact.topicIDs.contains(topic.id) && !(topic.hideFootball && fact.football) { support[topic.id, default: []].insert(outlet) }
+        for topic in topics where union.contains(topic.id) && names(facts, topic) { support[topic.id, default: []].insert(outlet) }
     }
-    let kept = topics.map(\.id).filter { topicSupported(support[$0]?.count ?? 0, of: max(1, all.count)) }
+    let title = fact(shown)
+    let kept = topics.filter { topic in
+        guard union.contains(topic.id) else { return false }
+        let count = support[topic.id]?.count ?? 0
+        return topicSupported(count, of: max(1, all.count)) || count >= threadTopicOutlets || names(title, topic)
+    }.map(\.id)
     // A row never loses all its topics: then the widest story that has any decides.
     return kept.isEmpty ? group.first { $0.followTopics != nil }?.followTopics : kept
 }
@@ -802,7 +820,7 @@ func threadedRows(_ rows: [WorldEvent], result: StoryResult, topics: [FollowTopi
         row.storyHeat = group.compactMap(\.storyHeat).max()
         row.storyLead = true
         row.breakingUntil = group.compactMap(\.breakingUntil).max()
-        row.followTopics = threadTopics(group, members: members, facts: memberFacts, attributed: facts != nil, topics: topics)
+        row.followTopics = threadTopics(group, shown: shown, members: members, fact: fact, attributed: facts != nil, topics: topics)
         row.primaryOutlets = max(primary.count, group.compactMap(\.primaryOutlets).max() ?? 0)
         row.factNote = fact(shown).rumor && (row.primaryOutlets ?? 0) < 2 ? "据报道" : nil
         // Counted together the event may pass the big-event gate that no single story passed.

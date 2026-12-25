@@ -123,6 +123,13 @@ func topicChecks() throws {
     // Outlet tiers; aggregator items from low-tier outlets are dropped while parsing.
     require(outletTier(publisher: "Reuters", sourceID: "gn-world") == .primary && outletTier(publisher: "財聯社", sourceID: "gn-zh") == .primary, "一档媒体")
     require(outletTier(publisher: "Benzinga", sourceID: "topic-musk-en") == .low && outletTier(publisher: "Sohu", sourceID: "gn-zh") == .low && outletTier(publisher: "英为财情 Investing.com", sourceID: "gn-zh") == .low, "三档媒体")
+    // 2.17.1: English names, national agencies; short names only as the whole name.
+    for name in ["Xinhua", "China Daily", "People’s Daily Online", "ThePaper.cn", "Anadolu Ajansı", "وكالة الأنباء السعودية", "SPA", "EFE", "ANSA", "DW", "PBS", "The Independent", "Le Monde.fr", "The Straits Times"] {
+        require(outletTier(publisher: name, sourceID: "gn-world") == .primary, "一档：\(name)")
+    }
+    for name in ["The Defense Post", "Breaking Defense", "foxkansas.com", "Northwest Arkansas Democrat-Gazette", "SpaceNews", "Universe Space Tech", "Marin Independent Journal", "The Kyiv Independent", "The Globe and Mail", "Yahoo", "Page Six", "36Kr"] {
+        require(outletTier(publisher: name, sourceID: "gn-world") == .ordinary, "不是一档：\(name)")
+    }
     require(outletTier(publisher: "Space", sourceID: "topic-spacex-en") == .ordinary && outletTier(publisher: nil, sourceID: "bbc") == .primary, "二档与直连来源")
     let rss = """
     <rss><channel>
@@ -333,6 +340,21 @@ func topicChecks() throws {
     }
     require(bill(2)?.contains("trump") == true && bill(2)?.contains("nvidia") == false, "12 家里 2 家提到英伟达，合并后不算英伟达：\(bill(2) ?? [])")
     require(bill(4)?.contains("nvidia") == true, "14 家里 4 家提到英伟达，合并后仍算：\(bill(4) ?? [])")
+    // 2.17.1: the Christmas truce is 特朗普's when the headline shown (the first outlet's) names him, or when ten outlets do.
+    func truce(trump: Range<Int>) -> Set<String> {
+        var result = StoryResult(), stories: [NewsStory] = []
+        func add(_ members: [WorldEvent]) { for m in members { result.events[m.id] = m }; stories.append(story(members, outlets: members.map { $0.publisher! }, now: now)) }
+        for i in 0..<600 { add([item("tr\(i)", "Officials release new report on regional budget \(i)", publisher: "Paper \(i)", minutesAgo: 300, now: now)]) }
+        add((0..<60).map { item("ta\($0)", "Russia and Ukraine begin Christmas ceasefire", publisher: $0 == 0 ? "Reuters" : "Outlet \($0)", minutesAgo: 120, now: now) })
+        add((0..<20).map { item("tb\($0)", trump.contains($0) ? "Trump says Russia and Ukraine Christmas ceasefire in effect" : "Russia and Ukraine Christmas ceasefire in effect",
+                                publisher: $0 == 0 ? "Bloomberg" : "Desk \($0)", minutesAgo: 60, now: now) })
+        result.stories = stories
+        let rows = followAnalysis(result, topics: topics, now: now).rows
+        return rows.count == 1 && rows[0].threadStoryIDs?.count == 1 ? Set(rows[0].followTopics ?? []) : ["没有合并"]
+    }
+    require(truce(trump: 0..<6) == ["trump", "ukraine"], "展示标题提到特朗普，合并后仍归特朗普：\(truce(trump: 0..<6))")
+    require(truce(trump: 5..<15) == ["trump", "ukraine"], "80 家里 10 家提到特朗普：\(truce(trump: 5..<15))")
+    require(truce(trump: 5..<11) == ["ukraine"], "80 家里 6 家提到、标题没有，不算：\(truce(trump: 5..<11))")
     let stamped = promotedRows([flight], since: ["sb0": now.addingTimeInterval(-7200), "_seeded": now], now: now)
     require(stamped.since["sa0"] == now.addingTimeInterval(-7200) && attentionDate(stamped.rows[0]) == flight.storyFirstDate, "合并后的行沿用已并入事件的大事时间，按最新进展排序")
     var ghost = item("ghost", "SpaceX launches Starship (earlier version)", publisher: "Reuters", minutesAgo: 120, now: now); ghost.storyID = "sa1"; ghost.followTopics = ["spacex"]
