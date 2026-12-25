@@ -325,6 +325,32 @@ func topicChecks() throws {
     require(reviewed?.major != true && reviewed?.id != "fm0" && reviewed?.primaryOutlets == 0, "影评不当展示标题，也不算一档媒体报道了这件事")
     require(film(second: "Amazon dropped its OpenAI film after its chief watched it").rows.first?.major == true, "一档媒体报道了同一件事时仍是大事")
 
+    // 2.17.3: word lists from the rule evaluation, real headlines, and the news they must leave alone.
+    for title in ["Good News For Nvidia Stock Investors", "女股神减持辉达", "“大空头”迈克尔·伯里卖出英伟达看涨期权", "Stock Market Today, Dec. 18: Apple", "高盛大摩唱多美股“圣诞行情”"] {
+        require(isMarketTick(item("st-" + title, title, now: now)), "行情与荐股：\(title)")
+    }
+    for title in ["胡塞袭击沙特红海港口，布伦特原油站稳约90美元", "芯天下港股IPO通过聆讯", "重庆钢铁董事长提议回购A股股份", "Wall Street regulator sues OpenAI", "Nvidia to invest in OpenAI data centers"] {
+        require(!isMarketTick(item("sk-" + title, title, now: now)), "不是行情：\(title)")
+    }
+    for title in ["苹果 iPhone Air 2 机模曝光：机身更厚", "Christmas Apple deals: AirPods $150 off", "T-Mobile is giving away the Apple iPhone Duo", "深圳新能源小汽车增量指标申领指引",
+                  "第十六届海峡两岸曲艺欢乐汇在汕头举行", "脑机接口治疗进展培训班在深圳举办", "2026重庆龙水湖欢乐跑运动嘉年华举行", "图集｜俄乌冲突以来首次节日停火开启", "Could Tesla Be the Next Nvidia?"] {
+        require(isSoftNews(item("sw-" + title, title, now: now)), "推广、地方活动与评论：\(title)")
+    }
+    for title in ["Adidas Deal: Super Eagles, Super Falcons Set For New Kits", "周杰伦嘉年华世界巡回演唱会加开深圳站", "嘉年华2026周杰伦演唱会延期", "救援志愿者在加沙遇难", "英伟达前高管涉内幕交易被捕",
+                  "Attack on Christmas market in Magdeburg kills five", "OpenAI智能体集体“婚礼”细节曝光", "Apple leaks customer data, regulator says", "Trump signs AI order in New Jersey"] {
+        require(!isSoftNews(item("sx-" + title, title, now: now)), "不是推广、地方活动或评论：\(title)")
+    }
+    func attributed(_ titles: [String]) -> [String]? {   // the first title, from a primary outlet, is the one on show
+        var r = StoryResult()
+        let members = titles.enumerated().map { item("at\($0.offset)", $0.element, publisher: $0.offset == 0 ? "Reuters" : "Outlet \($0.offset)", minutesAgo: 60, now: now) }
+        for member in members { r.events[member.id] = member }
+        r.stories = [story(members, outlets: members.map { $0.publisher! }, now: now)]
+        return followAnalysis(r, topics: topics, now: now).rows.first?.followTopics
+    }
+    let named = "Nvidia signs a deal with a chip maker", both = "Nvidia and Tesla sign a deal with a chip maker"
+    require(attributed([named, both]) == ["nvidia"] && attributed([named, both, both]) == ["nvidia"], "3 家以下的行只留标题点名的对象")
+    require(attributed([named, both, both, both]).map(Set.init) == ["nvidia", "tesla"] && attributed([both, both]).map(Set.init) == ["nvidia", "tesla"], "4 家以上或标题都点了名时不变")
+
     // 2.14: one row per event. Background headlines make common words common.
     var joined = StoryResult()
     var joinedStories: [NewsStory] = []

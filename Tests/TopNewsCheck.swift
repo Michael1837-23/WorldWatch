@@ -41,8 +41,23 @@ func topNewsChecks() throws {
     require(order([row("x", outlets: 5), quake]).first == "quake", "强震没有家数也排在前")
     let crowd = (0..<8).map { row("t\($0)", outlets: 12, hours: 4) } + [row("other", ["nike"], outlets: 9, hours: 4)]
     require(order(crowd).firstIndex(of: "other")! <= 2, "一个对象不占满前几行")
-    let mixed = (0..<12).map { row("w\($0)", ["o\($0)"], outlets: 30, hours: 5) } + [row("news", ["shenzhen"], outlets: 2, hours: 0.5)]
+    let mixed = (0..<12).map { row("w\($0)", ["o\($0)"], outlets: 30, hours: 5) } + [row("news", ["shenzhen"], outlets: 3, hours: 0.5)]
     require(order(mixed)[4] == "news", "第 5 行留给最新进展")
+    // 2.17.3: what may take that place, and the two-outlet rows that move down.
+    func titled(_ id: String, _ title: String, outlets: Int, primary: Int, hours: Double = 0.5, major: Bool = false) -> WorldEvent {
+        let base = row(id, ["shenzhen"], outlets: outlets, primary: primary, major: major, hours: hours)
+        var e = WorldEvent(id: id, sourceID: base.sourceID, title: title, url: base.url, date: base.date, timeKind: "发布", disaster: false, severity: nil, publisher: "某报")
+        e.storyID = id; e.storyFirstDate = e.date; e.storyOutlets = base.storyOutlets; e.followTopics = base.followTopics; e.primaryOutlets = primary; e.major = base.major
+        return e
+    }
+    let wide = Array(mixed.dropLast()), plain = "深圳冬日街景", action = "OpenAI announces a new model"
+    require(order(wide + [titled("one", action, outlets: 1, primary: 1)])[4] == "one", "一档媒体加动作词可以占最新进展的位置")
+    for (title, outlets, primary) in [(plain, 1, 1), (action, 1, 0), (action, 2, 0), (plain, 2, 0)] {
+        require(order(wide + [titled("no", title, outlets: outlets, primary: primary)]).last == "no", "不够条件的新行按正常排序：\(outlets) 家 \(title)")
+    }
+    require(isThinRow(titled("a", plain, outlets: 2, primary: 0)) && !isThinRow(titled("b", action, outlets: 2, primary: 0)) && !isThinRow(titled("c", plain, outlets: 2, primary: 1))
+            && !isThinRow(titled("d", plain, outlets: 3, primary: 0)) && !isThinRow(titled("e", plain, outlets: 2, primary: 0, major: true)), "只有 2 家、没有一档、标题没有动作词才降权")
+    require(order([titled("thin", plain, outlets: 2, primary: 0, hours: 1), titled("solid", action, outlets: 2, primary: 0, hours: 10)]) == ["solid", "thin"], "降权的行排在后面，不隐藏")
     require(Set(order(mixed)) == Set(mixed.map(\.id)) && order(mixed) == order(mixed.reversed()) && order(mixed).count == mixed.count, "只改顺序，不丢行，结果与输入顺序无关")
     let busy = (0..<12).map { row("w\($0)", ["o\($0)"], outlets: 30, hours: 5) }
     require(order(busy + [row("jay", ["jaychou"], outlets: 2, hours: 9), row("gem", ["gem"], outlets: 2, hours: 10)], ["jaychou": 3.5, "gem": 0.6])[6] == "gem", "第 7 行留给最安静的对象")

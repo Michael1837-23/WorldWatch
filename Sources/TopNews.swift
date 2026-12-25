@@ -49,6 +49,8 @@ enum TopNewsRule {
     static let spreadPenalty = 0.5                   // per earlier row of the same topic within the window
     static let freshEvery = 5                        // rows 5, 10, 15…: a development of the last three hours
     static let freshAge: TimeInterval = 3 * 3600
+    static let freshOutlets = 3                      // or a primary outlet reporting an action (2.17.3)
+    static let thinPenalty = 2.0                     // two outlets, none primary, no action in the headline (2.17.3)
     static let quietRow = 7                          // rows 7, 17, 27…: a topic that is rarely in the news
     static let quietEvery = 10
     static let quietPerDay = 6.0
@@ -71,13 +73,31 @@ func quietTopics(_ topics: [FollowTopic], history: [TopicHistoryItem], now: Date
     return quiet
 }
 
+private let actionTitles = StoryMemo<Bool>()
+
+/// The headline on show reports an action or carries unconfirmed wording.
+private func reportsAction(_ row: WorldEvent) -> Bool {
+    actionTitles.value(row.title + "\n" + (row.translatedTitle ?? "")) { isEventHeadline(row) || isRumorHeadline(row) }
+}
+
+/// A row that only two outlets carry, neither of them primary, under a headline without an action: 15% of the two-outlet
+/// rows were worth seeing, fewer than of the one-outlet rows. It moves down and is never hidden.
+func isThinRow(_ row: WorldEvent) -> Bool {
+    row.major != true && !row.disaster && row.storyOutlets?.count == 2 && (row.primaryOutlets ?? 0) == 0 && !reportsAction(row)
+}
+
+/// Whether a recent row may take a place kept for developments: without this, one of eight such rows was worth seeing.
+func earnsFreshPlace(_ row: WorldEvent) -> Bool {
+    (row.storyOutlets?.count ?? 1) >= TopNewsRule.freshOutlets || ((row.primaryOutlets ?? 0) >= 1 && reportsAction(row))
+}
+
 /// Importance in units of "twice as many outlets". Every score falls at the same rate, so time alone never makes two
 /// rows change places.
 func topNewsScore(_ row: WorldEvent, now: Date) -> Double {
     let outlets = row.disaster ? TopNewsRule.disasterOutlets : Double(max(1, row.storyOutlets?.count ?? 1))
     let age = max(0, now.timeIntervalSince(attentionDate(row)))
     return log2(min(outlets, TopNewsRule.outletCap)) + TopNewsRule.primaryWeight * log2(1 + Double(min(row.primaryOutlets ?? 0, 7)))
-        + (row.major == true ? TopNewsRule.majorBonus : 0) - age / TopNewsRule.halving
+        + (row.major == true ? TopNewsRule.majorBonus : 0) - (isThinRow(row) ? TopNewsRule.thinPenalty : 0) - age / TopNewsRule.halving
 }
 
 /// 要闻: rows by importance, spread over topics (big events outside the list count as one topic), with rows kept for a
@@ -111,7 +131,7 @@ func topNews(_ rows: [WorldEvent], quiet: [String: Double] = [:], now: Date = Da
         if output.count % TopNewsRule.quietEvery == TopNewsRule.quietRow - 1 {
             if let least = pool.compactMap({ quietRate($0.row) }).min() { pick = best { quietRate($0) == least } }
         } else if output.count % TopNewsRule.freshEvery == TopNewsRule.freshEvery - 1 {
-            pick = best { $0.major != true && age($0) <= TopNewsRule.freshAge }
+            pick = best { $0.major != true && age($0) <= TopNewsRule.freshAge && earnsFreshPlace($0) }
         }
         let row = pool.remove(at: pick ?? best { _ in true } ?? 0).row
         output.append(row); above.formUnion(row.followTopics ?? [])

@@ -390,9 +390,15 @@ func outletTier(_ event: WorldEvent) -> OutletTier { outletTier(publisher: event
 
 private let tickPattern = try! NSRegularExpression(pattern: #"(?:涨|跌|升|降|涨幅|跌幅|反弹|回落|拉升|下挫|走高|走低)\s*(?:超|逾|近|约|达)?\s*\d+(?:\.\d+)?\s*%|高开|低开|股指|收高|收低|跳水|现报|盘前|盘后|盘中|收涨|收跌|收盘|开盘|日内|涨停|跌停|市值(?:蒸发|增加|突破|跌破|超过)|股价|评级|目标价|三大(?:股)?指数|美股收盘|芯片股|科技股|概念股|半导体股|权重股|单?周(?:涨|跌)幅|(?:全线|集体)(?:上涨|下跌|大涨|大跌|走高|走低)|\b(?:shares?|stocks?|futures|nasdaq|s&p)\b[^.]{0,40}\b(?:rise|rises|rose|fall|falls|fell|jump|jumps|jumped|slide|slides|slid|drop|drops|dropped|surge|surges|surged|tumble|tumbles|tumbled|climb|climbs|climbed|sink|sinks|sank|gain|gains|gained|rally|rallies|rallied|plunge|plunges|plunged|soar|soars|soared|slump|slumps|slumped)\b|\bprice target\b|\bintraday\b|\ball-time highs?\b|\b(?:buy|sell|hold|overweight|underweight) rating\b|\bstock (?:price|forecast|prediction)\b|\bshould you buy\b|\bhow many shares of\b|\bstocks? (?:a|to) buy\b|\bstock a buy\b|\byearly dividends\b|\bpremarket\b|\bafter[- ]hours\b"#, options: .caseInsensitive)
 
-/// Index and share-price moves, ratings and price targets: market noise rather than news about the topic.
+// 2.17.3: stock-picking columns and fund trades without a percentage ("Good News For Nvidia Stock Investors", 女股神减持辉达).
+// Left out after a check against two weeks of history: crude prices (胡塞袭击沙特港口，布伦特原油站稳约90美元), 港股IPO, A股股份.
+private let stockTalkPattern = try! NSRegularExpression(pattern: #"\b(?:nvidia|spacex|apple|tesla|tsmc|openai|anthropic|nike|adidas|chip|ai|tech|shipping|defen[cs]e) stocks?\b|\bstock (?:investors|target|hits|split|picks?|market)\b|\bstocks (?:to buy|that could)\b|\b52-week\b|\brecord inflows\b|\bcathie wood\b|\bmichael burry\b|\b(?:to|at) (?:under|over)weight\b|\bseasonal returns\b|\bshare price\b|\binvestors? (?:should|need to)\b|\binvestment in \w+ (?:now|today)\b|受惠股|受益股|板块(?!运动|构造|碰撞)|地天板|大空头|女股神|木头姐|(?:增持|减持).{0,12}(?:股|仓|英伟达|辉达|特斯拉|苹果|台积电)|(?:英伟达|辉达|特斯拉|苹果|台积电).{0,6}(?:增持|减持)|做多|做空|A股(?!股份)|美股|港股(?!IPO|上市)|台股|(?:金价|银价|铜价|指数).{0,8}新高|天然气(?:期货|连续)|原油期货"#, options: .caseInsensitive)
+
+/// Index and share-price moves, ratings, price targets and stock picks: market noise rather than news about the topic.
 func isMarketTick(_ event: WorldEvent) -> Bool {
-    [event.title, event.translatedTitle].compactMap { $0 }.contains { tickPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }
+    [event.title, event.translatedTitle].compactMap { $0 }.contains { title in
+        [tickPattern, stockTalkPattern].contains { $0.firstMatch(in: title, range: NSRange(title.startIndex..., in: title)) != nil }
+    }
 }
 
 private let rumorPattern = try! NSRegularExpression(pattern: #"或将|或于|或在|传出|传闻|市场消息|市场传闻|据悉|消息人士|知情人士|据报道|报道称|据称|网传|爆料|古尔曼|郭明錤|郭明𫓹|\bGurman\b|Ming-Chi Kuo|\breportedly\b|\bsources? (?:say|said|says)\b|\bpeople familiar\b|\bsaid to\b|\bin talks\b|\bweighs?\b|\bconsidering\b|\bcould announce\b|\bmay announce\b|\brumou?rs?\b|[:：]\s*report$|\breport says\b"#, options: .caseInsensitive)
@@ -410,8 +416,6 @@ private let twoSentencePattern = try! NSRegularExpression(pattern: #"[a-z]{2,}[.
 // Roundups and newsletters ("A; B; C"), seminars and "交出答卷" style pieces.
 private let chineseRoundupPattern = try! NSRegularExpression(pattern: #"梳理|盘点|回顾|复盘|一文|细数|全解析|时间线|研讨会|交流会|恳谈会|答卷|[;；][^;；]+[;；]"#)
 
-/// Fairs, exchanges, study tours, theory pieces, commentary columns, roundups and features:
-/// true stories, but small stuff or analysis for the followed view.
 /// Reviews of films, series, books and shows (2.17.2): a quoted title or "Movie review" before the colon, or the
 /// "Title review – …" of British papers. "policy review:", "defence review –" and "to review" are news.
 private let workReviewPattern = try! NSRegularExpression(pattern: #"^[‘“'"][^’”"]{1,80}[’”'"] review\s*[:–—]|^(?:movie|film|tv|television|book|audiobook|theat(?:er|re)|album|concert) review\s*[:–—]|^review:\s*[‘“'"]|(?<!\b(?:policy|defen[cs]e|security|strategic|spending|budget|tariff|trade|export|court|judicial|legal|safety|case|performance|annual|year|week|month|quarter|peer|government|independent|internal|external|official|public|urgent|major|new|full|under|for|in|of|to|a|an|the|its|his|her|their|after|pending|national|nuclear|immigration|visa|asylum|police|bbc|nhs|ofcom|cma|eu|us|uk|un)) review [–—] |^(?:电影评论|影评|剧评|书评|乐评)\s*[:：|｜]|^[“《][^”》]{1,40}[”》]\s*(?:的)?(?:影评|剧评|评论)\s*(?:[:：]|——)"#, options: .caseInsensitive)
@@ -420,8 +424,20 @@ func isWorkReview(_ event: WorldEvent) -> Bool {
     [event.title, event.translatedTitle].compactMap { $0 }.contains { workReviewPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }
 }
 
+// 2.17.3: word lists from the rule evaluation (docs/evaluation/规则评测.md), narrowed on two weeks of history. Left out:
+// 志愿者 (killed volunteers are news), "Deal:" (contracts), 内幕 (insider trading), Christmas markets (attacks), 婚礼.
+private let productPattern = try! NSRegularExpression(pattern: #"机模|保护壳|钢化膜|盖板|渲染图|谍照|申领指引|办事指南|办理指南|\bleak(?:s|ed)? (?:photos?|images?|renders?)\b|\bscreen protector\b|\bdeals:|\blast-minute deals?\b|\bbest deals\b|\bgiving away\b|\bgiveaway\b|\bwon[’']t turn on\b|\brolls? out fsd\b|\bfsd v?\d+\.\d|\bafternoon tea\b|\bnow offers\b"#, options: .caseInsensitive)
+// 嘉年华 is also the name of 周杰伦's tour, so concerts are let through.
+private let localEventPattern = try! NSRegularExpression(pattern: #"两岸青年|书画|童谣|曲艺|艺术展|艺术周|嘉年华(?!.{0,16}(?:演唱会|巡演|巡回))|宣介会|授牌|表彰(?:大会|会|名单|先进)|启动仪式|启幕|典型案例|身边好人|中国好人|营商环境|开馆|科普|实践团|会员大会|专题培训|培训班|文化交流|志愿服务|暖心|打卡|\bfilm night\b"#, options: .caseInsensitive)
+private let commentaryPattern = try! NSRegularExpression(pattern: #"^(?:inside|could|will|is|are|can|should)\b.*[?？]\s*$|\binsights? from\b|\bat the heart of\b|\bkey highlights\b|\bin pictures\b|\bphotos of the (?:day|week)\b|^图集|图集[丨｜|]|壹视界|漫评|[丨｜|][^丨｜|]{0,8}(?:观察|评论|时评|锐评|评)$|值得关注|读懂|第[一二三四五六七八九十]章|\bmust prepare\b"#, options: .caseInsensitive)
+
+/// Fairs, exchanges, study tours, theory pieces, commentary columns, roundups, features, product promotion and local
+/// activities: true stories, but small stuff or analysis for the followed view.
 func isSoftNews(_ event: WorldEvent) -> Bool {
     if isWorkReview(event) { return true }
+    if [event.title, event.translatedTitle].compactMap({ $0 }).contains(where: { title in
+        [productPattern, localEventPattern, commentaryPattern].contains { $0.firstMatch(in: title, range: NSRange(title.startIndex..., in: title)) != nil }
+    }) { return true }
     if [event.title, event.translatedTitle].compactMap({ $0 }).contains(where: { softNewsPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil || chineseRoundupPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }) { return true }
     let title = event.title
     let range = NSRange(title.startIndex..., in: title)
@@ -655,10 +671,17 @@ func followAnalysis(_ result: StoryResult, topics: [FollowTopic], level: MajorLe
         if filter.mode == .personal, newsFilterBlocks(row, filter: filter) { continue }
         rows.append(row)
     }
-    if joinRows {
-        rows = threadedRows(rows, result: result, topics: topics, level: level, now: now) { cache.facts($0, generation: generation, matcher: matcher) }
-        rows = flashRuns(rows, topics: topics)
+    if joinRows { rows = threadedRows(rows, result: result, topics: topics, level: level, now: now) { cache.facts($0, generation: generation, matcher: matcher) } }
+    rows = rows.map { row in
+        guard let ids = row.followTopics, ids.count > 1, (row.storyOutlets?.count ?? 1) <= titleTopicOutlets else { return row }
+        let title = cache.facts(row, generation: generation, matcher: matcher)
+        let named = ids.filter { title.topicIDs.contains($0) && !(title.football && footballFree.contains($0)) }
+        guard !named.isEmpty, named.count < ids.count else { return row }
+        var row = row
+        row.followTopics = named
+        return row
     }
+    if joinRows { rows = flashRuns(rows, topics: topics) }
     for event in disasters where isStrongDisaster(event) {
         guard let date = event.date, now.timeIntervalSince(date) <= majorRetention, now.timeIntervalSince(date) >= -3600 else { continue }
         var row = event
@@ -699,6 +722,10 @@ private func topicTerms(_ topic: FollowTopic) -> Set<String> {
 
 /// Whether enough of an event's outlets mention a topic: half of them, or at least two and a quarter.
 func topicSupported(_ outlets: Int, of total: Int) -> Bool { outlets * 2 >= total || (outlets >= 2 && outlets * 4 >= total) }
+
+/// A row from this many outlets or fewer keeps only the topics its headline names, when it names any (2.17.3): with two
+/// or three outlets, one passing mention was enough to tag the event. Measurements: docs/evaluation/规则评测.md.
+let titleTopicOutlets = 3
 
 /// So many outlets naming a topic make it part of a joined row, however large the row is.
 let threadTopicOutlets = 10
