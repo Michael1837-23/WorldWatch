@@ -87,6 +87,8 @@ struct WorldEvent: Identifiable, Codable, Sendable {
     var promotedAt: Date? = nil
     /// Further stories about the same event, folded into this row (2.14); the row's own story is `storyID`.
     var threadStoryIDs: [String]? = nil
+    /// How many 新浪 flashes this row stands for (2.17), when more than one.
+    var flashCount: Int? = nil
     var displayTitle: String { translatedTitle ?? title }
     var sourceName: String { publisher ?? NewsSource.find(sourceID)?.name ?? sourceID }
     var isDomestic: Bool { NewsSource.find(sourceID)?.domestic ?? false }
@@ -513,6 +515,7 @@ func sameRenderedNews(_ first: [WorldEvent], _ second: [WorldEvent]) -> Bool {
     sameDigest(first, second) && first.map(\.displayTitle) == second.map(\.displayTitle)
         && first.map { $0.storyOutlets ?? [] } == second.map { $0.storyOutlets ?? [] } && first.map(\.breakingUntil) == second.map(\.breakingUntil)
         && first.map { $0.followTopics ?? [] } == second.map { $0.followTopics ?? [] } && first.map(\.major) == second.map(\.major) && first.map(\.factNote) == second.map(\.factNote)
+        && first.map(\.flashCount) == second.map(\.flashCount)
 }
 
 func widgetNewsChanged(from previous: NewsSnapshot?, to snapshot: NewsSnapshot, filter: NewsFilter, now: Date = Date()) -> Bool {

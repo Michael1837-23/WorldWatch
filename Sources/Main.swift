@@ -7,12 +7,6 @@ import WidgetKit
 
 let storyLog = Logger(subsystem: "local.michael.worldwatch", category: "stories")
 
-struct ExtraFeedStatus: Equatable {
-    var fetched: Date?
-    var error: String?
-    var count: Int
-}
-
 struct CachedFeed: Codable {
     var events: [WorldEvent]
     var fetched: Date
@@ -42,7 +36,6 @@ struct CachedFeed: Codable {
     @Published var disabled: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "disabledSources") ?? [])
     @Published var interval: Double = UserDefaults.standard.double(forKey: "refreshInterval") == 0 ? 60 : UserDefaults.standard.double(forKey: "refreshInterval")
     @Published var stories: StoryResult?
-    @Published var lastViewed = UserDefaults.standard.object(forKey: "lastViewedNews") as? Date
     // 关注追踪 (2.10): followed topics, the followed view and the extra sources that fill it in.
     @Published var topics = FollowTopic.selected
     @Published var majorLevel = MajorLevel.selected
@@ -60,7 +53,107 @@ struct CachedFeed: Codable {
     @Published var topicHistory: [TopicHistoryItem] = []
     private var historySaved = Date.distantPast
     private let topicHistoryURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("WorldWatch/topic-history.json")
-    func topicRows(_ id: String) -> [WorldEvent] { topicTimeline(id, live: follow.rows, history: topicHistory) }
+    func topicRows(_ id: String) -> [WorldEvent] {
+        let rows = topicTimeline(id, live: follow.rows, history: topicHistory)
+        guard !feedback.isEmpty else { return rows }
+        // Live rows already have the corrections; saved history is matched by its headline.
+        return rows.compactMap { $0.historyOutlets == nil ? $0 : applyFeedback([$0], feedback).first }.filter { $0.followTopics?.contains(id) == true }
+    }
+    // 要闻 (2.17): the ranked order, what changed since the last look, and the user's corrections.
+    /// 关注 rows the topics' sensitivity lets through, newest first (最新) and by importance (要闻).
+    @Published var latestRows: [WorldEvent] = []
+    @Published var topRows: [WorldEvent] = []                         // for the widgets: one list
+    /// 要闻 in the window: what changed since the last look, then the rest. Before a first look all rows are in `earlier`.
+    @Published private(set) var changedRows: [WorldEvent] = []
+    @Published private(set) var earlierRows: [WorldEvent] = []
+    @Published var showLatest = UserDefaults.standard.bool(forKey: "followLatest") { didSet { UserDefaults.standard.set(showLatest, forKey: "followLatest") } }
+    @Published private(set) var changes: [String: RowChange] = [:]     // row id → what happened since the last look
+    @Published private(set) var feedback: [RowFeedback] = []
+    @Published var undoable: RowFeedback?
+    private var undoTask: Task<Void, Never>?
+    private var analysis = FollowAnalysis()                            // before corrections, so undoing needs no recompute
+    /// 2.9–2.16 kept the time the window was last left under lastViewedNews: it is both the last departure and the baseline.
+    private var look = LookClock(baseline: (UserDefaults.standard.object(forKey: "lookBaseline") ?? UserDefaults.standard.object(forKey: "lastViewedNews")) as? Date,
+                                 left: UserDefaults.standard.object(forKey: "lastViewedNews") as? Date)
+    private var reorder = true                                        // sort the window's list anew, not around what is on screen
+    private var watchingSince = Date()
+    private let supportURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("WorldWatch")
+    private var feedbackURL: URL { supportURL.appendingPathComponent("feedback.json") }
+    private func loadFeedback() {
+        guard let data = try? Data(contentsOf: feedbackURL) else { return }
+        if let saved = try? JSONDecoder().decode([RowFeedback].self, from: data) { feedback = saved; return }
+        // Never overwrite corrections that cannot be read: keep the file under another name.
+        try? FileManager.default.moveItem(at: feedbackURL, to: supportURL.appendingPathComponent("feedback-unreadable-\(Int(Date().timeIntervalSince1970)).json"))
+        storyLog.error("行内反馈无法读取，已另存")
+    }
+    private func feedbackChanged() {
+        do {
+            try FileManager.default.createDirectory(at: supportURL, withIntermediateDirectories: true)
+            try JSONEncoder().encode(feedback).write(to: feedbackURL, options: .atomic)
+        } catch { storyLog.error("行内反馈保存失败：\(error.localizedDescription, privacy: .public)") }
+        followUpdated()
+        publishWidgetSnapshot(forceReload: true)
+    }
+    func addFeedback(_ row: WorldEvent, kind: FeedbackKind, topic: FollowTopic? = nil) {
+        let item = RowFeedback(row, kind: kind, topic: topic, members: storyMembers(row).map(\.id))
+        feedback.append(item)
+        undoable = item
+        undoTask?.cancel()
+        undoTask = Task {
+            do { try await Task.sleep(nanoseconds: 15 * 1_000_000_000) } catch { return }
+            undoable = nil
+        }
+        feedbackChanged()
+    }
+    func undoFeedback(_ id: String) {
+        feedback.removeAll { $0.id == id }
+        if undoable?.id == id { undoable = nil }
+        feedbackChanged()
+    }
+    /// Orders the 关注 rows and works out what changed; called when the rows, the corrections or the look change.
+    private func arrangeRows() {
+        let sensitivity = topicSensitivities(topics), now = Date()
+        var changed: [String: RowChange] = [:]
+        if let baseline = look.baseline {
+            for row in follow.rows {
+                let members = storyMembers(row).compactMap { event in storyIndex[event.id].map { (outlet: storyOutlet(event) ?? event.sourceID, observed: $0.observedAt) } }
+                changed[row.id] = rowChange(row, members: members, since: baseline)
+            }
+        }
+        changes = changed
+        latestRows = follow.rows.filter { sensitivityAllows($0, sensitivity) }
+        topRows = topNews(latestRows, quiet: quietTopics(topics, history: topicHistory, now: now), now: now)
+        // While the user reads, a row stays in its section and in its place; new rows are put in between.
+        let steady = !reorder && look.isOpen(inUse: appInUse, now: now)
+        reorder = false
+        let shownChanged = steady ? changedRows.map(storyKey) : [], shownEarlier = steady ? earlierRows.map(storyKey) : []
+        let inChanged = Set(shownChanged), inEarlier = Set(shownEarlier)
+        let split = Dictionary(grouping: topRows) { row in
+            let key = storyKey(row)
+            return inChanged.contains(key) || (!inEarlier.contains(key) && changes[row.id] != nil)
+        }
+        changedRows = steadyOrder(split[true] ?? [], shown: shownChanged)
+        earlierRows = steadyOrder(split[false] ?? [], shown: shownEarlier)
+    }
+    /// The window became the one in use. A new look is measured from the end of the last one and sorted anew.
+    func enterLook() {
+        guard look.enter(Date()) else { return }
+        UserDefaults.standard.set(look.baseline, forKey: "lookBaseline")
+        reorder = true
+        arrangeRows()
+    }
+    /// The window stopped being the one in use: only the time is noted, so opening an article clears no marks.
+    func leaveLook() {
+        look.leave(Date())
+        UserDefaults.standard.set(look.left, forKey: "lastViewedNews")
+        if look.baseline != nil { UserDefaults.standard.set(look.baseline, forKey: "lookBaseline") }
+    }
+    var hasBaseline: Bool { look.baseline != nil }
+    /// 立即检查更新: fetch, then sort the list anew.
+    func checkNow() { reorder = true; Task { await refresh(reloadWidget: true); reorder = true } }
+    var extraWarning: ExtraFeedWarning? { extraFeedWarning(extraStatus, searches: topicSources.map(\.id), interval: topicPollInterval(topics.count), sina: sinaEnabled, watchingSince: watchingSince) }
+    /// After sleep the last success is hours old without anything being wrong.
+    func woke() { watchingSince = Date(); Task { await refresh(reloadWidget: true) } }
     var enabledSources: [NewsSource] { NewsSource.all.filter { !disabled.contains($0.id) } }
     /// Retained headlines with story facts copied in (collapse keys, outlet counts, breaking).
     var rawEvents: [WorldEvent] { decoratedEvents(enabledSources.flatMap { feeds[$0.id]?.events ?? [] }, with: stories) }
@@ -84,14 +177,12 @@ struct CachedFeed: Codable {
         return ids.compactMap { stories.story(for: $0) }.filter { seen.insert($0.id).inserted }.flatMap(\.memberIDs)
             .compactMap { stories.events[$0] }.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
     }
-    func isNew(_ event: WorldEvent) -> Bool {
-        guard let lastViewed else { return false }
-        let seen = stories?.story(for: event.id)?.firstObserved ?? storyIndex[event.id]?.observedAt
-        return (seen ?? .distantPast) > lastViewed
-    }
-    func markViewed() {
-        lastViewed = Date()
-        UserDefaults.standard.set(lastViewed, forKey: "lastViewedNews")
+    /// For lists outside 关注, whose rows are single headlines.
+    func change(_ event: WorldEvent) -> RowChange? {
+        if let known = changes[event.id] { return known }
+        guard let baseline = look.baseline, event.followTopics == nil else { return nil }
+        let first = stories?.story(for: event.id)?.firstObserved ?? storyIndex[event.id]?.observedAt
+        return (first ?? .distantPast) > baseline ? .new : nil
     }
     private var storyIndex: [String: StoryEntry] = [:]
     private let storyCache = StoryFeatureCache()
@@ -125,6 +216,7 @@ struct CachedFeed: Codable {
         migrateNewPresets()
         filter = Self.scope(for: widgetDisplayMode)
         loadMajorSince()
+        loadFeedback()
         if let data = try? Data(contentsOf: topicHistoryURL), let history = try? JSONDecoder().decode([TopicHistoryItem].self, from: data) { topicHistory = mergedTopicHistory(history, rows: []) }
         if let data = try? Data(contentsOf: storyIndexURL), let index = try? JSONDecoder().decode([String: StoryEntry].self, from: data) {
             noteFollowed(index.values.map(\.event))
@@ -197,18 +289,22 @@ struct CachedFeed: Codable {
         guard let stories else { return }
         let topics = self.topics, level = majorLevel, filter = newsFilter, disasters = rawEvents.filter(\.disaster), facts = headlineFacts
         Task {
-            let analysis = await Task.detached(priority: .userInitiated) { followAnalysis(stories, topics: topics, level: level, disasters: disasters, filter: filter, facts: facts) }.value
-            follow = analysis
+            analysis = await Task.detached(priority: .userInitiated) { followAnalysis(stories, topics: topics, level: level, disasters: disasters, filter: filter, facts: facts) }.value
             followUpdated()
             publishWidgetSnapshot(forceReload: true)
         }
     }
-    /// Work that follows a new followed view: big-event ordering and the two-week topic history
-    /// (saved at most every five minutes).
+    /// Work that follows a new followed view: big-event ordering, the user's corrections, the two-week topic history
+    /// (saved at most every five minutes) and the 要闻 order.
     private func followUpdated() {
-        let promoted = promotedRows(follow.rows, since: majorSince)
+        let promoted = promotedRows(analysis.rows, since: majorSince)
         majorSince = promoted.since
-        follow.rows = promoted.rows
+        let events = stories?.events
+        let rows = applyFeedback(promoted.rows, feedback, members: { [self] in storyMembers($0).map(\.id) }, indexed: { events?[$0] != nil })
+        var byTopic: [String: [WorldEvent]] = [:]
+        for row in rows { for id in row.followTopics ?? [] { byTopic[id, default: []].append(row) } }
+        follow = FollowAnalysis(rows: rows, byTopic: byTopic)
+        defer { arrangeRows() }
         if majorSinceSaved.map({ promotionStampsDiffer($0, majorSince) }) ?? true {
             do {
                 try FileManager.default.createDirectory(at: majorSinceURL.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -239,13 +335,13 @@ struct CachedFeed: Codable {
         Task { await refresh() }
     }
     func setMajorLevel(_ level: MajorLevel) { majorLevel = level; MajorLevel.selected = level; refollow() }
-    func setTopicFeeds(_ on: Bool) { topicFeedsEnabled = on; UserDefaults.standard.set(on, forKey: "topicFeeds"); scheduleStories(delay: 0, force: true) }
-    func setSina(_ on: Bool) { sinaEnabled = on; UserDefaults.standard.set(on, forKey: "sinaFlashes"); scheduleStories(delay: 0, force: true) }
+    func setTopicFeeds(_ on: Bool) { topicFeedsEnabled = on; watchingSince = Date(); UserDefaults.standard.set(on, forKey: "topicFeeds"); scheduleStories(delay: 0, force: true) }
+    func setSina(_ on: Bool) { sinaEnabled = on; watchingSince = Date(); UserDefaults.standard.set(on, forKey: "sinaFlashes"); scheduleStories(delay: 0, force: true) }
     /// 新浪 every round; each topic search at most every 12 minutes (20 with more than ten topics, 30 with more than
     /// twenty), four per round.
     private func dueExtraSources(now: Date = Date()) -> [NewsSource] {
         var due: [NewsSource] = sinaEnabled ? [.sina] : []
-        let interval: TimeInterval = topics.count > 20 ? 1800 : topics.count > 10 ? 1200 : 720
+        let interval = topicPollInterval(topics.count)
         let waiting = topicSources.filter { now.timeIntervalSince(extraAttempt[$0.id] ?? .distantPast) >= interval }
             .sorted { (extraAttempt[$0.id] ?? .distantPast) < (extraAttempt[$1.id] ?? .distantPast) }
         due += waiting.prefix(4)
@@ -281,15 +377,15 @@ struct CachedFeed: Codable {
             let cache = storyCache, facts = headlineFacts
             let started = Date()
             let topics = self.topics, level = majorLevel, filter = newsFilter, disasters = rawEvents.filter(\.disaster)
-            let (result, analysis) = await Task.detached(priority: .utility) {
+            let (result, computed) = await Task.detached(priority: .utility) {
                 let result = buildStories(entries, now: Date(), cache: cache)
                 return (result, followAnalysis(result, topics: topics, level: level, disasters: disasters, filter: filter, facts: facts))
             }.value
             storyComputing = false
             let multi = result.stories.filter { $0.outlets.count >= 2 }
-            storyLog.notice("热点重算：\(entries.count, privacy: .public) 条 → \(result.stories.count, privacy: .public) 个事件，≥2 家 \(multi.count, privacy: .public)，≥3 家 \(multi.filter { $0.outlets.count >= 3 }.count, privacy: .public)；关注 \(analysis.rows.count - analysis.majors.count, privacy: .public) 条，大事 \(analysis.majors.count, privacy: .public) 条，耗时 \(Date().timeIntervalSince(started), format: .fixed(precision: 2), privacy: .public) 秒")
+            storyLog.notice("热点重算：\(entries.count, privacy: .public) 条 → \(result.stories.count, privacy: .public) 个事件，≥2 家 \(multi.count, privacy: .public)，≥3 家 \(multi.filter { $0.outlets.count >= 3 }.count, privacy: .public)；关注 \(computed.rows.count - computed.majors.count, privacy: .public) 条，大事 \(computed.majors.count, privacy: .public) 条，耗时 \(Date().timeIntervalSince(started), format: .fixed(precision: 2), privacy: .public) 秒")
             stories = result
-            follow = analysis
+            analysis = computed
             followUpdated()
             let indexed = Set(storyIndex.keys)
             cache.retain(indexed)
@@ -388,7 +484,9 @@ struct CachedFeed: Codable {
         let balanced = displayPool(events, mode: widgetDisplayMode)
         let current = widgetDisplayMode == .rotation ? rotationEvents(balanced, at: Date(), limit: 6).events : Array(balanced.prefix(9))
         // The followed view comes first: it is the default list and its rows come from the index, not the 100-item list.
-        let followed = Array(follow.rows.filter { !$0.disaster }.prefix(80))
+        // 要闻 can put a day-old foreign headline on top, so its first rows go before the newest ones.
+        var seenIDs = Set<String>()
+        let followed = (topRows.prefix(60) + follow.rows.prefix(80)).filter { !$0.disaster && seenIDs.insert($0.id).inserted }
         let currentIDs = Set((followed + current).map(\.id))
         let original = followed + current + balanced.filter { !currentIDs.contains($0.id) } + events.filter { item in !balanced.contains { $0.id == item.id } && !currentIDs.contains(item.id) }
         let cached = await TitleTranslator.shared.applyCache(to: original)
@@ -623,7 +721,8 @@ struct CachedFeed: Codable {
         snapshot.conflictSignals = mergedConflictSignals(snapshot.conflictSignals ?? [], observedConflicts, enabledIDs: enabledSources.map(\.id), now: publishedAt)
         snapshot.updatedAt = publishedAt
         // The widgets never open an event page, so the folded story ids stay out of the shared snapshot.
-        snapshot.followedEvents = follow.rows.prefix(40).map { row in var compact = row; compact.threadStoryIDs = nil; return compact }
+        // 2.17: ranked before it is cut to 40; by time those rows covered only the last six hours.
+        snapshot.followedEvents = topRows.prefix(40).map { row in var compact = row; compact.threadStoryIDs = nil; return compact }
         if let previous, !sameDigest(previous.rotationEvents ?? previous.events, snapshot.rotationEvents ?? snapshot.events) {
             snapshot.changedAt = publishedAt
         }
@@ -651,15 +750,28 @@ struct CachedFeed: Codable {
 struct EventRow: View {
     let event: WorldEvent
     var members: [WorldEvent] = []
-    var isNew = false
+    var change: RowChange? = nil
     var topics: [FollowTopic] = []
+    var feedback: ((FeedbackKind, FollowTopic?) -> Void)? = nil
     @State private var hovering = false
     @State private var showMembers = false
+    private var becameMajor: Bool { if case .becameMajor = change { return true } else { return false } }
+    private var growthLabel: (text: String, help: String)? {
+        switch change {
+        case .grown(let from): return ("↑ 变大了", "上次看过时 \(from) 家，现在 \(event.storyOutlets?.count ?? 1) 家")
+        case .becameMajor(let from): return ("↑ 成为大事", "上次看过时还不是大事（\(from) 家）")
+        default: return nil
+        }
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
-                if isNew { Circle().fill(Color.accentColor).frame(width: 6, height: 6).accessibilityLabel("新") }
-                if event.major == true { Text("大事").fontWeight(.semibold).foregroundStyle(Color.orange) }
+                if change == .new { Circle().fill(Color.accentColor).frame(width: 6, height: 6).accessibilityLabel("新") }
+                if let label = growthLabel {
+                    Text(label.text).fontWeight(.semibold).foregroundStyle(becameMajor ? Color.orange : Color.green)
+                        .help(label.help).accessibilityLabel(label.help)
+                }
+                if event.major == true && !becameMajor { Text("大事").fontWeight(.semibold).foregroundStyle(Color.orange) }
                 if let label = topicLabel(event.followTopics, topics: topics) { Text(label).fontWeight(.semibold).foregroundStyle(Color.accentColor) }
                 Text(event.sourceName).fontWeight(.semibold).foregroundStyle(.secondary)
                 if let note = event.factNote {
@@ -675,6 +787,12 @@ struct EventRow: View {
                     .buttonStyle(.plain)
                     .help("查看报道这件事的 \(outlets.count) 家媒体")
                     .popover(isPresented: $showMembers, arrowEdge: .bottom) { StoryMembersView(event: event, members: members) }
+                }
+                if let flashes = event.flashCount {
+                    Button { showMembers = true } label: { Text("· 快讯 \(flashes) 条").fontWeight(.medium).foregroundStyle(.secondary) }
+                        .buttonStyle(.plain)
+                        .help("20 分钟内的 \(flashes) 条快讯并为一行，点按查看全部")
+                        .popover(isPresented: $showMembers, arrowEdge: .bottom) { StoryMembersView(event: event, members: members) }
                 }
                 if let date = event.date {
                     Text((event.timeKind == "发生" ? "发生 " : "") + (eventTimeLabel(event) ?? shortTimeLabel(date))).monospacedDigit().foregroundStyle(.tertiary)
@@ -696,6 +814,16 @@ struct EventRow: View {
         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.primary.opacity(hovering ? 0.06 : 0)))
         .contentShape(Rectangle())
         .onTapGesture { NSWorkspace.shared.open(event.url) }
+        .contextMenu {
+            Button("打开原始报道") { NSWorkspace.shared.open(event.url) }
+            if let feedback {
+                Divider()
+                ForEach(topics.filter { event.followTopics?.contains($0.id) == true }) { topic in
+                    Button("不是「\(topic.name)」的事") { feedback(.notTopic, topic) }
+                }
+                Button("这类不想看") { feedback(.unwanted, nil) }
+            }
+        }
         .accessibilityAddTraits(.isButton)
         .onHover { hovering = $0 }
         .help(event.translatedTitle == nil ? "打开原始报道 · \(event.url.host ?? "")" : "原文：\(event.title)\n打开原始报道 · \(event.url.host ?? "")")
@@ -713,12 +841,13 @@ struct StoryMembersView: View {
         return members.filter { !(NewsSource.find($0.sourceID)?.dateOnly ?? false) }.compactMap(\.date).min() ?? event.storyFirstDate
     }
     var body: some View {
-        let sides = eventSides(members)
+        // One outlet's flashes are all listed; an event lists each outlet once.
+        let sides = event.flashCount != nil ? EventSides(chinese: members) : eventSides(members)
         let both = !sides.chinese.isEmpty && !sides.foreign.isEmpty
         VStack(alignment: .leading, spacing: 8) {
             Text(event.displayTitle).font(.system(size: 14, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 6) {
-                Text(["\(event.storyOutlets?.count ?? members.count) 家媒体",
+                Text([event.flashCount.map { "\($0) 条快讯" } ?? "\(event.storyOutlets?.count ?? members.count) 家媒体",
                       firstReport.map { "首报 \(shortTimeLabel($0))" },
                       sides.primaryOutlets > 0 ? "其中一档 \(sides.primaryOutlets) 家" : nil].compactMap { $0 }.joined(separator: " · "))
                 if let note = event.factNote { Text("· " + note) }
@@ -731,13 +860,13 @@ struct StoryMembersView: View {
                 }
             }
             .frame(maxHeight: 420)
-            Text("每家媒体只列最早一条；● 为通讯社、主流媒体或官方来源。点击标题打开原报道。").font(.system(size: 10)).foregroundStyle(.tertiary)
+            Text(event.flashCount != nil ? "20 分钟内同一对象的新浪快讯并为一行。" : "每家媒体只列最早一条；● 为通讯社、主流媒体或官方来源。点击标题打开原报道。").font(.system(size: 10)).foregroundStyle(.tertiary)
         }
         .padding(14).frame(width: both ? 620 : 400)
     }
     private func column(_ title: String, _ items: [WorldEvent]) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("\(title)（\(items.count) 家）").font(.system(size: 12, weight: .semibold)).foregroundStyle(.secondary).padding(.bottom, 2)
+            Text(event.flashCount != nil ? "快讯（\(items.count) 条）" : "\(title)（\(items.count) 家）").font(.system(size: 12, weight: .semibold)).foregroundStyle(.secondary).padding(.bottom, 2)
             ForEach(items) { member in
                 Button { NSWorkspace.shared.open(member.url) } label: {
                     VStack(alignment: .leading, spacing: 2) {
@@ -759,6 +888,45 @@ struct StoryMembersView: View {
     }
 }
 
+/// Above the 关注 list: what happened since the last look, and 要闻／最新.
+struct FollowBar: View {
+    let new: Int
+    let grown: Int
+    var compared = true      // false before there has been a first look
+    @Binding var showLatest: Bool
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(!compared ? "关注对象与大事" : new + grown == 0 ? "上次看过之后没有变化" : "上次看过之后：" + [new > 0 ? "新 \(new) 件" : nil, grown > 0 ? "变大 \(grown) 件" : nil].compactMap { $0 }.joined(separator: "，"))
+                .font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
+            Spacer(minLength: 8)
+            Picker("排序", selection: $showLatest) {
+                Text("要闻").tag(false)
+                Text("最新").tag(true)
+            }
+            .pickerStyle(.segmented).labelsHidden().controlSize(.small).fixedSize()
+            .help("要闻按报道家数、一档媒体、大事和时间排，每 5 行留 1 行给最新进展，第 7 行留给平时报道少的对象；最新只按时间排")
+        }
+        .padding(.horizontal, 20).padding(.top, 8)
+    }
+}
+
+/// Shown for a few seconds after a correction.
+struct UndoBar: View {
+    let item: RowFeedback
+    let undo: () -> Void
+    var body: some View {
+        HStack(spacing: 10) {
+            Text(item.kind == .notTopic ? "已记下：不是「\(item.topicName ?? "")」的事" : "已隐藏这件事").lineLimit(1)
+            Button("撤销", action: undo).buttonStyle(.borderless)
+        }
+        .font(.system(size: 12))
+        .padding(.horizontal, 14).padding(.vertical, 8)
+        .background(.regularMaterial, in: Capsule())
+        .overlay(Capsule().stroke(Color.primary.opacity(0.1), lineWidth: 0.5))
+        .padding(.bottom, 12)
+    }
+}
+
 struct WorldView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject var store: EventStore
@@ -771,7 +939,7 @@ struct WorldView: View {
     }
     var isFollowScope: Bool { Self.followScopes.contains(store.filter) || store.filter.hasPrefix("topic:") }
     var rows: [WorldEvent] {
-        if store.filter == "关注" { return store.follow.rows }
+        if store.filter == "关注" { return store.showLatest ? store.latestRows : store.changedRows + store.earlierRows }
         if store.filter == "大事" { return store.follow.majors }
         if store.filter.hasPrefix("topic:") { return store.topicRows(String(store.filter.dropFirst(6))) }
         let raw = store.rawEvents
@@ -821,7 +989,7 @@ struct WorldView: View {
                     if store.refreshing {
                         ProgressView().controlSize(.small).frame(width: 28, height: 28)
                     } else {
-                        Button { Task { await store.refresh(reloadWidget: true) } } label: {
+                        Button { store.checkNow() } label: {
                             Image(systemName: "arrow.clockwise").frame(width: 28, height: 28)
                         }
                         .help("立即检查更新").accessibilityLabel("立即检查更新")
@@ -837,10 +1005,11 @@ struct WorldView: View {
                 TimelineView(.periodic(from: .now, by: 30)) { context in
                     HStack(spacing: 5) {
                         if needsAttention(now: context.date) { Circle().fill(Color.orange).frame(width: 6, height: 6) }
-                        Text(statusText + (store.newsFilter.mode == .personal ? " · 个性新闻" : ""))
+                        Text(statusText(now: context.date) + (store.newsFilter.mode == .personal ? " · 个性新闻" : ""))
                     }
                 }
                 .font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
+                .help(store.extraWarning.map { $0.reason + "。详情见设置 → 关注对象。" } ?? "")
                 Spacer(minLength: 8)
                 Menu {
                     Section("新闻过滤") {
@@ -926,6 +1095,10 @@ struct WorldView: View {
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20).padding(.top, 8)
             }
             let shown = Array(rows.prefix(isFollowScope ? 300 : retainedNewsLimit))
+            if store.filter == "关注" {
+                let changes = store.latestRows.compactMap { store.changes[$0.id] }, grown = changes.filter(\.isGrowth).count
+                FollowBar(new: changes.count - grown, grown: grown, compared: store.hasBaseline, showLatest: $store.showLatest)
+            }
             if store.filter.hasPrefix("topic:") {
                 let live = shown.filter { $0.historyOutlets == nil }.count
                 Text("\(scopeTitle)：3 天内 \(live) 件" + (shown.count > live ? "，更早 \(shown.count - live) 件（保留两周）" : "") + "，按首报时间倒序")
@@ -940,7 +1113,8 @@ struct WorldView: View {
                                 .padding(.horizontal, 10).padding(.top, 10).padding(.bottom, 2)
                         }
                         ForEach(section.rows) { event in
-                            EventRow(event: event, members: event.storyOutlets == nil ? [] : store.storyMembers(event), isNew: store.isNew(event), topics: store.topics)
+                            EventRow(event: event, members: event.storyOutlets == nil && event.flashCount == nil ? [] : store.storyMembers(event), change: store.change(event), topics: store.topics,
+                                     feedback: isFollowScope && !event.disaster ? { store.addFeedback(event, kind: $0, topic: $1) } : nil)
                                 .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .top).combined(with: .opacity), removal: .opacity))
                         }
                     }
@@ -949,11 +1123,17 @@ struct WorldView: View {
                 .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(response: 0.48, dampingFraction: 0.92), value: shown.map(\.id))
             }
             .clipped()
+            .overlay(alignment: .bottom) { if let item = store.undoable { UndoBar(item: item) { store.undoFeedback(item.id) } } }
         }
     }
 
-    /// Topic pages group rows under 今天／昨天／date headings; other lists are one unlabeled section.
+    /// Topic pages group rows under 今天／昨天／date headings, 要闻 by whether they changed since the last look; other lists
+    /// are one unlabeled section.
     func daySections(_ shown: [WorldEvent]) -> [(label: String, rows: [WorldEvent])] {
+        if store.filter == "关注" && !store.showLatest && store.hasBaseline {
+            let changed = min(store.changedRows.count, shown.count)
+            return [("上次看过之后", Array(shown[..<changed])), ("之前看过的", Array(shown[changed...]))].filter { !$0.1.isEmpty }
+        }
         guard store.filter.hasPrefix("topic:") else { return [("", shown)] }
         var sections: [(label: String, rows: [WorldEvent])] = []
         for row in shown {
@@ -963,15 +1143,17 @@ struct WorldView: View {
         return sections
     }
 
-    var statusText: String {
+    func statusText(now: Date) -> String {
         if store.refreshing { return "正在检查更新…" }
         if store.enabledSources.isEmpty { return "未启用来源" }
         guard let date = store.lastCheck else { return store.feeds.isEmpty ? "等待连接" : "显示上次缓存" }
+        // A failing topic search leaves holes in the list that the fixed sources' count does not show.
+        if let warning = store.extraWarning { return "\(shortTimeLabel(date)) 已检查 · \(warning.text)" }
         return "\(shortTimeLabel(date)) 已检查 · \(store.healthyCount)/\(store.enabledSources.count) 个来源"
     }
     func needsAttention(now: Date) -> Bool {
         guard !store.refreshing, !store.enabledSources.isEmpty, let last = store.lastCheck else { return false }
-        return store.healthyCount < store.enabledSources.count || now.timeIntervalSince(last) > store.interval * 3
+        return store.healthyCount < store.enabledSources.count || store.extraWarning != nil || now.timeIntervalSince(last) > store.interval * 3
     }
 }
 
@@ -1215,6 +1397,11 @@ struct TopicEditor: View {
                     Text("另含共现规则：" + topic.pairs.map { $0.prefix(3).joined(separator: "/") + "…" }.joined(separator: " 与 ") + " 同时出现也算").font(.system(size: 11)).foregroundStyle(.secondary)
                 }
                 Text("补全搜索：\(topic.queryZH) ｜ \(topic.queryEN)").font(.system(size: 11)).foregroundStyle(.secondary).textSelection(.enabled)
+                Picker("灵敏度", selection: Binding(get: { topic.sensitivity }, set: { value in var updated = topic; updated.sensitivity = value; save(updated) })) {
+                    ForEach(TopicSensitivity.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                Text(topic.sensitivity.detail + "。对象页始终显示全部。").font(.system(size: 11)).foregroundStyle(.secondary)
                 Toggle("显示股价与指数涨跌", isOn: Binding(get: { topic.showTicks }, set: { on in var updated = topic; updated.showTicks = on; save(updated) }))
                 Toggle("不看足球报道", isOn: Binding(get: { topic.hideFootball }, set: { on in var updated = topic; updated.hideFootball = on; save(updated) }))
                 HStack {
@@ -1227,9 +1414,35 @@ struct TopicEditor: View {
         } label: {
             HStack {
                 Text(topic.name)
+                if topic.sensitivity != .auto { Text(topic.sensitivity.title).font(.system(size: 11)).foregroundStyle(Color.accentColor) }
                 Spacer()
                 Text("3 天内 \(count) 件").font(.system(size: 11)).foregroundStyle(.secondary).monospacedDigit()
             }
+        }
+    }
+}
+
+/// Corrections made from a row's context menu, newest first, each of which can be undone.
+struct FeedbackSection: View {
+    let feedback: [RowFeedback]
+    let undo: (String) -> Void
+    var body: some View {
+        Section {
+            DisclosureGroup("行内反馈（\(feedback.count) 条）") {
+                ForEach(feedback.suffix(50).reversed()) { item in
+                    HStack(alignment: .firstTextBaseline) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.title).lineLimit(2)
+                            Text((item.kind == .notTopic ? "不是「\(item.topicName ?? "")」的事" : item.kind.title) + " · \(item.outlets) 家 · \(shortTimeLabel(item.date))")
+                                .font(.system(size: 11)).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Button("撤销") { undo(item.id) }.accessibilityLabel("撤销：\(item.title)")
+                    }
+                }
+            }
+        } footer: {
+            Text("右键关注列表里的一行可以反馈。只影响那一件事，不会推广成规则；记录只存在本机，供以后调整规则。").foregroundStyle(.secondary)
         }
     }
 }
@@ -1240,6 +1453,7 @@ struct SettingsView: View {
         VStack(spacing: 0) {
             Form {
                 FollowTopicsSection(store: store)
+                if !store.feedback.isEmpty { FeedbackSection(feedback: store.feedback, undo: store.undoFeedback) }
                 Section {
                     Picker("显示方式", selection: Binding(get: { store.widgetDisplayMode }, set: { store.setWidgetDisplayMode($0) })) {
                         ForEach(NewsDisplayMode.allCases, id: \.self) { Text($0.title).tag($0) }
@@ -1249,7 +1463,7 @@ struct SettingsView: View {
                         ForEach(DomesticShare.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                     }
                 } header: { Text("小组件") } footer: {
-                    Text((store.widgetDisplayMode == .followed ? "只显示关注对象的报道和达到门槛的大事，按首报时间排列；由 App 计算，App 两小时未运行时改用关键词匹配。" : store.widgetDisplayMode == .latest ? "按报道时间排列，新报道出现在最上方。" : store.widgetDisplayMode == .rotation ? "混合不同领域的近期报道并定时轮换，轮换不代表新发布。" : "热点按报道同一事件的媒体数排序，由 App 计算；App 未运行时组件按最新优先显示。")
+                    Text((store.widgetDisplayMode == .followed ? "只显示关注对象的报道和达到门槛的大事，按要闻排序，每 5 行留 1 行给最新进展，第 7 行留给平时报道少的对象；由 App 计算，App 两小时未运行时改用关键词匹配。" : store.widgetDisplayMode == .latest ? "按报道时间排列，新报道出现在最上方。" : store.widgetDisplayMode == .rotation ? "混合不同领域的近期报道并定时轮换，轮换不代表新发布。" : "热点按报道同一事件的媒体数排序，由 App 计算；App 未运行时组件按最新优先显示。")
                          + "北京时间白天国内发稿集中，「均衡」时国内新闻约占三分之一、「少」约占五分之一，超出的顺延到后面，不会丢弃；同时作用于应用里的「最新」列表。")
                         .foregroundStyle(.secondary)
                 }
@@ -1418,9 +1632,12 @@ struct SettingsView: View {
         for entry in menu.items { entry.target = self }
         item.menu = menu
         panel.orderFrontRegardless()
-        // "Since you last looked": a look ends when the window stops being the one you are using.
+        // "Since you last looked": see LookClock. Popovers and the settings window also take the focus for a moment.
         NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification, object: panel, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.store.markViewed() }
+            MainActor.assumeIsolated { self?.store.leaveLook() }
+        }
+        NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification, object: panel, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.store.enterLook() }
         }
         store.start()
         store.startCameras()
@@ -1430,7 +1647,7 @@ struct SettingsView: View {
             self?.store.showSources = false
             self?.presentSettings()
         }
-        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(refresh), name: NSWorkspace.didWakeNotification, object: nil)
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(woke), name: NSWorkspace.didWakeNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(screensChanged), name: NSApplication.didChangeScreenParametersNotification, object: nil)
         // 2.16: recompute right away only while the app is in use; save before sleep and on quit.
         NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
@@ -1443,7 +1660,10 @@ struct SettingsView: View {
             MainActor.assumeIsolated { self?.store.saveNow() }
         }
     }
-    func applicationWillTerminate(_ notification: Notification) { store.saveNow() }
+    func applicationWillTerminate(_ notification: Notification) {
+        if panel.isKeyWindow { store.leaveLook() }
+        store.saveNow()
+    }
     func ensureVisible() {
         if !NSScreen.screens.contains(where: { $0.visibleFrame.insetBy(dx: -20, dy: -20).contains(panel.frame) }) { resetPosition() }
     }
@@ -1471,7 +1691,8 @@ struct SettingsView: View {
     }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool { show(); return true }
     func application(_ application: NSApplication, open urls: [URL]) { show() }
-    @objc func refresh() { Task { await store.refresh(reloadWidget: true) } }
+    @objc func refresh() { store.checkNow() }
+    @objc func woke() { store.woke() }
     @objc func quit() { NSApp.terminate(nil) }
 }
 

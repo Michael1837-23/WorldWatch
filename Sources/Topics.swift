@@ -22,6 +22,8 @@ struct FollowTopic: Codable, Identifiable, Equatable, Hashable, Sendable {
     var showTicks = false
     /// Football reports do not count for the topic (沙特: the national team and the Saudi Pro League).
     var hideFootball = false
+    /// 2.17: how much of the topic the 关注 list and the widgets show; 自动 unless the user changes it.
+    var sensitivity = TopicSensitivity.auto
 
     init(id: String, name: String, aliases: [String], pairs: [[String]] = [], excludes: [String] = [], queryZH: String = "", queryEN: String = "", showTicks: Bool = false, hideFootball: Bool = false) {
         self.id = id; self.name = name; self.aliases = aliases; self.pairs = pairs; self.excludes = excludes
@@ -39,6 +41,8 @@ struct FollowTopic: Codable, Identifiable, Equatable, Hashable, Sendable {
         queryEN = try c.decodeIfPresent(String.self, forKey: .queryEN) ?? ""
         showTicks = try c.decodeIfPresent(Bool.self, forKey: .showTicks) ?? false
         hideFootball = try c.decodeIfPresent(Bool.self, forKey: .hideFootball) ?? false
+        // Lists saved before 2.17 have no value, and one from a later version may be unknown: neither may lose the list.
+        sensitivity = (try? c.decodeIfPresent(TopicSensitivity.self, forKey: .sensitivity)) ?? .auto
         if queryZH.isEmpty || queryEN.isEmpty { fillQueries() }
     }
 
@@ -390,10 +394,10 @@ func isRumorHeadline(_ event: WorldEvent) -> Bool {
     [event.title, event.translatedTitle].compactMap { $0 }.contains { rumorPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }
 }
 
-private let softNewsPattern = try! NSRegularExpression(pattern: #"农博会|花博会|博览会|展销|巡展|作品展|文化节|艺术节|音乐节|联谊|研学|夏令营|冬令营|网友共创|共创视频|见面会|宣讲|侧记|随笔|综述|述评|社评|网评|时评|快评|锐评|评论员|新闻会客厅|学习贯彻|主题教育|党性|交流活动|座谈会|推介会|年会|周报|周刊|速览|早知道|晨报|晚报|午报|深一度|横评|评测|测评|上手|开箱|怎么选|如何选|选购|攻略|教程|小技巧|好物|种草|测试版|以旧换新|划不划算|值不值得?|配置推荐|分析[:：]|影响分析|深度分析|解读|能否|会否|何去何从|意味着什么|怎么看|^[^丨｜|]{0,8}(?:观察|评论|视点|聚焦|调查|解码|读懂)[丨｜|]"#)
+private let softNewsPattern = try! NSRegularExpression(pattern: #"农博会|花博会|博览会|展销|巡展|作品展|文化节|艺术节|音乐节|联谊|研学|夏令营|冬令营|网友共创|共创视频|见面会|宣讲|侧记|随笔|综述|述评|社评|网评|时评|快评|锐评|评论员|新闻会客厅|学习贯彻|主题教育|党性|交流活动|座谈会|推介会|年会|周报|周刊|速览|早知道|晨报|晚报|午报|深一度|横评|评测|测评|上手|开箱|怎么选|如何选|选购|攻略|教程|小技巧|好物|种草|测试版|以旧换新|划不划算|值不值得?|配置推荐|分析[:：]|影响分析|深度分析|解读|能否|会否|何去何从|意味着什么|怎么看|(?:以及|和|及)(?:其他|其它|更多)[^，。；:：]{0,8}新闻$|^[^丨｜|]{0,8}(?:观察|评论|视点|聚焦|调查|解码|读懂)[丨｜|]"#)
 
 // Analysis and features in English: listicles, explainers, two-sentence feature headlines ("… knew. Now some wonder …").
-private let featurePattern = try! NSRegularExpression(pattern: #"\b(?:names to watch|what to (?:know|watch|expect)|things to know|here'?s (?:what|why|how|the fix)|the rise and fall|what (?:we|you) know|explained|analysis|opinion|takeaways|lessons from|comes back to bite|a (?:tougher|bigger) test|tips (?:and|&) tricks|hands-on|first look|unboxing|buying guide|stream it or skip it|recap|premiere|trailer|should know|gift guide|gift ideas|holiday gift|gift to beat|black friday|cyber monday|prime day|beta)\b|\bhas an? [\w' -]{1,30} problem\b|^how to\b|\b(?:ios|ipados|macos|tvos|watchos|visionos) \d+\.\d+|^\d+ (?:names|things|ways|reasons|takeaways|questions|charts|people|tips|tricks|features|apps|deals)\b|\b(?:colorways?|release date|restocks?)\b|\breleases? (?:on )?(?:january|february|march|april|may|june|july|august|september|october|november|december|this|next|tomorrow|today)\b"#, options: .caseInsensitive)
+private let featurePattern = try! NSRegularExpression(pattern: #"\b(?:names to watch|what to (?:know|watch|expect)|things to know|here'?s (?:what|why|how|the fix)|the rise and fall|what (?:we|you) know|explained|analysis|opinion|takeaways|lessons from|comes back to bite|a (?:tougher|bigger) test|tips (?:and|&) tricks|hands-on|first look|unboxing|buying guide|stream it or skip it|recap|premiere|trailer|should know|gift guide|gift ideas|holiday gift|gift to beat|black friday|cyber monday|prime day|beta)\b|\band (?:other|more) (?:[\w'’-]+ ){0,4}news$|\bhas an? [\w' -]{1,30} problem\b|^how to\b|\b(?:ios|ipados|macos|tvos|watchos|visionos) \d+\.\d+|^\d+ (?:names|things|ways|reasons|takeaways|questions|charts|people|tips|tricks|features|apps|deals)\b|\b(?:colorways?|release date|restocks?)\b|\breleases? (?:on )?(?:january|february|march|april|may|june|july|august|september|october|november|december|this|next|tomorrow|today)\b"#, options: .caseInsensitive)
 private let twoSentencePattern = try! NSRegularExpression(pattern: #"[a-z]{2,}[.!?]\s+[A-Z][a-z]"#)
 // Roundups and newsletters ("A; B; C"), seminars and "交出答卷" style pieces.
 private let chineseRoundupPattern = try! NSRegularExpression(pattern: #"梳理|盘点|回顾|复盘|一文|细数|全解析|时间线|研讨会|交流会|恳谈会|答卷|[;；][^;；]+[;；]"#)
@@ -591,7 +595,7 @@ func followAnalysis(_ result: StoryResult, topics: [FollowTopic], level: MajorLe
         }
         let outletCount = max(1, story.outlets.count)
         let topicIDs = topics.map(\.id).filter { id in
-            guard let outlets = support[id], Double(outlets.count) * 2 >= Double(outletCount) || (outlets.count >= 2 && outlets.count * 4 >= outletCount) else { return false }
+            guard let outlets = support[id], topicSupported(outlets.count, of: outletCount) else { return false }
             return !tickOnly || topicByID[id]?.showTicks == true
         }
         let primary = Set(members.filter { fact($0).tier == .primary }.compactMap { fact($0).outlet })
@@ -634,6 +638,7 @@ func followAnalysis(_ result: StoryResult, topics: [FollowTopic], level: MajorLe
     }
     if joinRows {
         rows = threadedRows(rows, result: result, topics: topics, level: level, now: now) { cache.facts($0, generation: generation, matcher: matcher) }
+        rows = flashRuns(rows, topics: topics)
     }
     for event in disasters where isStrongDisaster(event) {
         guard let date = event.date, now.timeIntervalSince(date) <= majorRetention, now.timeIntervalSince(date) >= -3600 else { continue }
@@ -671,6 +676,26 @@ private func topicTerms(_ topic: FollowTopic) -> Set<String> {
         terms.formUnion(storyWords(word).map { "e" + $0 })
     }
     return terms
+}
+
+/// Whether enough of an event's outlets mention a topic: half of them, or at least two and a quarter.
+func topicSupported(_ outlets: Int, of total: Int) -> Bool { outlets * 2 >= total || (outlets >= 2 && outlets * 4 >= total) }
+
+/// The topics of a joined row. 2.17: the attribution rule is applied again to all its outlets together; the plain union
+/// put 俄乌战争 and 欧洲 on a 76-outlet story about chip exports because two small stories inside it mentioned them.
+private func threadTopics(_ group: [WorldEvent], members: [WorldEvent], facts: [HeadlineFacts], attributed: Bool, topics: [FollowTopic]) -> [String]? {
+    let union = Set(group.flatMap { $0.followTopics ?? [] })
+    guard !union.isEmpty else { return nil }
+    guard attributed else { return topics.map(\.id).filter(union.contains) }   // hand-built rows without topic matching
+    var support: [String: Set<String>] = [:], all = Set<String>()
+    for (member, fact) in zip(members, facts) {
+        let outlet = fact.outlet ?? member.sourceID
+        all.insert(outlet)
+        for topic in topics where union.contains(topic.id) && fact.topicIDs.contains(topic.id) && !(topic.hideFootball && fact.football) { support[topic.id, default: []].insert(outlet) }
+    }
+    let kept = topics.map(\.id).filter { topicSupported(support[$0]?.count ?? 0, of: max(1, all.count)) }
+    // A row never loses all its topics: then the widest story that has any decides.
+    return kept.isEmpty ? group.first { $0.followTopics != nil }?.followTopics : kept
 }
 
 /// Joins rows about the same event (see `threadThreshold`). Deterministic; disasters pass through unchanged.
@@ -755,7 +780,6 @@ func threadedRows(_ rows: [WorldEvent], result: StoryResult, topics: [FollowTopi
         threads[best].topics.formUnion(rowTopics)
         threads[best].firsts.append(first(row))
     }
-    let topicOrder = topics.map(\.id)
     var output = rows.filter(\.disaster)
     for thread in threads {
         let group = thread.rows.map { rows[$0] }
@@ -778,8 +802,7 @@ func threadedRows(_ rows: [WorldEvent], result: StoryResult, topics: [FollowTopi
         row.storyHeat = group.compactMap(\.storyHeat).max()
         row.storyLead = true
         row.breakingUntil = group.compactMap(\.breakingUntil).max()
-        let union = Set(group.flatMap { $0.followTopics ?? [] })
-        row.followTopics = union.isEmpty ? nil : topicOrder.filter(union.contains)
+        row.followTopics = threadTopics(group, members: members, facts: memberFacts, attributed: facts != nil, topics: topics)
         row.primaryOutlets = max(primary.count, group.compactMap(\.primaryOutlets).max() ?? 0)
         row.factNote = fact(shown).rumor && (row.primaryOutlets ?? 0) < 2 ? "据报道" : nil
         // Counted together the event may pass the big-event gate that no single story passed.

@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 命令
 
 ```bash
-zsh test.command                      # 全部回归测试（不联网），输出 20 组 PASS
+zsh test.command                      # 全部回归测试（不联网），输出 21 组 PASS
 zsh build.command                     # Xcode Release 构建 + 严格签名校验，产物 dist/世界动态.app
 zsh test.command --follow --local     # 用本机 ~/Library/Application Support/WorldWatch/story-index.json 重算关注列表与大事
 zsh test.command --follow             # 同上，但先联网抓全部关注搜索和新浪 7×24
@@ -27,7 +27,7 @@ zsh Tools/cluster-eval/cluster-eval.command centroid   # 聚类评测工具（�
 
 ## 架构
 
-两个 target：App 编译 `Sources/` 全部文件；组件编译 `Sources/` 里除 `Main.swift` 以外的文件加 `Widget/WorldWatchWidget.swift`。所以 `Feed.swift`、`Stories.swift`、`Topics.swift` 里的逻辑要保持纯函数、能在组件进程里运行，App 专有的状态都在 `Main.swift` 的 `EventStore`。
+两个 target：App 编译 `Sources/` 全部文件；组件编译 `Sources/` 里除 `Main.swift` 以外的文件加 `Widget/WorldWatchWidget.swift`。所以 `Feed.swift`、`Stories.swift`、`Topics.swift`、`TopNews.swift` 里的逻辑要保持纯函数、能在组件进程里运行，App 专有的状态都在 `Main.swift` 的 `EventStore`。
 
 数据流：
 
@@ -36,7 +36,8 @@ zsh Tools/cluster-eval/cluster-eval.command centroid   # 聚类评测工具（�
 3. **事件索引**（`Stories.swift`）：72 小时，一般报道 2000 条、关注报道另有 8000 条名额。索引存在 `~/Library/Application Support/WorldWatch/story-index.json`。
 4. **聚类** `buildStories`：中文二元组加英文词（中文标题另用 Apple 本机回译）的 IDF 加权，单遍事件质心，门槛 0.28。参数和取舍来自 `docs/evaluation/热点聚类评测.md`，不要凭感觉改；已试过无效的做法记在各版验收记录里。
 5. **关注视图** `followAnalysis`：对象归属、媒体分档（一档／二档／三档）、事实与软新闻判定、大事门槛，然后 `threadedRows` 把同一事件的多行合并，`promotedRows` 按「成为大事的时间」排序。
-6. **共享给组件**：App 把前 40 行关注行写进 App Group 的 `widget-snapshot.json`。组件只读这份摘要，不自己聚类；摘要超过 2 小时就改用关键词匹配。
+6. **要闻**（`TopNews.swift`，2.17）：先应用行内反馈和灵敏度，再由 `topNews` 按重要度排序；「上次看过之后」、漏抓提示和新浪快讯合并也在这里。排序参数都在 `TopNewsRule`，来自回放实测，不要凭感觉改。
+7. **共享给组件**：App 把要闻前 40 行写进 App Group 的 `widget-snapshot.json`。组件只读这份摘要，不自己聚类；摘要超过 2 小时就改用关键词匹配。
 
 性能约定（2.16）：
 

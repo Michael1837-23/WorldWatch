@@ -287,6 +287,14 @@ func topicChecks() throws {
     require(courtStory(appleMentions: 2).rows.first?.followTopics == ["trump"], "12 家里 2 家提到苹果，不算苹果")
     require(courtStory(appleMentions: 3).rows.first?.followTopics == ["trump", "apple"], "12 家里 3 家提到苹果，算苹果")
 
+    // 2.17: roundup titles, only where the title ends that way.
+    for title in ["Attacks hit Gaza and Saudi Arabia, Beirut Christmas tree replaced, and other Mideast news", "袭击了加沙和沙特阿拉伯，贝鲁特的圣诞树被替换，以及其他中东新闻"] {
+        require(isSoftNews(item("ru-" + title, title, now: now)), "新闻汇总：\(title)")
+    }
+    for title in ["The New York Times and other news organizations sue OpenAI", "路透社和其他新闻机构起诉 OpenAI", "Attacks hit Gaza and Saudi Arabia"] {
+        require(!isSoftNews(item("ro-" + title, title, now: now)), "不是汇总：\(title)")
+    }
+
     // 2.14: one row per event. Background headlines make common words common.
     var joined = StoryResult()
     var joinedStories: [NewsStory] = []
@@ -312,6 +320,19 @@ func topicChecks() throws {
     require(flight.major == true && separateRows.allSatisfy { $0.major != true }, "合在一起的 10 家外媒报道成为大事")
     require(joinedRows.contains { $0.storyID == "sd0" && $0.threadStoryIDs == nil }, "同一对象的另一件事不合并")
     require(joinedRows.filter { $0.id.hasPrefix("se") || $0.id.hasPrefix("sf") }.count == 2, "相隔一天以上的同类报道不合并")
+    // 2.17: a topic only a small part of the joined row mentions is not the row's topic.
+    func bill(_ small: Int) -> [String]? {
+        var result = StoryResult(), stories: [NewsStory] = []
+        func add(_ members: [WorldEvent]) { for m in members { result.events[m.id] = m }; stories.append(story(members, outlets: members.map { $0.publisher! }, now: now)) }
+        for i in 0..<40 { add([item("bh\(i)", "Officials release new report on regional budget \(i)", publisher: "Paper \(i)", minutesAgo: 300, now: now)]) }
+        add((0..<10).map { item("ba\($0)", "Trump will sign chip export control bill", publisher: $0 == 0 ? "Reuters" : "Outlet \($0)", minutesAgo: 120, now: now) })
+        add((0..<small).map { item("bb\($0)", "Trump will sign chip export control bill, Nvidia warns", publisher: $0 == 0 ? "Bloomberg" : "Desk \($0)", minutesAgo: 60, now: now) })
+        result.stories = stories
+        let rows = followAnalysis(result, topics: topics, now: now).rows
+        return rows.count == 1 && rows[0].threadStoryIDs?.count == 1 ? rows[0].followTopics : nil
+    }
+    require(bill(2)?.contains("trump") == true && bill(2)?.contains("nvidia") == false, "12 家里 2 家提到英伟达，合并后不算英伟达：\(bill(2) ?? [])")
+    require(bill(4)?.contains("nvidia") == true, "14 家里 4 家提到英伟达，合并后仍算：\(bill(4) ?? [])")
     let stamped = promotedRows([flight], since: ["sb0": now.addingTimeInterval(-7200), "_seeded": now], now: now)
     require(stamped.since["sa0"] == now.addingTimeInterval(-7200) && attentionDate(stamped.rows[0]) == flight.storyFirstDate, "合并后的行沿用已并入事件的大事时间，按最新进展排序")
     var ghost = item("ghost", "SpaceX launches Starship (earlier version)", publisher: "Reuters", minutesAgo: 120, now: now); ghost.storyID = "sa1"; ghost.followTopics = ["spacex"]

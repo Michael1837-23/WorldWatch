@@ -583,7 +583,11 @@ func updatedStoryIndex(_ index: [String: StoryEntry], with events: [WorldEvent],
             let entryTranslated = entry.event.translatedTitle != nil, keptTranslated = kept.event.translatedTitle != nil
             let better = entryTranslated != keptTranslated ? entryTranslated : entry.event.id < kept.event.id
             result[(better ? kept : entry).event.id] = nil
-            if better { copies[key] = entry }
+            // 2.17: the copy that stays was first seen when the earlier of the two was, so it does not look new.
+            var stays = better ? entry : kept
+            stays.observedAt = min(entry.observedAt, kept.observedAt)
+            result[stays.event.id] = stays
+            copies[key] = stays
         } else { copies[key] = entry }
     }
     guard result.count > storyIndexLimit else { return result }
@@ -656,7 +660,7 @@ func effectiveDisplayMode(_ snapshot: NewsSnapshot, now: Date = Date()) -> NewsD
 
 /// Source line for a story row: "BBC、半岛电视台等 5 家" or the plain source name.
 func storySourceLine(_ event: WorldEvent, expanded: Bool) -> String {
-    guard let outlets = event.storyOutlets, outlets.count >= 2 else { return event.sourceName }
+    guard let outlets = event.storyOutlets, outlets.count >= 2 else { return event.sourceName + (event.flashCount.map { " · 快讯 \($0) 条" } ?? "") }
     if !expanded { return "\(event.sourceName) · \(outlets.count) 家" }
     return outlets.count == 2 ? "\(outlets[0])、\(outlets[1])" : "\(outlets[0])、\(outlets[1])等 \(outlets.count) 家"
 }
