@@ -138,13 +138,19 @@ struct CachedFeed: Codable {
     /// The window became the one in use. A new look is measured from the end of the last one and sorted anew.
     func enterLook() {
         guard look.enter(Date()) else { return }
+        let from = look.baseline?.formatted(.iso8601) ?? "无"
+        storyLog.notice("新的一次查看：从 \(from, privacy: .public) 算起")
         UserDefaults.standard.set(look.baseline, forKey: "lookBaseline")
         reorder = true
         arrangeRows()
     }
     /// The window stopped being the one in use: only the time is noted, so opening an article clears no marks.
     func leaveLook() {
-        look.leave(Date())
+        guard let start = look.entered else { return }
+        let now = Date(), before = look.left
+        look.leave(now)
+        let note = look.left == before ? "，太短，不算看过" : "", left = look.left?.formatted(.iso8601) ?? "无"
+        storyLog.notice("离开窗口：停留 \(now.timeIntervalSince(start), format: .fixed(precision: 1), privacy: .public) 秒\(note, privacy: .public)；离开时间 \(left, privacy: .public)")
         UserDefaults.standard.set(look.left, forKey: "lastViewedNews")
         if look.baseline != nil { UserDefaults.standard.set(look.baseline, forKey: "lookBaseline") }
     }
@@ -1657,11 +1663,19 @@ struct SettingsView: View {
             MainActor.assumeIsolated { self?.store.appInUse = false }
         }
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.store.saveNow() }
+            MainActor.assumeIsolated { self?.store.leaveLook(); self?.store.saveNow() }
+        }
+        // The window keeps the focus when the lid closes on it. The screen going dark ends the look; only a lit screen can
+        // begin one (the Mac also wakes for background work with the screen off, so didWake would not do).
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.screensDidSleepNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.store.leaveLook() }
+        }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.screensDidWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { if let self, self.panel.isKeyWindow { self.store.enterLook() } }
         }
     }
     func applicationWillTerminate(_ notification: Notification) {
-        if panel.isKeyWindow { store.leaveLook() }
+        store.leaveLook()
         store.saveNow()
     }
     func ensureVisible() {

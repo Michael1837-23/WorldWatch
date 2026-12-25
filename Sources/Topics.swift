@@ -412,7 +412,16 @@ private let chineseRoundupPattern = try! NSRegularExpression(pattern: #"梳理|�
 
 /// Fairs, exchanges, study tours, theory pieces, commentary columns, roundups and features:
 /// true stories, but small stuff or analysis for the followed view.
+/// Reviews of films, series, books and shows (2.17.2): a quoted title or "Movie review" before the colon, or the
+/// "Title review – …" of British papers. "policy review:", "defence review –" and "to review" are news.
+private let workReviewPattern = try! NSRegularExpression(pattern: #"^[‘“'"][^’”"]{1,80}[’”'"] review\s*[:–—]|^(?:movie|film|tv|television|book|audiobook|theat(?:er|re)|album|concert) review\s*[:–—]|^review:\s*[‘“'"]|(?<!\b(?:policy|defen[cs]e|security|strategic|spending|budget|tariff|trade|export|court|judicial|legal|safety|case|performance|annual|year|week|month|quarter|peer|government|independent|internal|external|official|public|urgent|major|new|full|under|for|in|of|to|a|an|the|its|his|her|their|after|pending|national|nuclear|immigration|visa|asylum|police|bbc|nhs|ofcom|cma|eu|us|uk|un)) review [–—] |^(?:电影评论|影评|剧评|书评|乐评)\s*[:：|｜]|^[“《][^”》]{1,40}[”》]\s*(?:的)?(?:影评|剧评|评论)\s*(?:[:：]|——)"#, options: .caseInsensitive)
+
+func isWorkReview(_ event: WorldEvent) -> Bool {
+    [event.title, event.translatedTitle].compactMap { $0 }.contains { workReviewPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }
+}
+
 func isSoftNews(_ event: WorldEvent) -> Bool {
+    if isWorkReview(event) { return true }
     if [event.title, event.translatedTitle].compactMap({ $0 }).contains(where: { softNewsPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil || chineseRoundupPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }) { return true }
     let title = event.title
     let range = NSRange(title.startIndex..., in: title)
@@ -491,6 +500,7 @@ struct HeadlineFacts: Sendable {
     var outlet: String?
     var han: Bool            // the original title has Chinese characters
     var humanInterest: Bool  // gifts, surprises, birthdays, weddings: true, but not a big event (2.16)
+    var review: Bool         // of a film, series or book: its outlet did not report the event (2.17.2)
     var terse: Bool          // too short to say what happened (「深圳，再会！」), a poor display title (2.16)
 
     init(_ event: WorldEvent, matcher: TopicMatcher) {
@@ -504,6 +514,7 @@ struct HeadlineFacts: Sendable {
         outlet = storyOutlet(event)
         han = containsHan(event.title)
         humanInterest = isHumanInterestHeadline(event)
+        review = isWorkReview(event)
         terse = isTerseHeadline(event.title)
     }
 }
@@ -606,7 +617,7 @@ func followAnalysis(_ result: StoryResult, topics: [FollowTopic], level: MajorLe
             guard let outlets = support[id], topicSupported(outlets.count, of: outletCount) else { return false }
             return !tickOnly || topicByID[id]?.showTicks == true
         }
-        let primary = Set(members.filter { fact($0).tier == .primary }.compactMap { fact($0).outlet })
+        let primary = Set(members.filter { fact($0).tier == .primary && !fact($0).review }.compactMap { fact($0).outlet })
         let chinese = members.contains { fact($0).han }, foreign = members.contains { !fact($0).han }
         let breaking = (story.breakingUntil ?? .distantPast) > now
         // 2.16: a story mostly about a gift, a surprise or a birthday is not a big event, however widely carried.
@@ -813,7 +824,7 @@ func threadedRows(_ rows: [WorldEvent], result: StoryResult, topics: [FollowTopi
         for story in storyList { for name in story.outlets where seen.insert(name).inserted { names.append(name) } }
         let members = storyList.flatMap(\.memberIDs).compactMap { result.events[$0] }.filter { !$0.disaster }
         let memberFacts = members.map(fact)
-        let primary = Set(zip(members, memberFacts).filter { $0.1.tier == .primary }.compactMap { $0.1.outlet })
+        let primary = Set(zip(members, memberFacts).filter { $0.1.tier == .primary && !$0.1.review }.compactMap { $0.1.outlet })
         row.storyID = widest.storyID
         row.threadStoryIDs = group.dropFirst().compactMap(\.storyID) + group.flatMap { $0.threadStoryIDs ?? [] }
         row.storyOutlets = names.count >= 2 ? names : shown.storyOutlets

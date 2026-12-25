@@ -71,6 +71,36 @@ func topNewsChecks() throws {
     require(clock.enter(now.addingTimeInterval(600 + 1800)) && clock.baseline == now.addingTimeInterval(600), "满 30 分钟是新的一次，基准取上次离开")
     var first = LookClock()
     require(!first.enter(now) && first.baseline == nil, "第一次使用没有基准")
+    // 2.17.2: sleep, and glances of a few seconds. Times are minutes after the evening look began.
+    func at(_ minutes: Double, _ seconds: Double = 0) -> Date { now.addingTimeInterval(minutes * 60 + seconds) }
+    func evening() -> LookClock {   // looked for ten minutes; the screen went dark on the open window
+        var c = LookClock(baseline: at(-600), left: at(-300))
+        _ = c.enter(now); c.leave(at(10)); return c
+    }
+    var night = evening()
+    night.leave(at(490))
+    require(night.left == at(10) && night.enter(at(490, 20)) && night.baseline == at(10), "醒来后迟到的失焦不算离开，解锁后从睡前算")
+    night = evening()
+    require(night.enter(at(490)) && night.baseline == at(10), "不锁屏：亮屏时窗口仍在最前，从睡前算")
+    night = evening()
+    _ = night.enter(at(490)); night.leave(at(490, 1))
+    require(night.left == at(10) && night.enter(at(490, 21)) && night.baseline == at(10), "亮屏 1 秒后锁屏，解锁后仍从睡前算")
+    require(!night.enter(at(491)), "已在看时重复通知不算新的一次")
+    var glance = evening()
+    require(glance.enter(at(60)), "离开 50 分钟后瞥一眼")
+    glance.leave(at(60, 3))
+    require(glance.left == at(10) && glance.enter(at(100)) && glance.baseline == at(10), "只瞥 3 秒不算看过")
+    glance.leave(at(100, 10))
+    require(glance.left == at(100, 10), "停满 10 秒算看过")
+    var reading = evening()
+    for minute in stride(from: 15.0, through: 60, by: 5) {
+        require(!reading.enter(at(minute)), "边看边点文章是同一次查看")
+        reading.leave(at(minute, 1))
+    }
+    require(reading.baseline == at(-300) && reading.left == at(60, 1), "同一次查看里的短暂停留照常更新离开时间")
+    var newcomer = LookClock()
+    _ = newcomer.enter(now); newcomer.leave(at(0, 3))
+    require(newcomer.left == nil && !newcomer.enter(at(60)) && newcomer.baseline == nil, "第一次使用只停 3 秒，不产生基准")
     func change(_ before: Int, _ after: Int, major: Bool = false, promoted: Double? = nil) -> RowChange? {
         var e = row("c", outlets: after, major: major); e.promotedAt = promoted.map { now.addingTimeInterval($0) }
         return rowChange(e, members: (0..<after).map { ("媒体\($0)", now.addingTimeInterval($0 < before ? -60 : 60)) }, since: now)

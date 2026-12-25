@@ -302,6 +302,29 @@ func topicChecks() throws {
         require(!isSoftNews(item("ro-" + title, title, now: now)), "不是汇总：\(title)")
     }
 
+    // 2.17.2: reviews of films, series and books, real headlines; reviews that are news stay.
+    for title in ["‘Artificial’ Review: Real Drama With Sam Altman and OpenAI”", "“人工”评论：Sam Altman和OpenAI的真实戏剧”", "‘Artificial’ Review: To Serve Man",
+                  "Movie Review: ‘Artificial’ is a tragicomic portrait of progress, betrayal and the birth of OpenAI", "Review: \"Artificial\" is a stark warning about the rise and risk of AI",
+                  "King review – Shah Rukh Khan as funny-charming as ever in glorious festive-season dadsploitation", "Wintering by Katherine May audiobook review – finding joy in the season",
+                  "《国王》评论：宝莱坞皇帝Shah Rukh Khan在A.I.动作中没有衣服"] {
+        require(isWorkReview(item("wr-" + title, title, now: now)) && isSoftNews(item("wr-" + title, title, now: now)), "作品评论：\(title)")
+    }
+    for title in ["Supreme Court to review Trump's asylum ban", "President Trump says he will review Cuba military action within weeks, NBC News reports", "Trump Overrides Farm Bill to Expedite Glyphosate Review",
+                  "India's Nasscom urges Trump's offshoring review to include broader benefits of global tech operations", "Saudi Crown Prince, FIFA President Review Sports Cooperation",
+                  "Nvidia policy review: White House weighs chip exports", "Trump orders tariff review – what it means for China", "Defence review – ministers to raise spending", "特朗普就“政权更迭”评论：将观察古巴局势"] {
+        require(!isWorkReview(item("wn-" + title, title, now: now)), "不是作品评论：\(title)")
+    }
+    func film(second: String) -> FollowAnalysis {   // the only primary outlet reviewed the film the others report on
+        var result = StoryResult()
+        let members = (0..<11).map { item("fm\($0)", $0 == 0 ? second : "Amazon dropped Sam Altman biopic Artificial about OpenAI", publisher: $0 == 0 ? "WSJ" : "Film Outlet \($0)", minutesAgo: 60, now: now) }
+        for member in members { result.events[member.id] = member }
+        result.stories = [story(members, outlets: members.map { $0.publisher! }, now: now)]
+        return followAnalysis(result, topics: topics, now: now)
+    }
+    let reviewed = film(second: "‘Artificial’ Review: Real Drama With Sam Altman and OpenAI”").rows.first
+    require(reviewed?.major != true && reviewed?.id != "fm0" && reviewed?.primaryOutlets == 0, "影评不当展示标题，也不算一档媒体报道了这件事")
+    require(film(second: "Amazon dropped its OpenAI film after its chief watched it").rows.first?.major == true, "一档媒体报道了同一件事时仍是大事")
+
     // 2.14: one row per event. Background headlines make common words common.
     var joined = StoryResult()
     var joinedStories: [NewsStory] = []

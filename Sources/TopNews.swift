@@ -171,15 +171,31 @@ func flashRuns(_ rows: [WorldEvent], topics: [FollowTopic]) -> [WorldEvent] {
 /// away the next look begins, and what is new is measured from when the last one ended.
 struct LookClock: Equatable, Sendable {
     static let gap: TimeInterval = 30 * 60
+    static let glance: TimeInterval = 10
     var baseline: Date?     // nil until there has been an earlier look
     var left: Date?
+    private(set) var entered: Date?     // nil while the window is not in use
+    private var begins = false          // the visit going on began a look
+
+    init(baseline: Date? = nil, left: Date? = nil) { self.baseline = baseline; self.left = left }
+
     /// Returns true when a new look begins.
     mutating func enter(_ now: Date) -> Bool {
-        guard let left, now.timeIntervalSince(left) >= Self.gap else { return false }
+        guard entered == nil else { return false }
+        entered = now
+        begins = left.map { now.timeIntervalSince($0) >= Self.gap } ?? true
+        guard begins, let left else { return false }
         baseline = left
         return true
     }
-    mutating func leave(_ now: Date) { left = now }
+    /// Two departures do not count: the focus lost after waking, when going to sleep already ended the visit, and the
+    /// end of a glance, a visit of a few seconds that would have begun a look. Short visits within a look do count, or
+    /// someone opening one article after another would seem to be away.
+    mutating func leave(_ now: Date) {
+        guard let start = entered else { return }
+        entered = nil
+        if !(begins && now.timeIntervalSince(start) < Self.glance) { left = now }
+    }
     /// The user is reading, or stepped away for a moment.
     func isOpen(inUse: Bool, now: Date) -> Bool { inUse || left.map { now.timeIntervalSince($0) < Self.gap } ?? false }
 }
