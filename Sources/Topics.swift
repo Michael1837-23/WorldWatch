@@ -1074,10 +1074,10 @@ func visibleHistory(_ history: [TopicHistoryItem], matcher: TopicMatcher) -> [To
 /// A topic page: live rows first-hand, then older history that the live index no longer holds.
 func topicTimeline(_ topicID: String, live: [WorldEvent], history: [TopicHistoryItem]) -> [WorldEvent] {
     let rows = live.filter { $0.followTopics?.contains(topicID) == true }
-    var keys = Set(rows.flatMap { [storyKey($0)] + ($0.threadStoryIDs ?? []) }), titles = Set(rows.map { topicMatchText($0.displayTitle) }), urls = Set(rows.map { canonicalNewsURL($0.url) })
+    var keys = Set(rows.flatMap { [storyKey($0)] + ($0.threadStoryIDs ?? []) }), titles = Set(rows.map { topicMatchText($0.matchedTitle) }), urls = Set(rows.map { canonicalNewsURL($0.url) })
     var older: [WorldEvent] = []
     for item in history where item.topics.contains(topicID) {
-        let key = storyKey(item.event), title = topicMatchText(item.event.displayTitle), url = canonicalNewsURL(item.event.url)
+        let key = storyKey(item.event), title = topicMatchText(item.event.matchedTitle), url = canonicalNewsURL(item.event.url)
         guard !keys.contains(key), !titles.contains(title), !urls.contains(url) else { continue }
         keys.insert(key); titles.insert(title); urls.insert(url)
         var row = item.event

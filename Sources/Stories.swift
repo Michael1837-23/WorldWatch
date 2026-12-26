@@ -566,9 +566,10 @@ func updatedStoryIndex(_ index: [String: StoryEntry], with events: [WorldEvent],
     for event in events where !event.disaster {
         if var known = result[event.id] {
             // Keep a translation the index already has when a feed re-delivers the untranslated headline.
-            let translated = known.event.translatedTitle
+            let translated = known.event.translatedTitle, shown = known.event.shownTitle, same = known.event.title == event.title
             known.event = event
-            if known.event.translatedTitle == nil, known.event.title == event.title { known.event.translatedTitle = translated }
+            if known.event.translatedTitle == nil, same { known.event.translatedTitle = translated }
+            if known.event.shownTitle == nil, same { known.event.shownTitle = shown }
             result[event.id] = known
         } else { result[event.id] = StoryEntry(event: event, observedAt: now) }
     }

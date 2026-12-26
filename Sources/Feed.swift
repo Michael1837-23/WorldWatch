@@ -63,7 +63,11 @@ struct WorldEvent: Identifiable, Codable, Sendable {
     let timeKind: String
     let disaster: Bool
     let severity: String?
+    /// The translation that grouping, rules and ordering read. Deliberately left as it was before 2.19 (raw Apple output, only for the
+    /// headlines near the top): with every headline translated, grouping lost 10 of 176 rows worth reading. See docs/evaluation/标题翻译评测.md.
     var translatedTitle: String? = nil
+    /// The checked translation people read (2.19); the headline itself when no translation passed the check.
+    var shownTitle: String? = nil
     var latitude: Double? = nil
     var longitude: Double? = nil
     var magnitude: Double? = nil
@@ -89,7 +93,9 @@ struct WorldEvent: Identifiable, Codable, Sendable {
     var threadStoryIDs: [String]? = nil
     /// How many 新浪 flashes this row stands for (2.17), when more than one.
     var flashCount: Int? = nil
-    var displayTitle: String { translatedTitle ?? title }
+    var displayTitle: String { shownTitle ?? translatedTitle ?? title }
+    /// What the event was called before 2.19, for comparisons that must not depend on the translation shown.
+    var matchedTitle: String { translatedTitle ?? title }
     var sourceName: String { publisher ?? NewsSource.find(sourceID)?.name ?? sourceID }
     var isDomestic: Bool { NewsSource.find(sourceID)?.domestic ?? false }
     var category: NewsCategory {
@@ -234,7 +240,7 @@ private struct NewsFilterMatcher {
     func allows(_ event: WorldEvent) -> Bool {
         if filter.mode != .personal { return !filter.eventsOnly || isEventHeadline(event) }
         let titles = followed.isEmpty && blocked.isEmpty ? [] : [event.title, event.translatedTitle].compactMap { $0 }.map(normalizedKeyword)
-        if titles.contains(where: blocked.matches) { return false }
+        if titles.contains(where: blocked.matches) || (event.shownTitle.map { blocked.matches(normalizedKeyword($0)) } ?? false) { return false }
         let matchesFollowed = titles.contains(where: followed.matches)
         if filter.eventsOnly && !matchesFollowed && !isEventHeadline(event) { return false }
         if filter.followOnly { return matchesFollowed }
@@ -246,7 +252,7 @@ private struct NewsFilterMatcher {
 func newsFilterBlocks(_ event: WorldEvent, filter: NewsFilter) -> Bool {
     let blocked = KeywordMatcher(filter.blocked)
     guard filter.mode == .personal, !blocked.isEmpty else { return false }
-    return [event.title, event.translatedTitle].compactMap { $0 }.map(normalizedKeyword).contains(where: blocked.matches)
+    return [event.title, event.translatedTitle, event.shownTitle].compactMap { $0 }.map(normalizedKeyword).contains(where: blocked.matches)
 }
 
 func newsFilterAllows(_ event: WorldEvent, filter: NewsFilter) -> Bool {
@@ -768,7 +774,7 @@ final class RSSReader: NSObject, XMLParserDelegate {
                                  date: occurrence ?? plausiblePublishDate(published),
                                  timeKind: occurrence != nil ? "发生" : source.dateOnly ? "日期" : "发布", disaster: source.disaster,
                                  severity: alert == "red" ? "红色预警" : alert == "orange" ? "橙色预警" : nil,
-                                 translatedTitle: source.language == "zh" ? title.applyingTransform(StringTransform("Traditional-Simplified"), reverse: false) : nil,
+                                 translatedTitle: source.language == "zh" ? simplifiedTitle(title) : nil,
                                  latitude: fields["geo:lat"].flatMap { Double($0.trimmingCharacters(in: .whitespacesAndNewlines)) },
                                  longitude: fields["geo:long"].flatMap { Double($0.trimmingCharacters(in: .whitespacesAndNewlines)) },
                                  eventType: fields["gdacs:eventtype"]?.trimmingCharacters(in: .whitespacesAndNewlines).uppercased(),

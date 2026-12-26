@@ -33,6 +33,10 @@ struct CachedFeed: Codable {
     @Published var translationConfiguration: TranslationSession.Configuration?
     @Published var translationStatus = "正在检查中英翻译语言…"
     @Published var translating = false
+    @Published var translationsLeft = 0
+    private var urgentTitles: [String] = []      // reports of an event page that was just opened
+    private var translationAgain = false         // headlines arrived while the queue was running
+    private var regroupTask: Task<Void, Never>?
     @Published var disabled: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "disabledSources") ?? [])
     @Published var interval: Double = UserDefaults.standard.double(forKey: "refreshInterval") == 0 ? 60 : UserDefaults.standard.double(forKey: "refreshInterval")
     @Published var stories: StoryResult?
@@ -181,7 +185,11 @@ struct CachedFeed: Codable {
         var seen = Set<String>()
         let ids = [stories.story(for: event.id)?.id, event.storyID].compactMap { $0 } + (event.threadStoryIDs ?? [])
         return ids.compactMap { stories.story(for: $0) }.filter { seen.insert($0.id).inserted }.flatMap(\.memberIDs)
-            .compactMap { stories.events[$0] }.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+            .compactMap { id in
+                guard var event = stories.events[id] else { return nil }
+                if let now = storyIndex[id]?.event, now.title == event.title { event.shownTitle = now.shownTitle }
+                return event
+            }.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
     }
     /// For lists outside 关注, whose rows are single headlines.
     func change(_ event: WorldEvent) -> RowChange? {
@@ -242,7 +250,8 @@ struct CachedFeed: Codable {
             persistFeeds()
         }
         readCameras()
-        scheduleStories(delay: 0)
+        // Translations saved under an old headline are put right before the first grouping.
+        Task { await showTranslations(of: nil, visible: false); scheduleStories(delay: 0) }
     }
     static func scope(for mode: NewsDisplayMode) -> String { mode == .followed ? "关注" : mode == .latest ? "最新" : mode == .rotation ? "综合" : "热点" }
     /// 2.10: the followed view becomes the default; earlier 关注关键词 become followed topics.
@@ -485,55 +494,136 @@ struct CachedFeed: Codable {
         do {
             translationStatus = "正在准备中英翻译语言…"
             try await session.prepareTranslation()
-            await translateTitles(using: session)
+            await translateTitles()
             requestWidgetReload(force: true)
         } catch { translationStatus = "中文翻译未就绪：\(error.localizedDescription)" }
     }
-    func translateTitles(using session: TranslationSession? = nil) async {
-        guard !translating else { return }
-        translating = true
-        defer { translating = false }
+
+    // MARK: Headline translation (2.19): a queue that runs until nothing is left
+
+    /// What is on screen or goes to the widget, then the rest of the followed rows.
+    private func shownTitles() -> [String] {
         let balanced = displayPool(events, mode: widgetDisplayMode)
         let current = widgetDisplayMode == .rotation ? rotationEvents(balanced, at: Date(), limit: 6).events : Array(balanced.prefix(9))
-        // The followed view comes first: it is the default list and its rows come from the index, not the 100-item list.
-        // 要闻 can put a day-old foreign headline on top, so its first rows go before the newest ones.
-        var seenIDs = Set<String>()
-        let followed = (topRows.prefix(60) + follow.rows.prefix(80)).filter { !$0.disaster && seenIDs.insert($0.id).inserted }
-        let currentIDs = Set((followed + current).map(\.id))
-        let original = followed + current + balanced.filter { !currentIDs.contains($0.id) } + events.filter { item in !balanced.contains { $0.id == item.id } && !currentIDs.contains(item.id) }
-        let cached = await TitleTranslator.shared.applyCache(to: original)
-        applyTranslated(cached)
-        let pending = Array(cached.filter(needsTitleTranslation).prefix(24))
-        guard !pending.isEmpty else { translationStatus = "中文自动翻译已开启"; return }
-        let localReady = await TitleTranslator.shared.available()
-        translationStatus = localReady ? "正在使用 Apple 本机翻译…" : "正在翻译公开标题，新闻检查继续运行…"
-        do {
-            for start in stride(from: 0, to: pending.count, by: 4) {
-                let batch = Array(pending[start..<min(start + 4, pending.count)])
-                let translated = try await TitleTranslator.shared.translate(batch, session: session)
-                applyTranslated(translated)
-                persistFeeds()
-                publishWidgetSnapshot()
-            }
-            translationStatus = localReady ? "中文自动翻译已开启 · Apple 本机翻译" : "中文自动翻译已开启 · 在线备用翻译"
-        } catch {
-            applyTranslated(await TitleTranslator.shared.applyCache(to: original))
-            persistFeeds(); publishWidgetSnapshot()
-            translationStatus = "部分标题待翻译，将自动重试"
-        }
+        return (Array(topRows.prefix(60)) + current + topRows + follow.rows + balanced + events).filter { !$0.disaster }.map(\.title)
     }
-
-    private func applyTranslated(_ events: [WorldEvent]) {
-        let translated = Dictionary(events.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        var retitled = false
-        for (id, event) in translated where storyIndex[id] != nil && storyIndex[id]?.event.translatedTitle != event.translatedTitle {
-            storyIndex[id]?.event.translatedTitle = event.translatedTitle; retitled = true
+    /// Headlines whose translation also takes part in grouping: the same ones as before 2.19.
+    private func matchingTitles() -> [String] {
+        let balanced = displayPool(events, mode: widgetDisplayMode)
+        return (Array(topRows.prefix(60)) + Array(follow.rows.prefix(80)) + balanced + events).filter { !$0.disaster && takesMatchingTitle($0) }.map(\.title)
+    }
+    /// Members of the rows' events, the rest of the index, then the topics' history, newest first.
+    private func backgroundTitles() -> [String] {
+        let members = topRows.flatMap { storyMembers($0) }
+        let rest = storyIndex.values.map(\.event).sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+        let history = topicHistory.sorted { $0.firstDate > $1.firstDate }.map(\.event)
+        return (members + rest + history).filter { !$0.disaster }.map(\.title)
+    }
+    /// The event page was opened: its reports go first.
+    func translateMembers(_ members: [WorldEvent]) {
+        urgentTitles = members.map(\.title)
+        Task { await translateTitles() }
+    }
+    func translateTitles() async {
+        guard !translating else { translationAgain = true; return }
+        translating = true
+        defer { translating = false }
+        guard await TitleTranslator.shared.available() else { await translateShownOnline(); return }
+        repeat {
+            translationAgain = false
+            var done = await TitleTranslator.shared.finished()
+            let matching = Set(translationQueue([matchingTitles()], done: await TitleTranslator.shared.matched()))
+            done.subtract(matching)      // translated for reading only so far
+            let shown = translationQueue([shownTitles()], done: done), rest = translationQueue([backgroundTitles()], done: done.union(shown))
+            var queue = shown + rest, next = 0
+            translationsLeft = queue.count
+            while next < queue.count || !urgentTitles.isEmpty {
+                var batch = translationQueue([urgentTitles], done: done)
+                let urgent = !batch.isEmpty
+                urgentTitles = []
+                if batch.isEmpty {
+                    // On low power or when the Mac is hot, only what is on screen is translated.
+                    if next >= shown.count, translationPaused { break }
+                    let end = min(next + 40, next < shown.count ? shown.count : queue.count)
+                    batch = queue[next..<end].filter { !done.contains($0) }
+                    next = end
+                }
+                guard !batch.isEmpty else { continue }
+                do { try await TitleTranslator.shared.translateLocally(batch, matching: matching) }
+                catch {
+                    translationStatus = "部分标题待翻译，将自动重试"
+                    storyLog.error("标题翻译失败：\(error.localizedDescription, privacy: .public)")
+                    await TitleTranslator.shared.save(now: true)
+                    return
+                }
+                done.formUnion(batch)
+                await showTranslations(of: Set(batch), visible: urgent || next <= shown.count)
+                translationsLeft = max(0, queue.count - next)
+                // New headlines arrived: put them in their place instead of behind the backlog.
+                if translationAgain { queue = []; next = 0 }
+            }
+        } while translationAgain
+        await TitleTranslator.shared.save(now: true)
+        translationStatus = "中文自动翻译已开启 · Apple 本机翻译"
+        if translationsLeft == 0 { storyLog.notice("标题翻译队列已清空") }
+    }
+    /// Low Power Mode or a hot Mac pauses the backlog; what is on screen is still translated.
+    var translationPaused: Bool {
+        let info = ProcessInfo.processInfo
+        return info.isLowPowerModeEnabled || info.thermalState == .serious || info.thermalState == .critical
+    }
+    private func translateShownOnline() async {
+        let done = Set(await TitleTranslator.shared.translations().shown.keys)
+        let pending = translationQueue([urgentTitles, Array(shownTitles().prefix(60))], done: done)
+        urgentTitles = []
+        translationsLeft = pending.count
+        if !pending.isEmpty {
+            let batch = Array(pending.prefix(24))
+            do { try await TitleTranslator.shared.translateOnline(batch) }
+            catch { await showTranslations(of: Set(batch), visible: true); translationStatus = "部分标题待翻译，将自动重试"; return }
+            await showTranslations(of: Set(batch), visible: true)
+            translationsLeft -= batch.count
         }
-        if retitled { scheduleStories() }
-        for source in Array(feeds.keys) {
-            guard var feed = feeds[source] else { continue }
-            feed.events = feed.events.map { translated[$0.id] ?? $0 }
-            feeds[source] = feed
+        translationStatus = "中文自动翻译已开启 · 在线备用翻译"
+    }
+    /// Writes translations wherever the headline is kept. A translation belongs to the headline's words, never to an id:
+    /// publishers rewrite headlines under the same address. `titles` nil checks everything (once, at launch).
+    private func showTranslations(of titles: Set<String>?, visible: Bool) async {
+        let known = await TitleTranslator.shared.translations()
+        func updated(_ event: WorldEvent) -> WorldEvent? { titles?.contains(event.title) == false ? nil : retranslated(event, known) }
+        var changed = 0, regroup = false
+        for (id, entry) in storyIndex {
+            guard let event = updated(entry.event) else { continue }
+            regroup = regroup || event.translatedTitle != entry.event.translatedTitle
+            storyIndex[id]?.event = event
+            changed += 1
+        }
+        for (id, feed) in feeds where feed.events.contains(where: { updated($0) != nil }) {
+            feeds[id]?.events = feed.events.map { updated($0) ?? $0 }
+        }
+        if topicHistory.contains(where: { updated($0.event) != nil }) {
+            topicHistory = topicHistory.map { item in var item = item; item.event = updated(item.event) ?? item.event; return item }
+        }
+        if visible {
+            follow.rows = follow.rows.map { updated($0) ?? $0 }
+            latestRows = latestRows.map { updated($0) ?? $0 }
+            topRows = topRows.map { updated($0) ?? $0 }
+            changedRows = changedRows.map { updated($0) ?? $0 }
+            earlierRows = earlierRows.map { updated($0) ?? $0 }
+            persistFeeds()
+            publishWidgetSnapshot()
+        }
+        if titles == nil { storyLog.notice("核对译文：更新 \(changed, privacy: .public) 条") }
+        if regroup, titles != nil { translationsChanged() }
+    }
+    /// Some translations take part in grouping, so the rows are worked out again, at most about once a minute for them.
+    private func translationsChanged() {
+        guard regroupTask == nil else { return }
+        regroupTask = Task {
+            let wait = max(2, storyBuiltAt.addingTimeInterval(60).timeIntervalSinceNow)
+            try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+            regroupTask = nil
+            scheduleStories()
         }
     }
     func toggle(_ source: NewsSource) {
@@ -704,7 +794,7 @@ struct CachedFeed: Codable {
             }
         }
         storyIndex = updatedStoryIndex(storyIndex, with: indexEvents, followed: isFollowedEntry)
-        await TitleTranslator.shared.prune(keeping: Set(feeds.values.flatMap { $0.events.map(\.title) }).union(storyIndex.values.map(\.event.title)))
+        await TitleTranslator.shared.prune(keeping: Set(feeds.values.flatMap { $0.events.map(\.title) }).union(storyIndex.values.map(\.event.title)).union(topicHistory.map(\.event.title)))
         lastCheck = Date()
         rotationDate = Date()
         NSLog("世界动态刷新完成：%ld/%ld 来源成功，%ld 条可显示", healthyCount, enabledSources.count, events.count)
@@ -765,6 +855,7 @@ struct EventRow: View {
     var change: RowChange? = nil
     var topics: [FollowTopic] = []
     var feedback: ((FeedbackKind, FollowTopic?) -> Void)? = nil
+    var translate: ([WorldEvent]) -> Void = { _ in }
     @State private var hovering = false
     @State private var showMembers = false
     private var becameMajor: Bool { if case .becameMajor = change { return true } else { return false } }
@@ -798,13 +889,13 @@ struct EventRow: View {
                     }
                     .buttonStyle(.plain)
                     .help("查看报道这件事的 \(outlets.count) 家媒体")
-                    .popover(isPresented: $showMembers, arrowEdge: .bottom) { StoryMembersView(event: event, members: members) }
+                    .popover(isPresented: $showMembers, arrowEdge: .bottom) { StoryMembersView(event: event, members: members).onAppear { translate(members) } }
                 }
                 if let flashes = event.flashCount {
                     Button { showMembers = true } label: { Text("· 快讯 \(flashes) 条").fontWeight(.medium).foregroundStyle(.secondary) }
                         .buttonStyle(.plain)
                         .help("20 分钟内的 \(flashes) 条快讯并为一行，点按查看全部")
-                        .popover(isPresented: $showMembers, arrowEdge: .bottom) { StoryMembersView(event: event, members: members) }
+                        .popover(isPresented: $showMembers, arrowEdge: .bottom) { StoryMembersView(event: event, members: members).onAppear { translate(members) } }
                 }
                 if let date = event.date {
                     Text((event.timeKind == "发生" ? "发生 " : "") + (eventTimeLabel(event) ?? shortTimeLabel(date))).monospacedDigit().foregroundStyle(.tertiary)
@@ -978,7 +1069,7 @@ struct WorldView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            if !store.translationStatus.hasPrefix("中文自动翻译已开启") { translationNotice }
+            if !store.translationStatus.hasPrefix("中文自动翻译已开启"), !store.translationStatus.hasPrefix("正在") { translationNotice }
             Divider()
             content
         }
@@ -1127,7 +1218,8 @@ struct WorldView: View {
                         }
                         ForEach(section.rows) { event in
                             EventRow(event: event, members: event.storyOutlets == nil && event.flashCount == nil ? [] : store.storyMembers(event), change: store.change(event), topics: store.topics,
-                                     feedback: isFollowScope && !event.disaster ? { store.addFeedback(event, kind: $0, topic: $1) } : nil)
+                                     feedback: isFollowScope && !event.disaster ? { store.addFeedback(event, kind: $0, topic: $1) } : nil,
+                                     translate: { store.translateMembers($0) })
                                 .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .top).combined(with: .opacity), removal: .opacity))
                         }
                     }
@@ -1522,6 +1614,11 @@ struct SettingsView: View {
                 Section("翻译") {
                     LabeledContent("中英翻译") {
                         Text(store.translationStatus).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
+                    }
+                    if store.translationsLeft > 0 {
+                        LabeledContent("还没翻译") {
+                            Text("\(store.translationsLeft) 条" + (store.translationPaused ? " · 低电量或过热，只翻正在显示的" : "")).foregroundStyle(.secondary)
+                        }
                     }
                     Button("准备本机翻译语言") { store.prepareChinese() }
                 }

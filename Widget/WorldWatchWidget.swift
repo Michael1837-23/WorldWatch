@@ -58,10 +58,10 @@ struct WorldWatchProvider: TimelineProvider {
             }
         }
         let previousEvents = previous?.sourceFeeds?.values.flatMap(\.events) ?? previous?.rotationEvents ?? previous?.events ?? []
-        let known = Dictionary(previousEvents.compactMap { event in event.translatedTitle.map { (event.title, $0) } }, uniquingKeysWith: { first, _ in first })
+        let known = Dictionary(previousEvents.compactMap { event in (event.shownTitle ?? event.translatedTitle).map { (event.title, $0) } }, uniquingKeysWith: { first, _ in first })
         results = results.map { result in
             SourceFetchResult(id: result.id, events: result.events?.map { event in
-                var item = event; item.translatedTitle = known[event.title]; return item
+                var item = event; item.shownTitle = known[event.title]; item.translatedTitle = known[event.title]; return item
             })
         }
         var entry = refreshedSnapshot(previous: previous, results: results, enabledIDs: enabledIDs, mode: NewsDisplayMode.selected)
@@ -77,11 +77,11 @@ struct WorldWatchProvider: TimelineProvider {
         pool = pool.map { translated[$0.id] ?? $0 }
         entry.rotationEvents = pool
         entry.events = Array(pool.prefix(4))
-        let byTitle = Dictionary(pool.compactMap { event in event.translatedTitle.map { (event.title, $0) } }, uniquingKeysWith: { first, _ in first })
+        let byTitle = Dictionary(pool.compactMap { event in (event.shownTitle ?? event.translatedTitle).map { (event.title, $0) } }, uniquingKeysWith: { first, _ in first })
         if var feeds = entry.sourceFeeds {
             for id in Array(feeds.keys) {
                 if var feed = feeds[id] {
-                    feed.events = feed.events.map { event in var item = event; item.translatedTitle = byTitle[event.title] ?? event.translatedTitle; return item }
+                    feed.events = feed.events.map { event in var item = event; item.shownTitle = byTitle[event.title] ?? event.shownTitle; item.translatedTitle = event.translatedTitle ?? byTitle[event.title]; return item }
                     feeds[id] = feed
                 }
             }
@@ -375,7 +375,7 @@ struct WorldLiveWidget: Widget {
 
 @main struct WorldWatchWidgets: WidgetBundle {
     init() {
-        NSLog("世界动态组件目录 2.18/45：WorldWatchNews、WorldWatchDashboard、WorldWatchMap、WorldWatchLive")
+        NSLog("世界动态组件目录 2.19/46：WorldWatchNews、WorldWatchDashboard、WorldWatchMap、WorldWatchLive")
     }
     var body: some Widget {
         WorldWatchWidget()

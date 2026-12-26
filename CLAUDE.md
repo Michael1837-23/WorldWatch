@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 命令
 
 ```bash
-zsh test.command                      # 全部回归测试（不联网），输出 22 组 PASS
+zsh test.command                      # 全部回归测试（不联网），输出 23 组 PASS
 zsh build.command                     # Xcode Release 构建 + 严格签名校验，产物 dist/世界动态.app
 zsh test.command --follow --local     # 用本机 ~/Library/Application Support/WorldWatch/story-index.json 重算关注列表与大事
 zsh test.command --follow             # 同上，但先联网抓全部关注搜索和新浪 7×24
@@ -28,7 +28,7 @@ zsh Tools/rule-eval/rule-eval.command score            # 规则评测：用当�
 
 ## 架构
 
-两个 target：App 编译 `Sources/` 全部文件；组件编译 `Sources/` 里除 `Main.swift` 以外的文件加 `Widget/WorldWatchWidget.swift`。所以 `Feed.swift`、`Stories.swift`、`Topics.swift`、`TopNews.swift`、`StarNews.swift` 里的逻辑要保持纯函数、能在组件进程里运行，App 专有的状态都在 `Main.swift` 的 `EventStore`。
+两个 target：App 编译 `Sources/` 全部文件；组件编译 `Sources/` 里除 `Main.swift` 以外的文件加 `Widget/WorldWatchWidget.swift`。所以 `Feed.swift`、`Stories.swift`、`Topics.swift`、`TopNews.swift`、`StarNews.swift`、`TitleCheck.swift` 里的逻辑要保持纯函数、能在组件进程里运行，App 专有的状态都在 `Main.swift` 的 `EventStore`。
 
 数据流：
 
@@ -40,6 +40,8 @@ zsh Tools/rule-eval/rule-eval.command score            # 规则评测：用当�
 6. **要闻**（`TopNews.swift`，2.17）：先应用行内反馈和灵敏度，再由 `topNews` 按重要度排序；「上次看过之后」、漏抓提示和新浪快讯合并也在这里。排序参数都在 `TopNewsRule`，来自回放实测，不要凭感觉改。
    明星类对象（`majorOnly`，2.18）先由 `StarNews.swift` 按标题判断是不是本人的重大事件，再看家数；改这里的词表要重跑 `Tests/StarNewsCheck.swift` 的真实标题。
 7. **共享给组件**：App 把要闻前 40 行写进 App Group 的 `widget-snapshot.json`。组件只读这份摘要，不自己聚类；摘要超过 2 小时就改用关键词匹配。
+
+标题翻译（2.19）：`shownTitle` 给人看，`translatedTitle` 供聚类和规则用，两者不要合并。改译文核对、改写或专名（`TitleCheck.swift`）后，把 `TitleTranslator.engine` 换个名字，旧译文才会重翻。对照表在 `Tests/Fixtures/translation-eval/`。
 
 性能约定（2.16）：
 

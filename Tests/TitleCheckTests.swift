@@ -1,0 +1,91 @@
+import Foundation
+
+// 标题翻译 checks (2.19): numbers, names, stale translations, the queue. Headlines and wrong translations are real ones.
+
+private func require(_ condition: Bool, _ message: String) {
+    if !condition { fflush(stdout); fatalError("FAIL: " + message) }
+}
+
+func titleChecks() {
+    // Numbers in both languages.
+    for (english, chinese) in [
+        ("Japan boosts spending on US troops to record $10.25bn", "日本将对美军的支出提高到创纪录的102.5亿美元"),
+        ("Raging storm leaves more than 250,000 US homes without power", "暴风雨使超过25万户美国家庭停电"),
+        ("Cathie Wood says OpenAI’s run rate hit $70B as AI costs fall", "伍德表示，OpenAI的运行率达到700亿美元"),
+        ("AI safety groups face a hiring crunch even with $687,000 salaries", "人工智能安全团体面临招聘危机，即使工资为68.7万美元"),
+        ("Warning for Anthropic at $2.1 Trillion", "对2.1万亿美元的Anthropic的警告"),
+        ("Two million people flee as three die", "200万人逃离，3人死亡"),
+        ("Highest temperature in Chongqing on December 24?", "12月24日重庆的最高气温？"),
+        ("Pentagon offers battery startup 6K $250M loan", "五角大楼为电池初创公司6K提供2.5亿美元贷款"),
+        ("Musk’s nearly half a billion dollars was a flop", "马斯克近5亿美元的支出失败"),
+        ("Arista stock up 28.8% in December as Nvidia falls", "Arista股价12月上涨28.8%，英伟达下跌"),
+        ("Hundreds of thousands march in Tel Aviv", "数十万人在特拉维夫游行"),
+        ("Russia May Have Lost More Than 700,000 Troops", "俄罗斯可能损失了70多万军队"),
+        ("Ukraine receives over $1.4 bln from World Bank", "乌克兰从世界银行收到超过14亿美元"),
+        ("Father bankrolled since the 1990s", "自20世纪90年代以来资助父亲"),
+        ("SpaceX adds 20 Gigawatts of capacity", "SpaceX增加20千兆瓦的计算能力"),
+        ("Drone warfare in the 21st century", "21世纪的无人机战争"),
+        ("Nvidia could be the best stock in H1 2027", "英伟达可能是2027年上半年最好的股票"),
+        ("Three killed in Gaza", "加沙三人死亡")] {
+        require(titleProblem(english, chinese) == nil, "数字一致的译文应通过：\(chinese)")
+    }
+    for (english, chinese, problem) in [
+        ("Japan boosts spending on US troops to record $10.25bn", "日本将对美军的支出提高到创纪录的1025亿美元", TitleProblem.numbers),
+        ("Bomb kills at least 27 people at funeral ceremony in northwestern Pakistan", "炸弹在巴基斯坦西北部的葬礼上造成至少12人死亡", .numbers),
+        ("Anthropic hits record high above $2T valuation", "Anthropic的估值创下历史新高，超过2亿美元", .numbers),
+        ("Peru mudslide kills dozens", "秘鲁泥石流造成73人死亡", .numbers),
+        ("Cathie Wood Just Bought $9 Million of This AI Stock", "Cathie Wood Just Bought $9 Million of This AI Stock", .notChinese),
+        ("Russia and Ukraine accuse each other of violating the Christmas ceasefire again", "俄乌停火", .short),
+        ("Trump to sign bill on export controls", "特朗普将签署法案\n说明：这是译文", .format)] {
+        require(titleProblem(english, chinese) == problem, "应拦下（\(problem.rawValue)）：\(chinese)")
+    }
+    // An amount off by a power of ten is put right; other differences are not guessed at.
+    require(checkedTitle("Japan boosts five-year spending on US troops to record $10.25bn", "日本将对美军的五年支出提高到创纪录的1025亿美元")
+            == "日本将对美军的五年支出提高到创纪录的102.5亿美元", "差十倍的金额按原文改正")
+    require(checkedTitle("Bomb kills at least 27 people at funeral", "炸弹在葬礼上造成至少12人死亡") == nil, "死伤人数不同不能改，只能不用")
+    require(chineseAmount(1.025e10) == "102.5亿" && chineseAmount(2.1e12) == "2.1万亿" && chineseAmount(687_000) == "68.7万", "中文金额写法")
+    // Wording before translation.
+    require(titleForTranslation("Record $10.25bn for 5.2tn plan, $3m and 9.2M kids") == "Record $10.25 billion for 5.2 trillion plan, $3 million and 9.2 million kids", "金额缩写展开")
+    require(titleForTranslation("Runner wins 100m race in 9.8s") == "Runner wins 100m race in 9.8s", "没有货币符号的小写 m 可能是米，不展开")
+    require(titleForTranslation("A crush at a charity event leaves 19 dead") == "a stampede at a charity event leaves 19 dead", "踩踏")
+    require(plainerTitle("US says Iran’s ‘new tactic’ is “old”") == "US says Iran’s new tactic is old", "去掉引号，保留所有格")
+    require(simplifiedTitle("英超俱乐部的显著变化") == "英超俱乐部的显著变化", "繁转简不改坏简体词")
+    require(simplifiedTitle("拉斯伊薩港口遭空襲") == "拉斯伊萨港口遭空袭", "繁体字转成简体")
+    // Names only where the headline has them.
+    require(withTitleNames("Ethiopia’s Abiy warns Sudan’s paramilitary RSF", "阿比伊警告苏丹的准军事无国界记者组织") == "阿比伊警告苏丹的准军事快速支援部队", "苏丹的 RSF")
+    require(withTitleNames("RSF condemns arrest of reporter in Iran", "无国界记者组织谴责伊朗逮捕记者") == "无国界记者组织谴责伊朗逮捕记者", "真正的无国界记者组织不动")
+    require(withTitleNames("State Street steps up Saudi wealth push", "国家街推动沙特财富") == "道富推动沙特财富", "道富")
+    require(withTitleNames("Did Anglo American bosses hide a report?", "英美老板们是否隐瞒了报告？") == "英美资源集团老板们是否隐瞒了报告？", "英美资源集团")
+    require(withTitleNames("Anglo American relations sour", "英美关系恶化") == "英美关系恶化", "英美关系不是公司")
+    require(withTitleNames("OpenAI’s Altman warns", "OpenAI的Altman警告") == "OpenAI的奥尔特曼警告", "留下的英文人名")
+
+    // A translation belongs to the headline, not to the id.
+    func event(_ id: String, _ title: String, shown: String? = nil, matching: String? = nil, source: String = "aljazeera") -> WorldEvent {
+        var event = WorldEvent(id: id, sourceID: source, title: title, url: URL(string: "https://example.com/\(id)")!, date: nil, timeKind: "", disaster: false, severity: nil)
+        event.shownTitle = shown; event.translatedTitle = matching
+        return event
+    }
+    let gaza = "Israeli strikes kill three in Gaza", right = "以色列袭击加沙造成三人死亡"
+    let known = TitleTranslations(shown: [gaza: right], matching: [gaza: right])
+    let fixed = retranslated(event("a", gaza, matching: "以色列袭击加沙造成两人死亡"), known)
+    require(fixed?.displayTitle == right && fixed?.translatedTitle == right, "过期译文换成当前标题的")
+    let cleared = retranslated(event("b", "Bomb kills at least 27 people", shown: "至少12人死亡", matching: "至少12人死亡"), known)
+    require(cleared?.displayTitle == "Bomb kills at least 27 people" && cleared?.translatedTitle == nil, "没有对应译文就清空，标题不动")
+    require(retranslated(event("c", gaza, shown: right, matching: right), known) == nil, "一致的不改")
+    require(retranslated(event("d", "以军袭击加沙", matching: "以军袭击加沙", source: "topic-mideast-zh"), known) == nil, "中文标题不动")
+    // What is read and what grouping uses are separate.
+    let only = retranslated(event("e", gaza), TitleTranslations(shown: [gaza: right], matching: [:]))
+    require(only?.displayTitle == right && only?.translatedTitle == nil && only?.matchedTitle == gaza, "只供阅读的译文不进聚类")
+    let mixed = retranslated(event("f", gaza, matching: gaza, source: "topic-mideast-zh"), known)
+    require(mixed?.displayTitle == right && mixed?.translatedTitle == gaza, "中文搜索带回的英文标题：显示译文，聚类用的不变")
+    let index = ["a": StoryEntry(event: event("a", gaza, shown: right, matching: right), observedAt: Date())]
+    require(updatedStoryIndex(index, with: [event("a", gaza)])["a"]?.event.displayTitle == right, "同一标题再次抓到时保留译文")
+    require(updatedStoryIndex(index, with: [event("a", "Israeli strikes kill five in Gaza")])["a"]?.event.displayTitle == "Israeli strikes kill five in Gaza", "标题改了就不带旧译文")
+    var filter = NewsFilter(); filter.mode = .personal; filter.blocked = ["加沙"]
+    require(newsFilterBlocks(event("g", gaza, shown: right), filter: filter), "屏蔽词也看显示的译文")
+    require(isEnglishTitle("Opinion: Chip Stocks Are “Way Oversold”") && !isEnglishTitle("SpaceX 星舰第43次试飞成功"), "中文搜索带回的英文标题也要翻")
+    // The queue: groups in order, each headline once, finished and Chinese ones left out.
+    require(translationQueue([["Second story here", "First story here"], ["First story here", "已是中文", "Third story here", "Done story here"]], done: ["Done story here"])
+            == ["Second story here", "First story here", "Third story here"], "排队顺序与去重")
+    print("PASS: 2.19 标题翻译：中英数字核对、差十倍的金额改正、缩写与措辞改写、专名、过期译文改正、排队顺序与去重")
+}
