@@ -12,13 +12,19 @@ CODE = dict(mu="musk", tr="trump", nv="nvidia", sx="spacex", uc="us-china", ua="
 heads = {h["id"]: h for h in verdicts["headlines"]}
 rows = verdicts["rows"]
 labels = {}
+# 标注的意思是「标题点了名」。2.18 起只收重大新闻的对象（明星）点了名也可以不标，删掉的对象（托福）不会再标，都不算漏标。
+STARS = set(verdicts.get("majorOnly", []))
+ASIDE = STARS | (set(CODE.values()) - set(verdicts.get("topics", CODE.values())))
+setaside = 0
 for line in open(sys.argv[2]):
     if line.startswith("#") or not line.strip():
         continue
     i, stratum, weight, topics, kind, size, publisher, title = line.rstrip("\n").split("\t")
     names = [] if topics == "-" else topics.split(",")
-    labels[i] = dict(stratum=stratum, weight=float(weight), must={CODE[t] for t in names if not t.endswith("?")},
-                     may={CODE[t.rstrip("?")] for t in names}, kind=kind, size=int(size), publisher=publisher, title=title)
+    codes = {CODE[t.rstrip("?")] for t in names}
+    setaside += bool(ASIDE & {CODE[t] for t in names if not t.endswith("?")})
+    labels[i] = dict(stratum=stratum, weight=float(weight), must={CODE[t] for t in names if not t.endswith("?")} - ASIDE,
+                     may=codes, kind=kind, size=int(size), publisher=publisher, title=title)
 # 复核过的例外：标题没点名，但行内多家报道点了名，算标对。
 accept = os.path.join(os.path.dirname(sys.argv[2]), "accept.tsv")
 for line in open(accept) if os.path.exists(accept) else []:
@@ -38,6 +44,9 @@ def table(title, header, body):
 # 1. 用户看到的行。行首的标题换了、没有标注的行不计。
 labelled = [(r, labels[r["id"]]) for r in rows if r["id"] in labels]
 print(f"关注行 {len(rows)}，其中有标注 {len(labelled)}")
+if ASIDE:
+    print(f"只收重大新闻或已删除的对象：{'、'.join(sorted(ASIDE))}。标注记的是「标题点了名」，和这个标准不同，"
+          f"所以它们的 {setaside} 条标注不计入「该标的标上了」和漏掉的标题；标上了的行仍查标得对不对。")
 wanted = lambda l: l["kind"] == "n" and l["size"] >= 2
 def quality(group):
     n = len(group)

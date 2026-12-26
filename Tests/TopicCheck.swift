@@ -68,17 +68,17 @@ func topicChecks() throws {
     let v213 = FollowTopic.adding(["openai", "apple"], to: saved)
     var batched = v213
     for batch in newPresetBatches { batched = FollowTopic.adding(batch.ids, to: batched) }
-    require(batched.map(\.id) == v213.map(\.id) + ["mideast", "anthropic", "tesla", "tsmc", "shenzhen", "chongqing", "nike", "adidas", "gem", "jaychou", "chenze", "toefl", "saudi", "europe"]
+    require(batched.map(\.id) == v213.map(\.id) + ["mideast", "anthropic", "tesla", "tsmc", "shenzhen", "chongqing", "nike", "adidas", "gem", "jaychou", "chenze", "saudi", "europe"]
             && batched.count == FollowTopic.presets.count && FollowTopic.presets.count <= FollowTopic.limit, "2.13 的清单补上 2.14、2.15 的对象")
     // 2.15 presets.
     require(ids("深圳APEC峰会下周举行") .contains("shenzhen") && ids("Chongqing opens new rail link") == ["chongqing"], "深圳与重庆")
     require(ids("耐克第三季度营收下滑") == ["nike"] && ids("Adidas raises full-year outlook") == ["adidas"], "耐克与阿迪达斯")
     require(ids("鄧紫棋宣布世界巡演新站") == ["gem"] && ids("周董新专辑定档") == ["jaychou"] && ids("Jay Chou announces concert") == ["jaychou"], "邓紫棋与周杰伦")
-    require(ids("陈泽直播间人气创新高") == ["chenze"], "陈泽")
+    require(ids("陈泽直播间人气创新高") == ["chenze"] && ids("主播陈泽现身活动") == ["chenze"], "陈泽带主播语境")
+    require(["陈泽民教授谈直播教学", "陈泽彬获粉丝支持", "陈泽当选学生会主席"].allSatisfy { ids($0).isEmpty } && ids("周董事长出席签约仪式").contains("jaychou"), "同名的人不算；「周董事长」靠重大规则挡住")
     require(isSoftNews(item("sn1", "Nike Air Force 1 Low Atomic Violet Releases November 20", now: now)) && isSoftNews(item("sn2", "adidas Samba gets a new colorway", now: now))
             && !isSoftNews(item("sn3", "Nike cuts 2,000 jobs as sales slump", now: now)) && outletTier(publisher: "Sneaker News", sourceID: "topic-nike-en") == .low, "球鞋发售稿与博客")
-    require(ids("托福考试将推出新版题型") == ["toefl"] && ids("ETS：托福成绩有效期调整") == ["toefl"] && ids("TOEFL scores now accepted by more universities") == ["toefl"], "托福")
-    require(!ids("托您的福，项目顺利完工").contains("toefl") && !ids("托福大家，比赛赢了").contains("toefl"), "「托您的福」不算托福")
+    require(ids("托福考试将推出新版题型").isEmpty && !topics.contains { $0.id == "toefl" }, "2.18 去掉托福")
     require(ids("沙特与阿联酋同时致电特朗普").contains("saudi") && ids("Saudi Arabia raises oil output") .contains("saudi"), "沙特")
     // 2.15.1: football does not count for 沙特.
     for (title, publisher) in [("沙特3-2韩国，萨哈菲、卡努破门", "懂球帝"), ("沙特媒体人：C罗考虑在利雅得办告别赛", "新浪网"), ("Saudi Pro League side Al-Hilal sign striker", "Reuters"),

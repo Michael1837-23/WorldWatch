@@ -54,7 +54,7 @@ struct CachedFeed: Codable {
     private var historySaved = Date.distantPast
     private let topicHistoryURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("WorldWatch/topic-history.json")
     func topicRows(_ id: String) -> [WorldEvent] {
-        let rows = topicTimeline(id, live: follow.rows, history: topicHistory)
+        let rows = topicTimeline(id, live: follow.rows, history: visibleHistory(topicHistory.filter { $0.topics.contains(id) }, matcher: topicMatcher))
         guard !feedback.isEmpty else { return rows }
         // Live rows already have the corrections; saved history is matched by its headline.
         return rows.compactMap { $0.historyOutlets == nil ? $0 : applyFeedback([$0], feedback).first }.filter { $0.followTopics?.contains(id) == true }
@@ -122,7 +122,7 @@ struct CachedFeed: Codable {
         }
         changes = changed
         latestRows = follow.rows.filter { sensitivityAllows($0, sensitivity) }
-        topRows = topNews(latestRows, quiet: quietTopics(topics, history: topicHistory, now: now), now: now)
+        topRows = topNews(latestRows, quiet: quietTopics(topics, history: visibleHistory(topicHistory, matcher: topicMatcher), now: now), now: now)
         // While the user reads, a row stays in its section and in its place; new rows are put in between.
         let steady = !reorder && look.isOpen(inUse: appInUse, now: now)
         reorder = false
@@ -173,7 +173,7 @@ struct CachedFeed: Codable {
     /// Index entries from the topic searches and 新浪, and any headline mentioning a followed topic, have their own allowance.
     private func isFollowedEntry(_ event: WorldEvent) -> Bool { event.sourceID.hasPrefix("topic-") || event.sourceID == NewsSource.sina.id || followedIDs.contains(event.id) }
     private func noteFollowed(_ events: [WorldEvent]) {
-        for event in events where !event.disaster && !topicMatcher.topicIDs(event).isEmpty { followedIDs.insert(event.id) }
+        for event in events where !event.disaster && topicMatcher.matches(event).isFollowed { followedIDs.insert(event.id) }
     }
     /// Every report of the row's event: its own story, and for a joined row the stories folded into it.
     func storyMembers(_ event: WorldEvent) -> [WorldEvent] {
@@ -277,6 +277,12 @@ struct CachedFeed: Codable {
             list = withPresetExcludes(list)
             UserDefaults.standard.set(true, forKey: "presetExcludesV216")
         }
+        // 2.18: the stars keep only major news and 托福 goes. The list as it was stays in this app's own settings.
+        if !UserDefaults.standard.bool(forKey: "topicsV218") {
+            if let old = WorldPreferences.shared.data(forKey: "followTopics") { UserDefaults.standard.set(old, forKey: "followTopicsBeforeV218") }
+            list = withMajorOnlyStars(list)
+            UserDefaults.standard.set(true, forKey: "topicsV218")
+        }
         if list != saved { FollowTopic.selected = list }
         topics = list
         topicMatcher = TopicMatcher(list)
@@ -358,8 +364,8 @@ struct CachedFeed: Codable {
     private func acceptExtra(_ id: String, _ items: [WorldEvent]) -> [WorldEvent] {
         guard id == NewsSource.sina.id else { return items }
         return items.filter { item in
-            let ids = topicMatcher.topicIDs(item)
-            return !ids.isEmpty && (!isMarketTick(item) || topics.contains { ids.contains($0.id) && $0.showTicks })
+            let matches = topicMatcher.matches(item), ids = matches.ids
+            return matches.isFollowed && (!isMarketTick(item) || topics.contains { ids.contains($0.id) && $0.showTicks })
         }
     }
     /// Re-clusters the 72-hour index off the main thread. While the app is not in use the next recompute waits until
@@ -941,8 +947,9 @@ struct WorldView: View {
     static let scopes = ["热点", "综合", "最新", "国内", "国际", "政治", "财经", "科技", "文娱", "体育", "灾害"]
     var scopeTitle: String {
         guard store.filter.hasPrefix("topic:") else { return store.filter }
-        return store.topics.first { "topic:" + $0.id == store.filter }?.name ?? "关注"
+        return scopeTopic?.name ?? "关注"
     }
+    var scopeTopic: FollowTopic? { store.topics.first { "topic:" + $0.id == store.filter } }
     var isFollowScope: Bool { Self.followScopes.contains(store.filter) || store.filter.hasPrefix("topic:") }
     var rows: [WorldEvent] {
         if store.filter == "关注" { return store.showLatest ? store.latestRows : store.changedRows + store.earlierRows }
@@ -1070,6 +1077,8 @@ struct WorldView: View {
                 CameraGrid(cities: store.selectedCities, frames: store.cameraManifests.mapValues(\.frames), index: Int(context.date.timeIntervalSince1970 / 60))
                     .padding(12)
             }
+        } else if rows.isEmpty, store.stories != nil, let topic = scopeTopic, topic.majorOnly {
+            NoMajorNewsView(name: topic.name) { store.showSources = true }
         } else if rows.isEmpty && isFollowScope {
             ContentUnavailableView {
                 Label(store.stories == nil ? "正在整理关注对象的报道" : store.filter == "大事" ? "过去 24 小时没有达到门槛的大事" : "暂无关注对象的报道", systemImage: "scope")
@@ -1107,9 +1116,7 @@ struct WorldView: View {
             }
             if store.filter.hasPrefix("topic:") {
                 let live = shown.filter { $0.historyOutlets == nil }.count
-                Text("\(scopeTitle)：3 天内 \(live) 件" + (shown.count > live ? "，更早 \(shown.count - live) 件（保留两周）" : "") + "，按首报时间倒序")
-                    .font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20).padding(.top, 8)
+                TopicSummary(name: scopeTitle, live: live, older: shown.count - live, majorOnly: scopeTopic?.majorOnly == true)
             }
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 2) {
@@ -1298,6 +1305,35 @@ struct NewsFilterSection: View {
     }
 }
 
+/// The line above a topic page.
+struct TopicSummary: View {
+    let name: String
+    let live: Int
+    let older: Int
+    let majorOnly: Bool
+    var body: some View {
+        Text(name + (majorOnly ? "（只收重大新闻）" : "") + "：3 天内 \(live) 件" + (older > 0 ? "，更早 \(older) 件" + (majorOnly ? "" : "（保留两周）") : "") + (majorOnly ? "" : "，按首报时间倒序"))
+            .font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20).padding(.top, 8)
+    }
+}
+
+/// An empty page of a star that keeps only major news: that is the usual state, not a fault.
+struct NoMajorNewsView: View {
+    let name: String
+    let adjust: () -> Void
+    var body: some View {
+        ContentUnavailableView {
+            Label("近两周没有\(name)的重大新闻", systemImage: "scope")
+        } description: {
+            Text("代言、行程、晒照这类小事不收，可在设置里改。")
+        } actions: {
+            Button("调整关注对象", action: adjust)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
 /// 关注对象 settings: each topic's name and aliases, the big-event gate and the extra sources.
 struct FollowTopicsSection: View {
     @ObservedObject var store: EventStore
@@ -1407,7 +1443,10 @@ struct TopicEditor: View {
                     ForEach(TopicSensitivity.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                Text(topic.sensitivity.detail + "。对象页始终显示全部。").font(.system(size: 11)).foregroundStyle(.secondary)
+                Text(topic.sensitivity.detail + (topic.majorOnly ? "。对象页显示全部重大新闻。" : "。对象页始终显示全部。")).font(.system(size: 11)).foregroundStyle(.secondary)
+                Toggle("只收重大新闻", isOn: Binding(get: { topic.majorOnly }, set: { on in var updated = topic; updated.majorOnly = on; save(updated) }))
+                Text("只收本人的生死伤病、结婚离婚、官司处罚、退出复出、新专辑、世界巡演、演出取消或事故；代言、行程、晒照、综艺不收，传闻等有回应才收。按标题判断，可能有误。适合明星和主播。")
+                    .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 Toggle("显示股价与指数涨跌", isOn: Binding(get: { topic.showTicks }, set: { on in var updated = topic; updated.showTicks = on; save(updated) }))
                 Toggle("不看足球报道", isOn: Binding(get: { topic.hideFootball }, set: { on in var updated = topic; updated.hideFootball = on; save(updated) }))
                 HStack {
@@ -1420,6 +1459,7 @@ struct TopicEditor: View {
         } label: {
             HStack {
                 Text(topic.name)
+                if topic.majorOnly { Text("只收重大").font(.system(size: 11)).foregroundStyle(Color.accentColor) }
                 if topic.sensitivity != .auto { Text(topic.sensitivity.title).font(.system(size: 11)).foregroundStyle(Color.accentColor) }
                 Spacer()
                 Text("3 天内 \(count) 件").font(.system(size: 11)).foregroundStyle(.secondary).monospacedDigit()

@@ -8,7 +8,7 @@ set -eu
 cd "${0:A:h}/../.."
 work=.build/rule-eval fixture=Tests/Fixtures/rule-eval
 mkdir -p .build/module-cache $work
-sources=(Sources/{Feed,Stories,Topics,TopNews,WorldMapData,WorldMap,MapLayers,CameraSources,CameraSnapshots}.swift Tools/rule-eval/main.swift)
+sources=(Sources/{Feed,Stories,Topics,TopNews,StarNews,WorldMapData,WorldMap,MapLayers,CameraSources,CameraSnapshots}.swift Tools/rule-eval/main.swift)
 # 源码没变就不重新编译。
 if [[ ! -x $work/rule-eval || -n $(find $sources -newer $work/rule-eval) ]]; then
   swiftc -O -swift-version 5 -parse-as-library -module-cache-path "$PWD/.build/module-cache" $sources -o $work/rule-eval

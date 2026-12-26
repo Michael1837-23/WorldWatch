@@ -80,7 +80,7 @@ func dump(snapshot: String, out: String) throws {
                 "nonEvent": isNonEventHeadline(e), "soft": isSoftNews(e), "human": f.humanInterest, "tier": f.tier.rawValue,
                 "story": story?.id ?? "", "outlets": story?.outlets.count ?? 1, "row": rowOf[e.id] ?? -1]
     }
-    try JSONSerialization.data(withJSONObject: ["now": s.now.timeIntervalSince1970, "rows": rows, "headlines": headlines], options: [.sortedKeys]).write(to: URL(fileURLWithPath: out))
+    try JSONSerialization.data(withJSONObject: ["now": s.now.timeIntervalSince1970, "topics": topics.map(\.id), "majorOnly": topics.filter(\.majorOnly).map(\.id), "rows": rows, "headlines": headlines], options: [.sortedKeys]).write(to: URL(fileURLWithPath: out))
     print("标题 \(headlines.count)，事件 \(result.stories.count)，关注行 \(rows.count)（大事 \(top.filter { $0.major == true }.count)）")
 }
 

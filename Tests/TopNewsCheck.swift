@@ -26,7 +26,7 @@ func topNewsChecks() throws {
 
     // Quiet topics: under six events a day over the days the history covers.
     let quiet = quietTopics(FollowTopic.presets, history: past("trump", 9, 60) + past("gem", 3, 2), now: now)
-    require(quiet["trump"] == nil && quiet["gem"] == 1 && quiet["toefl"] == 0, "安静对象按每天件数算，没有历史的也算安静")
+    require(quiet["trump"] == nil && quiet["gem"] == 1 && quiet["chenze"] == 0, "安静对象按每天件数算，没有历史的也算安静")
 
     // Ranking.
     func order(_ rows: [WorldEvent], _ quiet: [String: Double] = [:]) -> [String] { topNews(rows, quiet: quiet, now: now).map(\.id) }
