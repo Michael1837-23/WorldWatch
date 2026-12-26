@@ -2,6 +2,10 @@
 
 版本号为 `CFBundleShortVersionString`（构建号）。每个版本的测试、安装与系统日志证据见 `docs/acceptance/`；交给 Codex 实现的任务说明见 `docs/codex-tasks/`；新功能动手前的算法评测见 `docs/evaluation/`。
 
+## 2.20.1 build 52
+
+- 修正模型翻译的顺序：等列表算好再开始，每翻 40 条按最新列表重排，正在看的先翻。
+
 ## 2.20 build 51
 
 - **可以用本机 AI 模型翻译标题**：这台 Mac 上装有 Ollama 和腾讯的 Hy-MT2-7B 时，先显示苹果译文，再换成模型译文。抽样里意思错或漏信息的大约少一半。没有 Ollama 或模型时照旧用苹果翻译。

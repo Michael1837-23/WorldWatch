@@ -613,11 +613,13 @@ struct CachedFeed: Codable {
         let client = LocalModelClient.shared, urgent = modelUrgent
         modelUrgent = []
         guard modelEnabled, Date() > modelWaitsUntil, let model = await prepareModel() else { return }
+        // Right after launch the rows are not worked out yet, and the round would go to headlines nobody sees.
+        guard !topRows.isEmpty || !urgent.isEmpty else { return }
         let shown = shownTitles(), rest = backgroundTitles()
         let done = await TitleTranslator.shared.finishedByModel(urgent + shown + rest).union(modelTroubled)
         var queue = modelRound(urgent: urgent, shown: shown, rest: rest, done: done, background: !onBattery, saving: translationPaused, sinceLast: Date().timeIntervalSince(modelRan))
         guard !queue.isEmpty else { modelStatus = "在用 · \(model)"; return }
-        let visible = Set(urgent + shown)
+        var visible = Set(urgent + shown)
         guard let before = try? await client.running() else { modelStatus = ModelPause.stopped.rawValue; return }
         guard before.allSatisfy({ $0 == model.lowercased() }) else { modelStatus = ModelPause.busy.rawValue; return }
         guard !LocalModelClient.memoryTight(loaded: !before.isEmpty) else { modelStatus = ModelPause.memory.rawValue; return }
@@ -651,6 +653,12 @@ struct CachedFeed: Codable {
                 break
             }
             if answers.count >= (urgent.isEmpty ? 10 : 4) { await show() }
+            if count % 40 == 0, count < 200 {      // the lists have moved on: put what is on screen now first
+                let shown = shownTitles(), rest = backgroundTitles()
+                await show()
+                visible.formUnion(shown)
+                queue = Array(modelRound(urgent: [], shown: shown, rest: rest, done: await TitleTranslator.shared.finishedByModel(shown + rest).union(modelTroubled), background: !onBattery, saving: translationPaused, sinceLast: .infinity).prefix(200 - count))
+            }
             // The user's own model goes first.
             if count % 10 == 0, let now = try? await client.running(), now.contains(where: { $0 != model.lowercased() }) { pause = .busy; break }
         }
