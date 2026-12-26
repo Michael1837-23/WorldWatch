@@ -305,10 +305,16 @@ func topicChecks() throws {
     // 2.17.2: reviews of films, series and books, real headlines; reviews that are news stay.
     for title in ["‘Artificial’ Review: Real Drama With Sam Altman and OpenAI”", "“人工”评论：Sam Altman和OpenAI的真实戏剧”", "‘Artificial’ Review: To Serve Man",
                   "Movie Review: ‘Artificial’ is a tragicomic portrait of progress, betrayal and the birth of OpenAI", "Review: \"Artificial\" is a stark warning about the rise and risk of AI",
-                  "King review – Shah Rukh Khan as funny-charming as ever in glorious festive-season dadsploitation", "Wintering by Katherine May audiobook review – finding joy in the season",
                   "《国王》评论：宝莱坞皇帝Shah Rukh Khan在A.I.动作中没有衣服"] {
         require(isWorkReview(item("wr-" + title, title, now: now)) && isSoftNews(item("wr-" + title, title, now: now)), "作品评论：\(title)")
     }
+    // 2.18: "Title review – …" counts only in the Guardian; elsewhere the same words are news.
+    for title in ["King review – Shah Rukh Khan as funny-charming as ever in glorious festive-season dadsploitation", "Wintering by Katherine May audiobook review – finding joy in the season"] {
+        require(isWorkReview(item("wg", title, publisher: "The Guardian", now: now)) && isWorkReview(item("wg", title, source: "guardian-culture", now: now)), "《卫报》的作品评论：\(title)")
+        require(!isWorkReview(item("wg", title, publisher: "Reuters", now: now)), "这种写法只认《卫报》")
+    }
+    require(!isWorkReview(item("wm", "Merger review – regulators clear TSMC deal", publisher: "Reuters", now: now))
+            && !isWorkReview(item("wm", "Defence review – ministers to raise spending", publisher: "The Guardian", now: now)), "合并审查、国防评估是新闻")
     for title in ["Supreme Court to review Trump's asylum ban", "President Trump says he will review Cuba military action within weeks, NBC News reports", "Trump Overrides Farm Bill to Expedite Glyphosate Review",
                   "India's Nasscom urges Trump's offshoring review to include broader benefits of global tech operations", "Saudi Crown Prince, FIFA President Review Sports Cooperation",
                   "Nvidia policy review: White House weighs chip exports", "Trump orders tariff review – what it means for China", "Defence review – ministers to raise spending", "特朗普就“政权更迭”评论：将观察古巴局势"] {

@@ -416,12 +416,18 @@ private let twoSentencePattern = try! NSRegularExpression(pattern: #"[a-z]{2,}[.
 // Roundups and newsletters ("A; B; C"), seminars and "交出答卷" style pieces.
 private let chineseRoundupPattern = try! NSRegularExpression(pattern: #"梳理|盘点|回顾|复盘|一文|细数|全解析|时间线|研讨会|交流会|恳谈会|答卷|[;；][^;；]+[;；]"#)
 
-/// Reviews of films, series, books and shows (2.17.2): a quoted title or "Movie review" before the colon, or the
-/// "Title review – …" of British papers. "policy review:", "defence review –" and "to review" are news.
-private let workReviewPattern = try! NSRegularExpression(pattern: #"^[‘“'"][^’”"]{1,80}[’”'"] review\s*[:–—]|^(?:movie|film|tv|television|book|audiobook|theat(?:er|re)|album|concert) review\s*[:–—]|^review:\s*[‘“'"]|(?<!\b(?:policy|defen[cs]e|security|strategic|spending|budget|tariff|trade|export|court|judicial|legal|safety|case|performance|annual|year|week|month|quarter|peer|government|independent|internal|external|official|public|urgent|major|new|full|under|for|in|of|to|a|an|the|its|his|her|their|after|pending|national|nuclear|immigration|visa|asylum|police|bbc|nhs|ofcom|cma|eu|us|uk|un)) review [–—] |^(?:电影评论|影评|剧评|书评|乐评)\s*[:：|｜]|^[“《][^”》]{1,40}[”》]\s*(?:的)?(?:影评|剧评|评论)\s*(?:[:：]|——)"#, options: .caseInsensitive)
+/// Reviews of films, series, books and shows (2.17.2): a quoted title or "Movie review" before the colon.
+/// "policy review:" and "to review" are news.
+private let workReviewPattern = try! NSRegularExpression(pattern: #"^[‘“'"][^’”"]{1,80}[’”'"] review\s*[:–—]|^(?:movie|film|tv|television|book|audiobook|theat(?:er|re)|album|concert) review\s*[:–—]|^review:\s*[‘“'"]|^(?:电影评论|影评|剧评|书评|乐评)\s*[:：|｜]|^[“《][^”》]{1,40}[”》]\s*(?:的)?(?:影评|剧评|评论)\s*(?:[:：]|——)"#, options: .caseInsensitive)
+
+/// "Title review – …" is the Guardian's house style, and counts only there (2.18): elsewhere the same words are news
+/// ("Merger review – regulators clear …"). The Guardian's own policy and defence reviews are left out by name.
+private let guardianReviewPattern = try! NSRegularExpression(pattern: #"(?<!\b(?:policy|defen[cs]e|security|strategic|spending|budget|tariff|trade|export|court|judicial|legal|safety|case|performance|annual|year|week|month|quarter|peer|government|independent|internal|external|official|public|urgent|major|new|full|under|for|in|of|to|a|an|the|its|his|her|their|after|pending|national|nuclear|immigration|visa|asylum|police|bbc|nhs|ofcom|cma|eu|us|uk|un)) review [–—] "#, options: .caseInsensitive)
 
 func isWorkReview(_ event: WorldEvent) -> Bool {
-    [event.title, event.translatedTitle].compactMap { $0 }.contains { workReviewPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }
+    if event.sourceID.hasPrefix("guardian") || ["guardian", "卫报"].contains(where: (event.publisher ?? "").lowercased().contains),
+       guardianReviewPattern.firstMatch(in: event.title, range: NSRange(event.title.startIndex..., in: event.title)) != nil { return true }
+    return [event.title, event.translatedTitle].compactMap { $0 }.contains { workReviewPattern.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }
 }
 
 // 2.17.3: word lists from the rule evaluation (docs/evaluation/规则评测.md), narrowed on two weeks of history. Left out:
