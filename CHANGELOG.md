@@ -2,6 +2,10 @@
 
 版本号为 `CFBundleShortVersionString`（构建号）。每个版本的测试、安装与系统日志证据见 `docs/acceptance/`；交给 Codex 实现的任务说明见 `docs/codex-tasks/`；新功能动手前的算法评测见 `docs/evaluation/`。
 
+## 2.19.1 build 47
+
+- 修正关注对象的专名：Anthropic 不再译成「人类」（242 条里有 60 条），Claude、星舰、AI 智能体、火箭回收也按通行说法显示。
+
 ## 2.19 build 46
 
 - **英文标题全部翻译**：以前每轮只翻 24 条，列表靠后的行和事件页的「外媒」一栏大多是英文。现在翻到没有为止，点开的事件页优先。

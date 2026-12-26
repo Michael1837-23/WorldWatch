@@ -42,7 +42,7 @@ struct SavedTranslation: Codable, Sendable {
 actor TitleTranslator {
     static let shared = TitleTranslator()
     /// Name of the translator and of the wording rules around it; change it to have every headline translated again.
-    static let engine = "apple-local-2.19", onlineEngine = "online-2.19"
+    static let engine = "apple-local-2.19.1", onlineEngine = "online-2.19"
     private var saved: [String: SavedTranslation] = [:]
     /// Translations from before 2.19: shown until the new ones arrive, and still used for grouping. The file is read, never written.
     private var earlier: [String: String] = [:]

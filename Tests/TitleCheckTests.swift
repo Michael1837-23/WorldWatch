@@ -57,6 +57,19 @@ func titleChecks() {
     require(withTitleNames("State Street steps up Saudi wealth push", "国家街推动沙特财富") == "道富推动沙特财富", "道富")
     require(withTitleNames("Did Anglo American bosses hide a report?", "英美老板们是否隐瞒了报告？") == "英美资源集团老板们是否隐瞒了报告？", "英美资源集团")
     require(withTitleNames("Anglo American relations sour", "英美关系恶化") == "英美关系恶化", "英美关系不是公司")
+    for (english, raw, right) in [
+        ("Anthropic share price hits all-time high", "人类股价创下历史新高", "Anthropic股价创下历史新高"),
+        ("Anthropic CEO says AI will exceed human skill", "Anthropic首席执行官表示，人工智能将超越人类技能", "Anthropic首席执行官表示，人工智能将超越人类技能"),
+        ("Anthropic to block Claude from being used to pretrain", "人类阻止克劳德用于预训练", "Anthropic阻止Claude用于预训练"),
+        ("Jean-Claude Trichet warns on rates", "让-克劳德·特里谢就利率发出警告", "让-克劳德·特里谢就利率发出警告"),
+        ("SpaceX recovers both Starship stages in historic first", "SpaceX首次恢复了星际飞船的两个阶段", "SpaceX首次回收了星舰的两个阶段"),
+        ("Economy shows signs of recovery", "经济出现恢复迹象", "经济出现恢复迹象"),
+        ("OpenAI releases report on rogue AI agents", "OpenAI发布了关于流氓人工智能代理的报告", "OpenAI发布了关于流氓AI智能体的报告"),
+        ("Details from 17 OpenAI agents getting married", "17名OpenAI特工结婚的细节", "17名OpenAI智能体结婚的细节"),
+        ("Anthropic AI agents can lie", "人类人工智能代理可以撒谎", "Anthropic AI智能体可以撒谎"),
+        ("Federal agents arrest dozens", "联邦特工逮捕数十人", "联邦特工逮捕数十人")] {
+        require(withTitleNames(english, raw) == right, "公司和产品的专名：\(withTitleNames(english, raw))")
+    }
     require(withTitleNames("OpenAI’s Altman warns", "OpenAI的Altman警告") == "OpenAI的奥尔特曼警告", "留下的英文人名")
 
     // A translation belongs to the headline, not to the id.

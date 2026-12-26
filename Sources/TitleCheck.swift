@@ -12,7 +12,7 @@ private extension String {
 /// Money and count abbreviations the translator misreads ("$10.25bn" came back ten times too large).
 private let amountAbbreviations: [(NSRegularExpression, String)] = [
     (titleRegex(#"(\d)\s?(?:bn|bln|bil|b)\b"#), "$1 billion"),
-    (titleRegex(#"(\d)\s?(?:tn|trn)\b"#), "$1 trillion"),
+    (titleRegex(#"(\d)\s?(?:tn|trn|trln)\b"#), "$1 trillion"),
     (titleRegex(#"([$£€¥]\s?\d[\d,.]*)\s?t\b"#), "$1 trillion"),
     (titleRegex(#"([$£€¥]\s?\d[\d,.]*)\s?(?:mn|m)\b"#), "$1 million"),
     (titleRegex(#"(\d)\s?(?:mn|mln)\b"#), "$1 million"),
@@ -81,11 +81,11 @@ private let englishNumberWords: [String: Double] = {
     words["sept"] = 9
     return words
 }()
-private let englishScales: [String: Double] = ["hundred": 100, "thousand": 1000, "million": 1e6, "billion": 1e9, "trillion": 1e12, "k": 1000, "m": 1e6, "mn": 1e6, "mln": 1e6, "bn": 1e9, "bln": 1e9, "bil": 1e9, "b": 1e9, "t": 1e12, "tn": 1e12, "trn": 1e12, "lakh": 1e5, "crore": 1e7]
-private let englishToken = titleRegex(#"(\d[\d,]*(?:\.\d+)?|(?<![a-z])[a-z]+)(?:[\s-]?(hundred|thousand|million|billion|trillion|lakh|crore|bln|bil|bn|tn|trn|mln|mn|[bmkt])(?:th)?(?![a-z]))?"#)
+private let englishScales: [String: Double] = ["hundred": 100, "thousand": 1000, "million": 1e6, "billion": 1e9, "trillion": 1e12, "k": 1000, "m": 1e6, "mn": 1e6, "mln": 1e6, "bn": 1e9, "bln": 1e9, "bil": 1e9, "b": 1e9, "t": 1e12, "tn": 1e12, "trn": 1e12, "trln": 1e12, "lakh": 1e5, "crore": 1e7]
+private let englishToken = titleRegex(#"(\d[\d,]*(?:\.\d+)?|(?<![a-z])[a-z]+)(?:[\s-]?(hundred|thousand|million|billion|trillion|lakh|crore|bln|bil|bn|tn|trln|trn|mln|mn|[bmkt])(?:th)?(?![a-z]))?"#)
 
 func englishTitleNumbers(_ headline: String) -> [TitleNumber] {
-    let title = headline.replacingOccurrences(of: #"covid-19|\bh[12] (?=20\d\d)"#, with: "", options: [.regularExpression, .caseInsensitive]).replacingOccurrences(of: #"\bhalf an? (?=(?:m|b|tr)illion)"#, with: "0.5 ", options: [.regularExpression, .caseInsensitive])
+    let title = headline.replacingOccurrences(of: #"covid-19|\b24/7\b|\bh[12] (?=20\d\d)"#, with: "", options: [.regularExpression, .caseInsensitive]).replacingOccurrences(of: #"\bhalf an? (?=(?:m|b|tr)illion)"#, with: "0.5 ", options: [.regularExpression, .caseInsensitive])
     return englishToken.matches(in: title, range: title.whole).flatMap { match -> [TitleNumber] in
         guard let range = Range(match.range(at: 1), in: title) else { return [] }
         let token = title[range].lowercased(), scale = Range(match.range(at: 2), in: title).flatMap { englishScales[title[$0].lowercased()] }
@@ -185,8 +185,8 @@ private let titleNames: [(source: NSRegularExpression, wrong: NSRegularExpressio
     (#"\bN(?:vidia|VIDIA)\b"#, "(?<![A-Za-z])N(?:vidia|VIDIA)(?![A-Za-z])", "英伟达"),
     (#"\bElon Musk\b"#, "(?<![A-Za-z])Elon Musk(?![A-Za-z])", "埃隆·马斯克"),
     (#"\bMusk\b"#, "(?<![A-Za-z])Musk(?![A-Za-z])", "马斯克"),
-    (#"\bSam Altman\b"#, "(?<![A-Za-z])Sam Altman(?![A-Za-z])", "萨姆·奥尔特曼"),
-    (#"\bAltman\b"#, "(?<![A-Za-z])Altman(?![A-Za-z])", "奥尔特曼"),
+    (#"\bSam Altman\b"#, "(?<![A-Za-z])Sam Altman(?![A-Za-z])|[山萨]姆[·・ ]?(?:阿尔特曼|奥特曼)", "萨姆·奥尔特曼"),
+    (#"\bAltman\b"#, "(?<![A-Za-z])Altman(?![A-Za-z])|阿尔特曼", "奥尔特曼"),
     (#"\bStarlink\b"#, "(?<![A-Za-z])Starlink(?![A-Za-z])", "星链"),
     (#"\bEisenkot\b"#, "(?<![A-Za-z])Eisenkot(?![A-Za-z])", "艾森科特"),
     (#"\bHasina\b"#, "(?<![A-Za-z])Hasina(?![A-Za-z])", "哈西娜"),
@@ -200,6 +200,13 @@ private let titleNames: [(source: NSRegularExpression, wrong: NSRegularExpressio
     (#"\bNetflix\b"#, "(?<![A-Za-z])Netflix(?![A-Za-z])", "奈飞"),
     (#"\bAl[ -]Nassr\b"#, "(?<![A-Za-z])Al[ -]Nassr(?![A-Za-z])", "利雅得胜利"),
     (#"\bAl[ -]Hilal\b"#, "(?<![A-Za-z])Al[ -]Hilal(?![A-Za-z])", "利雅得新月"),
+    // The followed companies' own words, taken for common ones: "Anthropic" came back as 人类 in 60 of 242 headlines.
+    (#"^(?!.*(?i:human|people|mankind|person)).*\bAnthropic\b"#, "人类学|人类|人择|人为", "Anthropic"),
+    (#"^(?=.*\bClaude\b)(?=.*(?:\bAnthropic\b|\bAI\b|\bA\.I\.|\bClaude (?:\d|Opus|Sonnet|Haiku|Code)))"#, "克劳德", "Claude"),
+    (#"\bStarship\b(?! Entertainment)"#, "星际飞船|(?<![A-Za-z])Starship(?![A-Za-z])", "星舰"),
+    (#"(?=.*\b(?:SpaceX|Starship|Falcon 9|[Bb]oosters?)\b)(?=.*\b[Rr]ecover(?:y|s|ed|ing)?\b)"#, "恢复", "回收"),
+    (#"(?:\bAI|\bA\.I\.|\bOpenAI)(?:['’]s)?(?: [a-z]+)? [Aa]gents?\b"#, "(?:人工智能|AI|A\\.I\\. ?)(?:特工|代理人?)", "AI智能体"),
+    (#"(?:\bAI|\bA\.I\.|\bOpenAI)(?:['’]s)?(?: [a-z]+)? [Aa]gents?\b"#, "特工|代理人?(?!商|权)", "智能体"),
 ].map { (try! NSRegularExpression(pattern: $0.0), try! NSRegularExpression(pattern: $0.1), $0.2) }
 
 func withTitleNames(_ original: String, _ translated: String) -> String {
@@ -207,7 +214,7 @@ func withTitleNames(_ original: String, _ translated: String) -> String {
     for entry in titleNames where original.has(entry.source) {
         text = entry.wrong.stringByReplacingMatches(in: text, range: text.whole, withTemplate: entry.right)
     }
-    return text
+    return text.replacingOccurrences(of: #"(OpenAI|Anthropic)(?=AI|Claude|[A-Z]{3})"#, with: "$1 ", options: .regularExpression)
 }
 
 /// The translation to show for a headline: names and amounts put right, then checked. nil when it must not be shown.
