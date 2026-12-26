@@ -233,7 +233,8 @@ func plainerTitle(_ title: String) -> String {
 private let englishWord = titleRegex(#"[a-z]{4}"#), hanCharacter = titleRegex(#"\p{Han}"#)
 
 /// A headline is translated when it is written in English, whatever feed brought it: the Chinese searches also return English headlines.
-func isEnglishTitle(_ title: String) -> Bool { title.has(englishWord) && !title.has(hanCharacter) }
+/// USGS rows are "显著地震 M5.8 · 34 km ESE of Erciş, Turkey": our own prefix, then an English place.
+func isEnglishTitle(_ title: String) -> Bool { title.has(englishWord) && (title.hasPrefix("显著地震") || !title.has(hanCharacter)) }
 
 /// Translations by headline: `shown` is what people read, `matching` what grouping and rules read.
 struct TitleTranslations: Sendable {

@@ -97,6 +97,8 @@ func titleChecks() {
     var filter = NewsFilter(); filter.mode = .personal; filter.blocked = ["加沙"]
     require(newsFilterBlocks(event("g", gaza, shown: right), filter: filter), "屏蔽词也看显示的译文")
     require(isEnglishTitle("Opinion: Chip Stocks Are “Way Oversold”") && !isEnglishTitle("SpaceX 星舰第43次试飞成功"), "中文搜索带回的英文标题也要翻")
+    require(isEnglishTitle("显著地震 M5.8 · 34 km ESE of Erciş, Turkey")
+            && checkedTitle("显著地震 M5.8 · 34 km ESE of Erciş, Turkey", "显著地震 M5.8 · 土耳其埃尔西什 ESE 34 公里") != nil, "地震标题里的英文地名也要翻")
     // The queue: groups in order, each headline once, finished and Chinese ones left out.
     require(translationQueue([["Second story here", "First story here"], ["First story here", "已是中文", "Third story here", "Done story here"]], done: ["Done story here"])
             == ["Second story here", "First story here", "Third story here"], "排队顺序与去重")

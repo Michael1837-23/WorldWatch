@@ -2,6 +2,10 @@
 
 版本号为 `CFBundleShortVersionString`（构建号）。每个版本的测试、安装与系统日志证据见 `docs/acceptance/`；交给 Codex 实现的任务说明见 `docs/codex-tasks/`；新功能动手前的算法评测见 `docs/evaluation/`。
 
+## 2.19.3 build 49
+
+- 修正 2.19 的倒退：地震标题里的英文地名重新翻译。
+
 ## 2.19.2 build 48
 
 - 列表里的灾害标题（GDACS）也进翻译队列，2.19 误把它们排除在外。
