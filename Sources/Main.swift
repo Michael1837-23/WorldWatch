@@ -505,12 +505,12 @@ struct CachedFeed: Codable {
     private func shownTitles() -> [String] {
         let balanced = displayPool(events, mode: widgetDisplayMode)
         let current = widgetDisplayMode == .rotation ? rotationEvents(balanced, at: Date(), limit: 6).events : Array(balanced.prefix(9))
-        return (Array(topRows.prefix(60)) + current + topRows + follow.rows + balanced + events).filter { !$0.disaster }.map(\.title)
+        return (Array(topRows.prefix(60)) + current + topRows + follow.rows + balanced + events).map(\.title)     // disasters (GDACS) included
     }
     /// Headlines whose translation also takes part in grouping: the same ones as before 2.19.
     private func matchingTitles() -> [String] {
         let balanced = displayPool(events, mode: widgetDisplayMode)
-        return (Array(topRows.prefix(60)) + Array(follow.rows.prefix(80)) + balanced + events).filter { !$0.disaster && takesMatchingTitle($0) }.map(\.title)
+        return (Array(topRows.prefix(60)) + Array(follow.rows.prefix(80)) + balanced + events).filter(takesMatchingTitle).map(\.title)
     }
     /// Members of the rows' events, the rest of the index, then the topics' history, newest first.
     private func backgroundTitles() -> [String] {
