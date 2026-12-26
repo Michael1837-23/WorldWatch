@@ -30,6 +30,7 @@
 		A12A00000000000000000001 /* Sources/Topics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12A00000000000000000003; };
 		A14100000000000000000001 /* Sources/TopNews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14100000000000000000003; };
 		A14200000000000000000001 /* Sources/StarNews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14200000000000000000003; };
+		A15100000000000000000001 /* Sources/LocalModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15100000000000000000003; };
 		A14600000000000000000001 /* Sources/TitleCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14600000000000000000003; };
 		A12A00000000000000000002 /* Sources/Topics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12A00000000000000000003; };
 		A14100000000000000000002 /* Sources/TopNews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14100000000000000000003; };
@@ -82,6 +83,7 @@
 		A12A00000000000000000003 /* Sources/Topics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Topics.swift; sourceTree = "<group>"; };
 		A14100000000000000000003 /* Sources/TopNews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/TopNews.swift; sourceTree = "<group>"; };
 		A14200000000000000000003 /* Sources/StarNews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/StarNews.swift; sourceTree = "<group>"; };
+		A15100000000000000000003 /* Sources/LocalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/LocalModel.swift; sourceTree = "<group>"; };
 		A14600000000000000000003 /* Sources/TitleCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/TitleCheck.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -120,6 +122,7 @@
 				A12A00000000000000000003 /* Sources/Topics.swift */,
 				A14100000000000000000003 /* Sources/TopNews.swift */,
 				A14200000000000000000003 /* Sources/StarNews.swift */,
+				A15100000000000000000003 /* Sources/LocalModel.swift */,
 				A14600000000000000000003 /* Sources/TitleCheck.swift */,
 				9C8E3C2ED9F709BCE0D86589 /* Sources/WorldMapData.swift */,
 				36CBA806AB64D570D537E85F /* Sources/WorldMap.swift */,
@@ -265,6 +268,7 @@
 				A12A00000000000000000001 /* Sources/Topics.swift in Sources */,
 				A14100000000000000000001 /* Sources/TopNews.swift in Sources */,
 				A14200000000000000000001 /* Sources/StarNews.swift in Sources */,
+				A15100000000000000000001 /* Sources/LocalModel.swift in Sources */,
 				A14600000000000000000001 /* Sources/TitleCheck.swift in Sources */,
 				1EC6C214E1EF52EBD7EB0908 /* Sources/WorldMap.swift in Sources */,
 				EA639130368EB985DD973635 /* Sources/CameraSnapshots.swift in Sources */,

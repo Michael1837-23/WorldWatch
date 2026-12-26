@@ -126,6 +126,14 @@ App 独立运行截图循环，只抓已选城市，同时最多四城；某城�
 
 2.19 起所有英文标题都会翻译，不再每轮只翻 24 条：先翻正在看的列表和点开的事件页，再翻其余。低电量模式或机身过热时只翻正在显示的，设置 → 翻译里能看到还剩多少条。每条译文都先核对：数字和量级要与原文一致，不能漏得只剩一小段；不合格就换个写法重试，再不行显示原文。媒体改了标题，译文跟着换。
 
+2.20 起可以再用本机 AI 模型改善译文。需要自己装好并运行 [Ollama](https://ollama.com)，再装腾讯的 Hy-MT2-7B（Apache-2.0，约 4.6 GB，运行时占约 5 GB 内存）：
+
+```bash
+ollama pull hf.co/tencent/Hy-MT2-7B-GGUF:Q4_K_M
+```
+
+如果网络代理让 Ollama 拉取失败，可从 [腾讯的页面](https://huggingface.co/tencent/Hy-MT2-7B-GGUF) 下载 `Hy-MT2-7B-Q4_K_M.gguf`，用 `ollama create hy-mt2-7b:q4_K_M` 导入，提示模板见[评测报告](docs/evaluation/标题翻译评测.md)。App 不会替你下载或启动。苹果译文先出，模型译文核对后替换；没有 Ollama、没有模型或内存紧张时，自动用苹果翻译。可在设置 → 翻译里关掉。
+
 译文缓存在 `~/Library/Application Support/WorldWatch/title-translations.json`；2.19 以前的 `translations.json` 保留不动。鼠标停在条目上可看原文。机器翻译仍会有生硬或译错的地方，重要的请看原文。
 
 ## 缓存与权限

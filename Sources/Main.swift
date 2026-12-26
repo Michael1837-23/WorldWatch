@@ -1,5 +1,6 @@
 import Cocoa
 import Combine
+import IOKit.ps
 import OSLog
 import SwiftUI
 import Translation
@@ -35,6 +36,12 @@ struct CachedFeed: Codable {
     @Published var translating = false
     @Published var translationsLeft = 0
     private var urgentTitles: [String] = []      // reports of an event page that was just opened
+    // 本机 AI 模型 (2.20): replaces Apple's translation where a model on this Mac gives a better one.
+    @Published var modelEnabled = UserDefaults.standard.object(forKey: "localModelTranslation") as? Bool ?? true
+    @Published var modelStatus = "正在检查…"
+    private var modelTask: Task<Void, Never>?
+    private var modelUrgent: [String] = [], modelTroubled = Set<String>()     // headlines that made a request fail are left alone until the next launch
+    private var modelRan = Date.distantPast, modelWaitsUntil = Date.distantPast
     private var translationAgain = false         // headlines arrived while the queue was running
     private var regroupTask: Task<Void, Never>?
     @Published var disabled: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "disabledSources") ?? [])
@@ -251,7 +258,7 @@ struct CachedFeed: Codable {
         }
         readCameras()
         // Translations saved under an old headline are put right before the first grouping.
-        Task { await showTranslations(of: nil, visible: false); scheduleStories(delay: 0) }
+        Task { await prepareModel(); await showTranslations(of: nil, visible: false); scheduleStories(delay: 0) }
     }
     static func scope(for mode: NewsDisplayMode) -> String { mode == .followed ? "关注" : mode == .latest ? "最新" : mode == .rotation ? "综合" : "热点" }
     /// 2.10: the followed view becomes the default; earlier 关注关键词 become followed topics.
@@ -522,7 +529,8 @@ struct CachedFeed: Codable {
     /// The event page was opened: its reports go first.
     func translateMembers(_ members: [WorldEvent]) {
         urgentTitles = members.map(\.title)
-        Task { await translateTitles() }
+        modelUrgent = urgentTitles
+        Task { await translateTitles(); translateWithModel() }
     }
     func translateTitles() async {
         guard !translating else { translationAgain = true; return }
@@ -566,6 +574,96 @@ struct CachedFeed: Codable {
         await TitleTranslator.shared.save(now: true)
         translationStatus = "中文自动翻译已开启 · Apple 本机翻译"
         if translationsLeft == 0 { storyLog.notice("标题翻译队列已清空") }
+    }
+    func setModelEnabled(_ on: Bool) {
+        modelEnabled = on
+        UserDefaults.standard.set(on, forKey: "localModelTranslation")
+        if !on { modelTask?.cancel() }
+        modelWaitsUntil = .distantPast
+        Task {
+            await prepareModel()
+            await showTranslations(of: nil, visible: true)
+            translateWithModel()
+        }
+    }
+    /// Which model there is; also decides whose translations are shown. While Ollama is away the ones it made earlier stay.
+    @discardableResult private func prepareModel() async -> String? {
+        guard modelEnabled else { await TitleTranslator.shared.useModel(nil); modelStatus = ModelPause.off.rawValue; return nil }
+        let found = await LocalModelClient.shared.model()
+        guard modelEnabled else { return nil }
+        if let found, !found.isEmpty {
+            UserDefaults.standard.set(found, forKey: "localModelName")
+            await TitleTranslator.shared.useModel(found)
+            return found
+        }
+        await TitleTranslator.shared.useModel(UserDefaults.standard.string(forKey: "localModelName"))
+        modelStatus = (found == nil ? ModelPause.stopped : .missing).rawValue
+        return nil
+    }
+    /// One round after Apple's translations: a batch is translated one headline at a time, then the model leaves memory.
+    func translateWithModel() {
+        guard modelTask == nil else { return }
+        modelTask = Task {
+            await runModel()
+            modelTask = nil
+            if !modelUrgent.isEmpty, modelEnabled, Date() > modelWaitsUntil { translateWithModel() }
+        }
+    }
+    private func runModel() async {
+        let client = LocalModelClient.shared, urgent = modelUrgent
+        modelUrgent = []
+        guard modelEnabled, Date() > modelWaitsUntil, let model = await prepareModel() else { return }
+        let shown = shownTitles(), rest = backgroundTitles()
+        let done = await TitleTranslator.shared.finishedByModel(urgent + shown + rest).union(modelTroubled)
+        var queue = modelRound(urgent: urgent, shown: shown, rest: rest, done: done, background: !onBattery, saving: translationPaused, sinceLast: Date().timeIntervalSince(modelRan))
+        guard !queue.isEmpty else { modelStatus = "在用 · \(model)"; return }
+        let visible = Set(urgent + shown)
+        guard let before = try? await client.running() else { modelStatus = ModelPause.stopped.rawValue; return }
+        guard before.allSatisfy({ $0 == model.lowercased() }) else { modelStatus = ModelPause.busy.rawValue; return }
+        guard !LocalModelClient.memoryTight(loaded: !before.isEmpty) else { modelStatus = ModelPause.memory.rawValue; return }
+        modelStatus = "正在翻译 · \(model)"
+        var answers: [String: String?] = [:], pause: ModelPause?, count = 0
+        func show() async {
+            guard !answers.isEmpty else { return }
+            let titles = Set(answers.keys)
+            await TitleTranslator.shared.keepModel(answers, from: model)
+            answers = [:]
+            await showTranslations(of: titles, visible: !titles.isDisjoint(with: visible))
+        }
+        while !queue.isEmpty, !Task.isCancelled {
+            if LocalModelClient.memoryTight(loaded: true) { pause = .memory; break }
+            if !modelUrgent.isEmpty {      // an event page was opened meanwhile
+                let first = modelQueue([modelUrgent], done: await TitleTranslator.shared.finishedByModel(modelUrgent).union(modelTroubled).union(answers.keys))
+                modelUrgent = []
+                queue = first + queue.filter { !first.contains($0) }
+                continue
+            }
+            // Unplugged or saving energy since the round began: only what is on screen goes on.
+            if onBattery || translationPaused, !visible.contains(queue[0]), !urgent.contains(queue[0]) { break }
+            let title = queue.removeFirst()
+            do { answers[title] = .some(checkedModelTitle(title, try await client.translate(title, with: model))); count += 1 }
+            catch {
+                guard !Task.isCancelled else { break }
+                modelTroubled.insert(title)
+                modelWaitsUntil = Date().addingTimeInterval(600)
+                pause = .failed
+                storyLog.error("本机模型翻译失败：\(error.localizedDescription, privacy: .public)")
+                break
+            }
+            if answers.count >= (urgent.isEmpty ? 10 : 4) { await show() }
+            // The user's own model goes first.
+            if count % 10 == 0, let now = try? await client.running(), now.contains(where: { $0 != model.lowercased() }) { pause = .busy; break }
+        }
+        if before.isEmpty { await client.unload(model) }
+        if modelEnabled { await show() }
+        await TitleTranslator.shared.save(now: true)
+        modelRan = Date()
+        if modelEnabled { modelStatus = pause?.rawValue ?? "在用 · \(model)" }
+        storyLog.notice("本机模型翻译 \(count, privacy: .public) 条\(pause.map { "，" + $0.rawValue } ?? "", privacy: .public)")
+    }
+    private var onBattery: Bool {
+        guard let info = IOPSCopyPowerSourcesInfo()?.takeRetainedValue(), let kind = IOPSGetProvidingPowerSourceType(info)?.takeUnretainedValue() else { return true }
+        return kind as String != kIOPMACPowerKey
     }
     /// Low Power Mode or a hot Mac pauses the backlog; what is on screen is still translated.
     var translationPaused: Bool {
@@ -802,7 +900,7 @@ struct CachedFeed: Codable {
         incrementalSnapshotTask?.cancel(); incrementalSnapshotTask = nil
         publishWidgetSnapshot(forceReload: reloadWidget)
         scheduleStories(force: reloadWidget)
-        Task { await translateTitles(); await backTranslate() }
+        Task { await translateTitles(); translateWithModel(); await backTranslate() }
     }
     private func persistFeeds() {
         do {
@@ -1620,6 +1718,8 @@ struct SettingsView: View {
                             Text("\(store.translationsLeft) 条" + (store.translationPaused ? " · 低电量或过热，只翻正在显示的" : "")).foregroundStyle(.secondary)
                         }
                     }
+                    Toggle("用本机 AI 模型翻译", isOn: Binding(get: { store.modelEnabled }, set: { store.setModelEnabled($0) }))
+                    LabeledContent("模型状态") { Text(store.modelStatus).foregroundStyle(.secondary).multilineTextAlignment(.trailing) }
                     Button("准备本机翻译语言") { store.prepareChinese() }
                 }
                 Section {

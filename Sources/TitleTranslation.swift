@@ -37,6 +37,9 @@ struct SavedTranslation: Codable, Sendable {
     var text: String?
     var match: String? = nil
     var engine: String
+    /// From the AI model on this Mac (2.20), shown before `text`. `model` with no `modelText`: its answer failed the check.
+    var modelText: String? = nil
+    var model: String? = nil
 }
 
 actor TitleTranslator {
@@ -46,6 +49,8 @@ actor TitleTranslator {
     private var saved: [String: SavedTranslation] = [:]
     /// Translations from before 2.19: shown until the new ones arrive, and still used for grouping. The file is read, never written.
     private var earlier: [String: String] = [:]
+    /// The model whose translations are shown; nil when the switch is off, and always in the widget.
+    private var model: String?
     private var dirty = false, savedAt = Date.distantPast
     private let file: URL
     private let source = Locale.Language(identifier: "en")
@@ -63,7 +68,7 @@ actor TitleTranslator {
     }
     /// What to show; the headline itself when its translation failed the check; nil when it was never translated.
     private func shown(_ title: String) -> String? {
-        if let known = saved[title] { return known.text ?? title }
+        if let known = saved[title] { return (known.model != nil && known.model == model ? known.modelText : nil) ?? known.text ?? title }
         return earlier[title].map { checkedTitle(title, $0) ?? title }
     }
     func translations() -> TitleTranslations {
@@ -115,9 +120,18 @@ actor TitleTranslator {
         found.merge(try await run(plainerTitle, titles.filter { found[$0] == nil })) { first, _ in first }
         _ = try await run({ $0 }, titles.filter { matching.contains($0) && plain[$0] == nil })
         for title in titles {
-            saved[title] = SavedTranslation(text: found[title], match: matching.contains(title) ? plain[title] ?? (refused.contains(title) ? title : nil) : saved[title]?.match, engine: Self.engine)
+            saved[title] = SavedTranslation(text: found[title], match: matching.contains(title) ? plain[title] ?? (refused.contains(title) ? title : nil) : saved[title]?.match, engine: Self.engine,
+                                            modelText: saved[title]?.modelText, model: saved[title]?.model)
         }
         dirty = true
+        save()
+    }
+    func useModel(_ name: String?) { model = name }
+    /// Headlines the model need not see (again): answered, or without an Apple translation yet, which always comes first.
+    func finishedByModel(_ titles: [String]) -> Set<String> { Set(titles.filter { saved[$0] == nil || (model != nil && saved[$0]?.model == model) }) }
+    /// The model's checked answers; nil where the answer must not be shown.
+    func keepModel(_ answers: [String: String?], from name: String) {
+        for (title, text) in answers where saved[title] != nil { saved[title]?.modelText = text; saved[title]?.model = name; dirty = true }
         save()
     }
     /// Without the Apple language pack: a few headlines through the online service, four at a time. Public headlines only.

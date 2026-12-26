@@ -42,6 +42,7 @@ zsh Tools/rule-eval/rule-eval.command score            # 规则评测：用当�
 7. **共享给组件**：App 把要闻前 40 行写进 App Group 的 `widget-snapshot.json`。组件只读这份摘要，不自己聚类；摘要超过 2 小时就改用关键词匹配。
 
 标题翻译（2.19）：`shownTitle` 给人看，`translatedTitle` 供聚类和规则用，两者不要合并。改译文核对、改写或专名（`TitleCheck.swift`）后，把 `TitleTranslator.engine` 换个名字，旧译文才会重翻。对照表在 `Tests/Fixtures/translation-eval/`。
+本机模型（2.20，`Sources/LocalModel.swift`，只进 App）：只连 127.0.0.1:11434，只写 `shownTitle`，苹果译文先出。改提示词后要让旧的模型译文重翻，得换 `SavedTranslation.model` 记的名字。不要在 App 里下载模型或启动 Ollama。
 
 性能约定（2.16）：
 

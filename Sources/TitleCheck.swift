@@ -89,6 +89,8 @@ private let englishNumberWords: [String: Double] = {
 private let englishScales: [String: Double] = ["hundred": 100, "thousand": 1000, "million": 1e6, "billion": 1e9, "trillion": 1e12, "k": 1000, "m": 1e6, "mn": 1e6, "mln": 1e6, "bn": 1e9, "bln": 1e9, "bil": 1e9, "b": 1e9, "t": 1e12, "tn": 1e12, "trn": 1e12, "trln": 1e12, "lakh": 1e5, "crore": 1e7]
 private let englishToken = titleRegex(#"(\d[\d,]*(?:\.\d+)?|(?<![a-z])[a-z]+)(?:[\s-]?(hundred|thousand|million|billion|trillion|lakh|crore|bln|bil|bn|tn|trln|trn|mln|mn|[bmkt])(?:th)?(?![a-z]))?"#)
 
+private let compoundNumber = titleRegex(#"\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[- ](one|two|three|four|five|six|seven|eight|nine)\b"#)
+private let pastDay = titleRegex(#"\b(?:past|last) day\b"#)
 private let nameBefore = titleRegex(#"(?:(?<!\p{L})(?!(?:Rs|RM|USD|CAD|AUD|EUR|GBP|INR|AED|SAR)\.?$)\p{L}[\p{L}\p{N}.]{0,12}-?|\bmagnitude )$"#)
 private let countedAfter = titleRegex(#"^ (?:teu|people|users|homes|barrels|tonnes|jobs|children|cars|vehicles|units|customers)\b"#)
 private func partOfName(_ title: String, _ figure: Range<String.Index>, end: String.Index) -> Bool {
@@ -99,7 +101,13 @@ private func partOfName(_ title: String, _ figure: Range<String.Index>, end: Str
 
 func englishTitleNumbers(_ headline: String) -> [TitleNumber] {
     let title = headline.replacingOccurrences(of: #"covid-19|\b24/7\b|\bh[12] (?=20\d\d)"#, with: "", options: [.regularExpression, .caseInsensitive]).replacingOccurrences(of: #"\bhalf an? (?=(?:m|b|tr)illion)"#, with: "0.5 ", options: [.regularExpression, .caseInsensitive])
-    return englishToken.matches(in: title, range: title.whole).flatMap { match -> [TitleNumber] in
+    // "Forty-four years" may be written 44年, "over the past day" 过去24小时: these explain a number, they are never required.
+    var spelled = compoundNumber.matches(in: title, range: title.whole).compactMap { match -> TitleNumber? in
+        guard let tens = Range(match.range(at: 1), in: title).flatMap({ englishNumberWords[title[$0].lowercased()] }), let ones = Range(match.range(at: 2), in: title).flatMap({ englishNumberWords[title[$0].lowercased()] }) else { return nil }
+        return TitleNumber(value: tens + ones, digits: false)
+    }
+    if title.has(pastDay) { spelled.append(TitleNumber(value: 24, digits: false)) }
+    return spelled + englishToken.matches(in: title, range: title.whole).flatMap { match -> [TitleNumber] in
         guard let range = Range(match.range(at: 1), in: title) else { return [] }
         let token = title[range].lowercased(), scale = Range(match.range(at: 2), in: title).flatMap { englishScales[title[$0].lowercased()] }
         if let number = Double(token.replacingOccurrences(of: ",", with: "")) {
