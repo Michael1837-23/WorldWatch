@@ -42,7 +42,7 @@ struct SavedTranslation: Codable, Sendable {
 actor TitleTranslator {
     static let shared = TitleTranslator()
     /// Name of the translator and of the wording rules around it; change it to have every headline translated again.
-    static let engine = "apple-local-2.19.1", onlineEngine = "online-2.19"
+    static let engine = "apple-local-2.19.4", onlineEngine = "online-2.19"
     private var saved: [String: SavedTranslation] = [:]
     /// Translations from before 2.19: shown until the new ones arrive, and still used for grouping. The file is read, never written.
     private var earlier: [String: String] = [:]
@@ -88,16 +88,26 @@ actor TitleTranslator {
     /// Translates and checks headlines with the Mac's own translator. A headline that fails is tried once more in plainer words.
     /// `matching`: headlines that also need the plain translation for grouping.
     func translateLocally(_ titles: [String], matching: Set<String>) async throws {
-        let session = TranslationSession(installedSource: source, target: target)
+        func session() -> TranslationSession { TranslationSession(installedSource: source, target: target) }
+        var current = session(), refused = Set<String>()
         var plain: [String: String] = [:]      // the engine's own words for the headline as published
         func run(_ wording: (String) -> String, _ list: [String]) async throws -> [String: String] {
             guard !list.isEmpty else { return [:] }
-            let requests = list.enumerated().map { TranslationSession.Request(sourceText: wording($1), clientIdentifier: String($0)) }
+            let answer = try await inParts(list, working: {
+                current = session()
+                return (try? await current.translate("Hello world")) != nil
+            }) { part in
+                let requests = part.enumerated().map { TranslationSession.Request(sourceText: wording($1), clientIdentifier: String($0)) }
+                return try await current.translations(from: requests).compactMap { response -> (String, String, String)? in
+                    guard let index = response.clientIdentifier.flatMap(Int.init), part.indices.contains(index) else { return nil }
+                    return (part[index], response.sourceText, response.targetText)
+                }
+            }
+            if !answer.bad.isEmpty { refused.formUnion(answer.bad); NSLog("翻译接口拒绝 %d 条标题，已跳过", answer.bad.count) }
             var found: [String: String] = [:]
-            for response in try await session.translations(from: requests) {
-                guard let index = response.clientIdentifier.flatMap(Int.init), list.indices.contains(index) else { continue }
-                if response.sourceText == list[index] { plain[list[index]] = response.targetText.trimmingCharacters(in: .whitespacesAndNewlines) }
-                if let good = checkedTitle(list[index], response.targetText) { found[list[index]] = good }
+            for (title, asked, translated) in answer.results {
+                if asked == title { plain[title] = translated.trimmingCharacters(in: .whitespacesAndNewlines) }
+                if let good = checkedTitle(title, translated) { found[title] = good }
             }
             return found
         }
@@ -105,7 +115,7 @@ actor TitleTranslator {
         found.merge(try await run(plainerTitle, titles.filter { found[$0] == nil })) { first, _ in first }
         _ = try await run({ $0 }, titles.filter { matching.contains($0) && plain[$0] == nil })
         for title in titles {
-            saved[title] = SavedTranslation(text: found[title], match: matching.contains(title) ? plain[title] : saved[title]?.match, engine: Self.engine)
+            saved[title] = SavedTranslation(text: found[title], match: matching.contains(title) ? plain[title] ?? (refused.contains(title) ? title : nil) : saved[title]?.match, engine: Self.engine)
         }
         dirty = true
         save()

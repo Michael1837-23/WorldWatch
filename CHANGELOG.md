@@ -2,6 +2,12 @@
 
 版本号为 `CFBundleShortVersionString`（构建号）。每个版本的测试、安装与系统日志证据见 `docs/acceptance/`；交给 Codex 实现的任务说明见 `docs/codex-tasks/`；新功能动手前的算法评测见 `docs/evaluation/`。
 
+## 2.19.4 build 50
+
+- 修正改写规则的误伤：H-1B、B2B、F-35B、3M、地震震级里的字母不再当成「十亿」「百万」。
+- powerless、「恢复 → 回收」只在停电、火箭回收时改写；标题式大写的 Front Companies 也译成空壳公司。
+- 一条标题让翻译接口报错时，拆小重试并跳过它，不再卡住整个队列。
+
 ## 2.19.3 build 49
 
 - 修正 2.19 的倒退：地震标题里的英文地名重新翻译。

@@ -876,6 +876,7 @@ func cameraHTTPDateString(_ date: Date) -> String {
         try topNewsChecks()
         try starNewsChecks()
         titleChecks()
+        await batchChecks()
         if let index = CommandLine.arguments.firstIndex(of: "--fixtures"), CommandLine.arguments.count > index + 1 {
             let directory = CommandLine.arguments[index + 1]
             for (id, file) in [("bbc", "BBCWorld"), ("bbc-zh", "BBCChinese"), ("guardian", "Guardian"), ("usgs", "USGS")] {

@@ -6,6 +6,22 @@ private func require(_ condition: Bool, _ message: String) {
     if !condition { fflush(stdout); fatalError("FAIL: " + message) }
 }
 
+func batchChecks() async {
+    struct Refused: Error {}
+    let titles = (0..<40).map { "Headline \($0)" }
+    var calls = 0
+    func call(_ part: [String]) throws -> [String] {
+        calls += 1
+        if part.contains("Headline 7") || part.contains("Headline 31") { throw Refused() }
+        return part
+    }
+    let answer = try? await inParts(titles, working: { true }, call)
+    require(answer?.bad == ["Headline 7", "Headline 31"] && answer?.results.count == 38 && calls < 30, "坏标题单独跳过，其余照翻")
+    calls = 0
+    let down = try? await inParts(titles, working: { false }, call)
+    require(down == nil && calls == 1, "翻译服务不可用时立刻报错，不逐条重试，也不记成坏标题")
+}
+
 func titleChecks() {
     // Numbers in both languages.
     for (english, chinese) in [
@@ -99,6 +115,25 @@ func titleChecks() {
     require(isEnglishTitle("Opinion: Chip Stocks Are “Way Oversold”") && !isEnglishTitle("SpaceX 星舰第43次试飞成功"), "中文搜索带回的英文标题也要翻")
     require(isEnglishTitle("显著地震 M5.8 · 34 km ESE of Erciş, Turkey")
             && checkedTitle("显著地震 M5.8 · 34 km ESE of Erciş, Turkey", "显著地震 M5.8 · 土耳其埃尔西什 ESE 34 公里") != nil, "地震标题里的英文地名也要翻")
+    // 2.19.4: rules that damaged headlines that were right.
+    for name in ["MQ-9B drone shot down over Yemen", "Qwen4-35B tops the open model list", "H-1B filing surge at Nvidia", "Is this America's F-35B?", "B-1B bombers land in Guam",
+                 "Ukraine approves B2B e-invoicing pilot", "3M raises its forecast", "Orange earthquake (Magnitude 5.1M, Depth:10km) in China",
+                 "UN powerless to stop the war", "City residents powerless to stop storm drain plan", "Residents powerless against storm of lawsuits", "Fans feel powerless as storm over VAR grows"] {
+        require(titleForTranslation(name) == name, "不该改写：\(titleForTranslation(name))")
+    }
+    for (title, wording) in [("Fund raises 35B for 1M satellites", "Fund raises 35 billion for 1 million satellites"), ("Deal tops $20B, not €3b or $3M", "Deal tops $20 billion, not €3 billion or $3 million"),
+                             ("China vehicle recalls hit 10.8M in 2026", "China vehicle recalls hit 10.8 million in 2026"),
+                             ("Raging storm leaves more than 250,000 US homes powerless before Christmas", "Raging storm leaves more than 250,000 US homes without electricity before Christmas")] {
+        require(titleForTranslation(title) == wording, "应该改写：\(titleForTranslation(title))")
+    }
+    require(titleProblem("H-1B filing surge at Nvidia", "英伟达H-10亿申报激增") == .numbers && titleProblem("H-1B filing surge at Nvidia", "英伟达H-1B申报激增") == nil
+            && titleProblem("Ukraine approves B2B pilot", "乌克兰批准20亿B试点") == .numbers && titleProblem("3M raises forecast", "300万提高预测") == .numbers
+            && titleProblem("3M raises forecast", "3M提高预测") == nil && titleProblem("Earthquake (Magnitude 5.1M) in China", "中国地震（震级510万）") == .numbers
+            && titleProblem("Kids get $3M from fund", "孩子们从基金获得300万美元") == nil && titleProblem("Recalls hit 5-10M cars", "召回500万至1000万辆汽车") != .notChinese, "型号里的字母不是单位")
+    require(withTitleNames("SpaceX stock recovers after Starship booster loss", "SpaceX股价恢复") == "SpaceX股价恢复"
+            && withTitleNames("Economy recovers as SpaceX hires", "经济恢复") == "经济恢复"
+            && withTitleNames("SpaceX Recovers First-Stage Booster", "SpaceX恢复了第一级助推器") == "SpaceX回收了第一级助推器", "股价恢复不是火箭回收")
+    require(withTitleNames("China Uses Spies, Front Companies and Smugglers", "中国利用间谍、前线公司和走私者") == "中国利用间谍、空壳公司和走私者", "标题式大写")
     // The queue: groups in order, each headline once, finished and Chinese ones left out.
     require(translationQueue([["Second story here", "First story here"], ["First story here", "已是中文", "Third story here", "Done story here"]], done: ["Done story here"])
             == ["Second story here", "First story here", "Third story here"], "排队顺序与去重")

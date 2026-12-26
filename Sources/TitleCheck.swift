@@ -9,22 +9,27 @@ private extension String {
     func has(_ regex: NSRegularExpression) -> Bool { regex.firstMatch(in: self, range: whole) != nil }
 }
 
+/// A figure that starts a word of its own: not "H-1B", "B2B", "Qwen4-35B" or an earthquake's "Magnitude 5.1M".
+private let ownFigure = #"(?<![\p{L}\p{N}.,])(?<!\p{L}[\p{L}\p{N}.]{0,12}-)(?<!\b(?i:magnitude) )"#
 /// Money and count abbreviations the translator misreads ("$10.25bn" came back ten times too large).
 private let amountAbbreviations: [(NSRegularExpression, String)] = [
-    (titleRegex(#"(\d)\s?(?:bn|bln|bil|b)\b"#), "$1 billion"),
+    (titleRegex(#"(\d)\s?(?:bn|bln|bil)\b"#), "$1 billion"),
+    (titleRegex(#"([$£€¥]\s?\d[\d,.]*)\s?b\b"#), "$1 billion"),
+    // A single letter is often part of a name; when in doubt it stays.
+    (try! NSRegularExpression(pattern: ownFigure + #"(?<!-)(?<!\b(?:Phase|Type|Group|Class|Stage|Section|Flight|Gate|Terminal|Unit) )(\d[\d,.]*)B\b"#), "$1 billion"),
     (titleRegex(#"(\d)\s?(?:tn|trn|trln)\b"#), "$1 trillion"),
     (titleRegex(#"([$£€¥]\s?\d[\d,.]*)\s?t\b"#), "$1 trillion"),
     (titleRegex(#"([$£€¥]\s?\d[\d,.]*)\s?(?:mn|m)\b"#), "$1 million"),
     (titleRegex(#"(\d)\s?(?:mn|mln)\b"#), "$1 million"),
     (titleRegex(#"(\d)m(?= (?:teu|people|homes|users|barrels|tonnes|jobs|children)\b)"#), "$1 million"),
-    (try! NSRegularExpression(pattern: #"(\d)M\b"#), "$1 million"),
+    (try! NSRegularExpression(pattern: ownFigure + #"(?!3M\b)(\d[\d,.]*)M\b"#), "$1 million"),
     (titleRegex(#"([$£€¥]\s?\d[\d,.]*)\s?k\b"#), "$1 thousand"),
 ]
 /// Headline wording the translator gets wrong or drops, put in plain words first. Each entry has a real example in
 /// `docs/evaluation/标题翻译评测.md`; keep it short.
 private let plainWording: [(NSRegularExpression, String)] = [
     (titleRegex(#"\b(?:a )?crush at\b"#), "a stampede at"),
-    (titleRegex(#"\bpowerless\b"#), "without electricity"),
+    (titleRegex(#"^(?=.*\b(?:storms?|hurricanes?|typhoons?|cyclones?|tornado(?:e?s)?|blizzards?|snow\w*|ice|winds?|outages?|blackouts?|grid)\b)(.*\b(?:homes|households|customers|residents|people|city|cities|towns?|houses|families|businesses|thousands|millions)\b[^,:;]{0,40}?)\bpowerless\b(?! (?:to|against|over|in)\b)"#), "$1without electricity"),
     (titleRegex(#"\b(goes|went|going|falls|fell|enters|entered) into administration\b"#), "$1 into bankruptcy administration"),
     (titleRegex(#"\bknockout loss\b"#), "defeat by knockout"),
     (titleRegex(#"\brarely hold\b"#), "rarely last"),
@@ -84,6 +89,14 @@ private let englishNumberWords: [String: Double] = {
 private let englishScales: [String: Double] = ["hundred": 100, "thousand": 1000, "million": 1e6, "billion": 1e9, "trillion": 1e12, "k": 1000, "m": 1e6, "mn": 1e6, "mln": 1e6, "bn": 1e9, "bln": 1e9, "bil": 1e9, "b": 1e9, "t": 1e12, "tn": 1e12, "trn": 1e12, "trln": 1e12, "lakh": 1e5, "crore": 1e7]
 private let englishToken = titleRegex(#"(\d[\d,]*(?:\.\d+)?|(?<![a-z])[a-z]+)(?:[\s-]?(hundred|thousand|million|billion|trillion|lakh|crore|bln|bil|bn|tn|trln|trn|mln|mn|[bmkt])(?:th)?(?![a-z]))?"#)
 
+private let nameBefore = titleRegex(#"(?:(?<!\p{L})(?!(?:Rs|RM|USD|CAD|AUD|EUR|GBP|INR|AED|SAR)\.?$)\p{L}[\p{L}\p{N}.]{0,12}-?|\bmagnitude )$"#)
+private let countedAfter = titleRegex(#"^ (?:teu|people|users|homes|barrels|tonnes|jobs|children|cars|vehicles|units|customers)\b"#)
+private func partOfName(_ title: String, _ figure: Range<String.Index>, end: String.Index) -> Bool {
+    let before = String(title[..<figure.lowerBound])
+    if before.has(nameBefore) { return true }
+    return title[figure.lowerBound..<end] == "3M" && !before.hasSuffix("$") && !before.hasSuffix("£") && !before.hasSuffix("€") && !before.hasSuffix("¥") && !String(title[end...]).has(countedAfter)
+}
+
 func englishTitleNumbers(_ headline: String) -> [TitleNumber] {
     let title = headline.replacingOccurrences(of: #"covid-19|\b24/7\b|\bh[12] (?=20\d\d)"#, with: "", options: [.regularExpression, .caseInsensitive]).replacingOccurrences(of: #"\bhalf an? (?=(?:m|b|tr)illion)"#, with: "0.5 ", options: [.regularExpression, .caseInsensitive])
     return englishToken.matches(in: title, range: title.whole).flatMap { match -> [TitleNumber] in
@@ -91,6 +104,8 @@ func englishTitleNumbers(_ headline: String) -> [TitleNumber] {
         let token = title[range].lowercased(), scale = Range(match.range(at: 2), in: title).flatMap { englishScales[title[$0].lowercased()] }
         if let number = Double(token.replacingOccurrences(of: ",", with: "")) {
             let letter = Range(match.range(at: 2), in: title).map { title[$0].count == 1 } ?? false
+            // The letter of a name ("H-1B", "3M") is no scale, so 10亿 or 300万 is wrong there.
+            if letter, partOfName(title, range, end: Range(match.range, in: title)!.upperBound) { return [TitleNumber(value: number, digits: true)] }
             // "the 1990s" is written 90年代.
             let decade = number >= 1900 && number < 2100 && token.count == 4 ? number.truncatingRemainder(dividingBy: 100) : nil
             return [TitleNumber(value: number * (scale ?? 1), digits: true, bare: letter ? number : decade)]
@@ -178,7 +193,7 @@ func chineseAmount(_ value: Double) -> String {
 /// `wrong` is what the translator writes. Only entries seen in real headlines, with one usual Chinese name.
 private let titleNames: [(source: NSRegularExpression, wrong: NSRegularExpression, right: String)] = [
     (#"(?=.*\bRSF\b)(?=.*\b(?:Sudan|Sudanese|Darfur|Khartoum|El Fasher|paramilitary)\b)"#, "无国界记者(?:组织)?|(?<![A-Za-z])RSF(?![A-Za-z])", "快速支援部队"),
-    (#"\bfront compan(?:y|ies)\b"#, "前线公司|前台公司", "空壳公司"),
+    (#"(?i)\bfront compan(?:y|ies)\b"#, "前线公司|前台公司", "空壳公司"),
     (#"\bState Street\b"#, "国家街|州街|(?<![A-Za-z])State Street(?![A-Za-z])", "道富"),
     (#"\bAnglo American (?!(?:relations?|alliance|ties)\b)"#, "英美资源集团|英美资源|英美(?:公司|集团)?|(?<![A-Za-z])Anglo American(?![A-Za-z])", "英美资源集团"),
     (#"\bJensen Huang\b"#, "(?:詹森|简森|延森)[·・ ]?黄|黄(?:森|延森|詹森)|(?<![A-Za-z])Jensen Huang(?![A-Za-z])", "黄仁勋"),
@@ -204,7 +219,7 @@ private let titleNames: [(source: NSRegularExpression, wrong: NSRegularExpressio
     (#"^(?!.*(?i:human|people|mankind|person)).*\bAnthropic\b"#, "人类学|人类|人择|人为", "Anthropic"),
     (#"^(?=.*\bClaude\b)(?=.*(?:\bAnthropic\b|\bAI\b|\bA\.I\.|\bClaude (?:\d|Opus|Sonnet|Haiku|Code)))"#, "克劳德", "Claude"),
     (#"\bStarship\b(?! Entertainment)"#, "星际飞船|(?<![A-Za-z])Starship(?![A-Za-z])", "星舰"),
-    (#"(?=.*\b(?:SpaceX|Starship|Falcon 9|[Bb]oosters?)\b)(?=.*\b[Rr]ecover(?:y|s|ed|ing)?\b)"#, "恢复", "回收"),
+    (#"^(?i)(?=.*\b(?:SpaceX|Starship|Falcon 9|Blue Origin|New Glenn)\b)(?=.*\b(?:rockets?|boosters?|(?:both|two|first|second|upper)[ -]stages?|Starship|Falcon 9|New Glenn)\b)(?=.*\brecover(?:y|s|ed|ing)?\b)(?!.*\b(?:stocks?|shares?|prices?|econom(?:y|ic)|markets?|valuation|IPO|investors?|selloff|sell-off|slump)\b)"#, "恢复", "回收"),
     (#"(?:\bAI|\bA\.I\.|\bOpenAI)(?:['’]s)?(?: [a-z]+)? [Aa]gents?\b"#, "(?:人工智能|AI|A\\.I\\. ?)(?:特工|代理人?)", "AI智能体"),
     (#"(?:\bAI|\bA\.I\.|\bOpenAI)(?:['’]s)?(?: [a-z]+)? [Aa]gents?\b"#, "特工|代理人?(?!商|权)", "智能体"),
 ].map { (try! NSRegularExpression(pattern: $0.0), try! NSRegularExpression(pattern: $0.1), $0.2) }
@@ -252,6 +267,20 @@ func retranslated(_ event: WorldEvent, _ known: TitleTranslations) -> WorldEvent
     copy.shownTitle = known.shown[event.title]
     if takesMatchingTitle(event) { copy.translatedTitle = known.matching[event.title] }
     return copy.shownTitle == event.shownTitle && copy.translatedTitle == event.translatedTitle ? nil : copy
+}
+
+/// Runs a batch call and, when it fails, splits the batch until the headlines that make it fail stand alone, so that one of
+/// them never holds up the others. `working` tells a bad headline from a translator that is down: then the error is thrown.
+func inParts<T: Sendable>(_ titles: [String], isolation: isolated (any Actor)? = #isolation, working: () async -> Bool,
+                          _ call: ([String]) async throws -> [T]) async throws -> (results: [T], bad: [String]) {
+    var results: [T] = [], bad: [String] = [], parts = titles.isEmpty ? [] : [titles]
+    while let part = parts.popLast() {
+        do { results += try await call(part) } catch {
+            guard !Task.isCancelled, await working() else { throw error }
+            if part.count == 1 { bad += part } else { parts += [Array(part[(part.count / 2)...]), Array(part[..<(part.count / 2)])] }
+        }
+    }
+    return (results, bad)
 }
 
 /// Headlines still to translate, each once, in the order of the groups.
