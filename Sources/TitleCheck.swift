@@ -62,6 +62,28 @@ func simplifiedTitle(_ text: String) -> String {
     return result + plain(text[start...])
 }
 
+/// Letters the system's conversion misses, and words it would spoil in a headline that is already simplified.
+private let missedSimplified: [Character: Character] = Dictionary(uniqueKeysWithValues: zip(
+    "拚峯嶽幷廕彫捱擡旣枴柺査棊榘殭殻泝淩滙濛矇牴犛琱畵硃箚糉舘菴蓴蔘譭遡遶鈅鉆鍼鎌鎭閤鞦韆麪麫敎卽寀冑俥醣鰛鵰緼嫺",
+    "拼峰岳并荫雕挨抬既拐拐查棋矩僵壳溯凌汇蒙蒙抵牦雕画朱札粽馆庵莼参毁溯绕钥钻针镰镇合秋千面面教即采胄车糖鳁雕缊娴"))
+private let keptSimplified = titleRegex("俱|跤|姊|濬|菓|(?<=[显名原编专土卓昭])著|著(?=[名作称])|瞭(?=望)|昇(?=[腾騰])|乾(?=[隆坤陵])|(?<=[慰蕴])藉|藉(?=藉)|(?<=宫商角)徵|徵(?=羽)")
+private let readingTitles = StoryMemo<String>()
+
+/// A headline as people read it: traditional Chinese becomes simplified, Japanese is left alone. Remembered, because lists draw often.
+func readingTitle(_ text: String) -> String {
+    readingTitles.value(text) {
+        guard containsHan(text), text.unicodeScalars.filter({ (0x3041...0x30FA).contains($0.value) }).count < 2 else { return text }
+        var result = "", start = text.startIndex
+        func plain(_ part: Substring) -> String { String(part).applyingTransform(StringTransform("Traditional-Simplified"), reverse: false) ?? String(part) }
+        for range in keptSimplified.matches(in: text, range: text.whole).compactMap({ Range($0.range, in: text) }) {
+            result += plain(text[start..<range.lowerBound]) + text[range]
+            start = range.upperBound
+        }
+        result += plain(text[start...])
+        return String(result.map { missedSimplified[$0] ?? $0 })
+    }
+}
+
 // MARK: - Checking a translation
 
 /// A number in a headline: its value, and whether it was written with digits (words such as "two" only explain a number

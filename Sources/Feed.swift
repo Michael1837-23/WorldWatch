@@ -93,7 +93,9 @@ struct WorldEvent: Identifiable, Codable, Sendable {
     var threadStoryIDs: [String]? = nil
     /// How many 新浪 flashes this row stands for (2.17), when more than one.
     var flashCount: Int? = nil
-    var displayTitle: String { shownTitle ?? translatedTitle ?? title }
+    /// What people read, always in simplified Chinese (2.20.2). A Chinese headline is taken as published: its `translatedTitle` is only
+    /// the system's conversion, for grouping, and that one spoils some words.
+    var displayTitle: String { readingTitle(shownTitle ?? (containsHan(title) && !isEnglishTitle(title) ? title : translatedTitle ?? title)) }
     /// What the event was called before 2.19, for comparisons that must not depend on the translation shown.
     var matchedTitle: String { translatedTitle ?? title }
     var sourceName: String { publisher ?? NewsSource.find(sourceID)?.name ?? sourceID }

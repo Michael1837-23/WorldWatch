@@ -134,6 +134,10 @@ ollama pull hf.co/tencent/Hy-MT2-7B-GGUF:Q4_K_M
 
 如果网络代理让 Ollama 拉取失败，可从 [腾讯的页面](https://huggingface.co/tencent/Hy-MT2-7B-GGUF) 下载 `Hy-MT2-7B-Q4_K_M.gguf`，用 `ollama create hy-mt2-7b:q4_K_M` 导入，提示模板见[评测报告](docs/evaluation/标题翻译评测.md)。App 不会替你下载或启动。苹果译文先出，模型译文核对后替换；没有 Ollama、没有模型或内存紧张时，自动用苹果翻译。可在设置 → 翻译里关掉。
 
+模型平时不在内存里，不需要一直开着任何窗口。2.20.2 起它只翻看得到的标题：打开窗口、对象页或事件页时马上翻，窗口没在用时最多约每 30 分钟载入一次，翻完就释放。其余标题用苹果译文。
+
+所有中文标题都显示成简体，来源原文是繁体的也一样；日文不动。
+
 译文缓存在 `~/Library/Application Support/WorldWatch/title-translations.json`；2.19 以前的 `translations.json` 保留不动。鼠标停在条目上可看原文。机器翻译仍会有生硬或译错的地方，重要的请看原文。
 
 ## 缓存与权限

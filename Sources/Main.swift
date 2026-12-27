@@ -1,6 +1,5 @@
 import Cocoa
 import Combine
-import IOKit.ps
 import OSLog
 import SwiftUI
 import Translation
@@ -17,7 +16,7 @@ struct CachedFeed: Codable {
     @Published var feeds: [String: CachedFeed] = [:]
     @Published var errors: [String: String] = [:]
     @Published var refreshing = false
-    @Published var filter = "最新"
+    @Published var filter = "最新" { didSet { if filter != oldValue, appInUse { openedForModel() } } }
     @Published var widgetDisplayMode = NewsDisplayMode.selected
     @Published var newsFilter = NewsFilter.selected
     @Published var rotationDate = Date()
@@ -41,6 +40,8 @@ struct CachedFeed: Codable {
     @Published var modelStatus = "正在检查…"
     private var modelTask: Task<Void, Never>?
     private var modelUrgent: [String] = [], modelTroubled = Set<String>()     // headlines that made a request fail are left alone until the next launch
+    private var modelOpened = false, modelLoaded: String?                    // the window was just opened; the model this App has put in memory
+    private var openedMembers: [String] = []                                 // the event page opened last
     private var modelRan = Date.distantPast, modelWaitsUntil = Date.distantPast
     private var translationAgain = false         // headlines arrived while the queue was running
     private var regroupTask: Task<Void, Never>?
@@ -212,7 +213,13 @@ struct CachedFeed: Codable {
     // 2.16: recompute and save less often. While the app is not in use a recompute waits until three minutes after the
     // previous one; the index is written at most every five minutes and when the app quits or the Mac sleeps.
     /// True while one of the app's windows is in use (the app is active).
-    var appInUse = false { didSet { if appInUse && !oldValue && Date().timeIntervalSince(storyBuiltAt) > 30 { scheduleStories(delay: 0, force: true) } } }
+    var appInUse = false {
+        didSet {
+            guard appInUse, !oldValue else { return }
+            if Date().timeIntervalSince(storyBuiltAt) > 30 { scheduleStories(delay: 0, force: true) }
+            openedForModel()
+        }
+    }
     private let storyBackgroundInterval: TimeInterval = 180
     private var storyBuiltAt = Date.distantPast
     private var storyComputing = false
@@ -519,6 +526,15 @@ struct CachedFeed: Codable {
         let balanced = displayPool(events, mode: widgetDisplayMode)
         return (Array(topRows.prefix(60)) + Array(follow.rows.prefix(80)) + balanced + events).filter(takesMatchingTitle).map(\.title)
     }
+    /// What the model translates (2.20.2): only rows people can see. The rest of the index, unopened events and saved history keep Apple's.
+    private func modelTitles() -> [String] {
+        let balanced = displayPool(events, mode: widgetDisplayMode)
+        let widget = widgetDisplayMode == .rotation ? rotationEvents(balanced, at: Date(), limit: 6).events : Array(balanced.prefix(9))
+        var open: [WorldEvent] = []
+        if appInUse, filter.hasPrefix("topic:") { open = topicRows(String(filter.dropFirst(6))) }
+        else if appInUse, !WorldView.followScopes.contains(filter) { open = balanced }
+        return openedMembers + (open + Array(topRows.prefix(60)) + widget + topRows + follow.majors + latestRows).map(\.title)
+    }
     /// Members of the rows' events, the rest of the index, then the topics' history, newest first.
     private func backgroundTitles() -> [String] {
         let members = topRows.flatMap { storyMembers($0) }
@@ -530,6 +546,7 @@ struct CachedFeed: Codable {
     func translateMembers(_ members: [WorldEvent]) {
         urgentTitles = members.map(\.title)
         modelUrgent = urgentTitles
+        openedMembers = urgentTitles
         Task { await translateTitles(); translateWithModel() }
     }
     func translateTitles() async {
@@ -580,6 +597,7 @@ struct CachedFeed: Codable {
         UserDefaults.standard.set(on, forKey: "localModelTranslation")
         if !on { modelTask?.cancel() }
         modelWaitsUntil = .distantPast
+        modelOpened = true
         Task {
             await prepareModel()
             await showTranslations(of: nil, visible: true)
@@ -600,13 +618,26 @@ struct CachedFeed: Codable {
         modelStatus = (found == nil ? ModelPause.stopped : .missing).rawValue
         return nil
     }
+    /// The window came into use or shows another page: its rows are translated at once.
+    private func openedForModel() {
+        modelOpened = true
+        translateWithModel()
+    }
+    /// Quitting or going to sleep: the model leaves memory now.
+    func releaseModel() {
+        modelTask?.cancel()
+        guard let model = modelLoaded else { return }
+        LocalModelClient.shared.unloadNow(model)
+        modelLoaded = nil
+        storyLog.notice("退出或睡眠：模型已请求卸载")
+    }
     /// One round after Apple's translations: a batch is translated one headline at a time, then the model leaves memory.
     func translateWithModel() {
         guard modelTask == nil else { return }
         modelTask = Task {
             await runModel()
             modelTask = nil
-            if !modelUrgent.isEmpty, modelEnabled, Date() > modelWaitsUntil { translateWithModel() }
+            if !modelUrgent.isEmpty || modelOpened && !topRows.isEmpty, modelEnabled, Date() > modelWaitsUntil { translateWithModel() }
         }
     }
     private func runModel() async {
@@ -615,22 +646,25 @@ struct CachedFeed: Codable {
         guard modelEnabled, Date() > modelWaitsUntil, let model = await prepareModel() else { return }
         // Right after launch the rows are not worked out yet, and the round would go to headlines nobody sees.
         guard !topRows.isEmpty || !urgent.isEmpty else { return }
-        let shown = shownTitles(), rest = backgroundTitles()
-        let done = await TitleTranslator.shared.finishedByModel(urgent + shown + rest).union(modelTroubled)
-        var queue = modelRound(urgent: urgent, shown: shown, rest: rest, done: done, background: !onBattery, saving: translationPaused, sinceLast: Date().timeIntervalSince(modelRan))
-        guard !queue.isEmpty else { modelStatus = "在用 · \(model)"; return }
-        var visible = Set(urgent + shown)
+        let shown = modelTitles(), opened = modelOpened, idle = "空闲，没占内存 · \(model)"
+        modelOpened = false
+        let done = await TitleTranslator.shared.finishedByModel(urgent + shown).union(modelTroubled)
+        var queue = modelRound(urgent: urgent, shown: shown, done: done, saving: translationPaused, inUse: appInUse, opened: opened, sinceLast: Date().timeIntervalSince(modelRan))
+        guard !queue.isEmpty else { modelStatus = idle; return }
         guard let before = try? await client.running() else { modelStatus = ModelPause.stopped.rawValue; return }
         guard before.allSatisfy({ $0 == model.lowercased() }) else { modelStatus = ModelPause.busy.rawValue; return }
         guard !LocalModelClient.memoryTight(loaded: !before.isEmpty) else { modelStatus = ModelPause.memory.rawValue; return }
+        guard !Task.isCancelled else { return }
         modelStatus = "正在翻译 · \(model)"
+        if before.isEmpty { modelLoaded = model }
+        let began = Date()
         var answers: [String: String?] = [:], pause: ModelPause?, count = 0
         func show() async {
             guard !answers.isEmpty else { return }
             let titles = Set(answers.keys)
             await TitleTranslator.shared.keepModel(answers, from: model)
             answers = [:]
-            await showTranslations(of: titles, visible: !titles.isDisjoint(with: visible))
+            await showTranslations(of: titles, visible: true)
         }
         while !queue.isEmpty, !Task.isCancelled {
             if LocalModelClient.memoryTight(loaded: true) { pause = .memory; break }
@@ -640,8 +674,6 @@ struct CachedFeed: Codable {
                 queue = first + queue.filter { !first.contains($0) }
                 continue
             }
-            // Unplugged or saving energy since the round began: only what is on screen goes on.
-            if onBattery || translationPaused, !visible.contains(queue[0]), !urgent.contains(queue[0]) { break }
             let title = queue.removeFirst()
             do { answers[title] = .some(checkedModelTitle(title, try await client.translate(title, with: model))); count += 1 }
             catch {
@@ -654,24 +686,20 @@ struct CachedFeed: Codable {
             }
             if answers.count >= (urgent.isEmpty ? 10 : 4) { await show() }
             if count % 40 == 0, count < 200 {      // the lists have moved on: put what is on screen now first
-                let shown = shownTitles(), rest = backgroundTitles()
                 await show()
-                visible.formUnion(shown)
-                queue = Array(modelRound(urgent: [], shown: shown, rest: rest, done: await TitleTranslator.shared.finishedByModel(shown + rest).union(modelTroubled), background: !onBattery, saving: translationPaused, sinceLast: .infinity).prefix(200 - count))
+                let shown = modelTitles()
+                queue = Array(modelRound(urgent: [], shown: shown, done: await TitleTranslator.shared.finishedByModel(shown).union(modelTroubled), saving: translationPaused, inUse: appInUse, opened: true, sinceLast: .infinity).prefix(200 - count))
             }
             // The user's own model goes first.
             if count % 10 == 0, let now = try? await client.running(), now.contains(where: { $0 != model.lowercased() }) { pause = .busy; break }
         }
-        if before.isEmpty { await client.unload(model) }
+        if before.isEmpty { await client.unload(model); modelLoaded = nil }
+        let seconds = Date().timeIntervalSince(began)
         if modelEnabled { await show() }
         await TitleTranslator.shared.save(now: true)
         modelRan = Date()
-        if modelEnabled { modelStatus = pause?.rawValue ?? "在用 · \(model)" }
-        storyLog.notice("本机模型翻译 \(count, privacy: .public) 条\(pause.map { "，" + $0.rawValue } ?? "", privacy: .public)")
-    }
-    private var onBattery: Bool {
-        guard let info = IOPSCopyPowerSourcesInfo()?.takeRetainedValue(), let kind = IOPSGetProvidingPowerSourceType(info)?.takeUnretainedValue() else { return true }
-        return kind as String != kIOPMACPowerKey
+        if modelEnabled { modelStatus = pause?.rawValue ?? idle }
+        storyLog.notice("本机模型翻译 \(count, privacy: .public) 条，载入到卸载 \(seconds, format: .fixed(precision: 1), privacy: .public) 秒，\(self.appInUse ? "窗口在用" : "窗口没在用", privacy: .public)\(pause.map { "，" + $0.rawValue } ?? "", privacy: .public)")
     }
     /// Low Power Mode or a hot Mac pauses the backlog; what is on screen is still translated.
     var translationPaused: Bool {
@@ -1676,7 +1704,7 @@ struct FeedbackSection: View {
                 ForEach(feedback.suffix(50).reversed()) { item in
                     HStack(alignment: .firstTextBaseline) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(item.title).lineLimit(2)
+                            Text(readingTitle(item.title)).lineLimit(2)
                             Text((item.kind == .notTopic ? "不是「\(item.topicName ?? "")」的事" : item.kind.title) + " · \(item.outlets) 家 · \(shortTimeLabel(item.date))")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
@@ -1727,6 +1755,8 @@ struct SettingsView: View {
                         }
                     }
                     Toggle("用本机 AI 模型翻译", isOn: Binding(get: { store.modelEnabled }, set: { store.setModelEnabled($0) }))
+                    Text("平时不占内存，只在翻译时用约 5 GB，翻完就释放。不需要一直开着任何窗口；窗口没在用时，最多约每 30 分钟翻一次。Ollama 没运行时自动用苹果翻译。")
+                        .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     LabeledContent("模型状态") { Text(store.modelStatus).foregroundStyle(.secondary).multilineTextAlignment(.trailing) }
                     Button("准备本机翻译语言") { store.prepareChinese() }
                 }
@@ -1908,7 +1938,7 @@ struct SettingsView: View {
             MainActor.assumeIsolated { self?.store.appInUse = false }
         }
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.store.leaveLook(); self?.store.saveNow() }
+            MainActor.assumeIsolated { self?.store.leaveLook(); self?.store.saveNow(); self?.store.releaseModel() }
         }
         // The window keeps the focus when the lid closes on it. The screen going dark ends the look; only a lit screen can
         // begin one (the Mac also wakes for background work with the screen off, so didWake would not do).
@@ -1922,6 +1952,7 @@ struct SettingsView: View {
     func applicationWillTerminate(_ notification: Notification) {
         store.leaveLook()
         store.saveNow()
+        store.releaseModel()
     }
     func ensureVisible() {
         if !NSScreen.screens.contains(where: { $0.visibleFrame.insetBy(dx: -20, dy: -20).contains(panel.frame) }) { resetPosition() }

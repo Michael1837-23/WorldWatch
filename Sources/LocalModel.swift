@@ -68,13 +68,13 @@ func isCutHeadline(_ title: String) -> Bool {
 /// `translationQueue` for the model.
 func modelQueue(_ groups: [[String]], done: Set<String>) -> [String] { translationQueue(groups, done: done).filter { !isCutHeadline($0) } }
 
-/// The headlines of one round, most wanted first. The model is loaded for a batch, not for each new headline: an opened event page starts at once,
-/// the lists when five are waiting or ten minutes have passed, the rest only on mains power (`background`). `saving`: Low Power Mode or a hot Mac, only what is on screen.
-func modelRound(urgent: [String], shown: [String], rest: [String], done: Set<String>, background: Bool, saving: Bool, sinceLast: TimeInterval) -> [String] {
+/// The headlines of one round, most wanted first; empty when the model should stay out of memory. Only what people can see is asked for (2.20.2).
+/// An opened event page (`urgent`) and a window just opened (`opened`) start at once. While the window is used, a round waits for five rows or ten
+/// minutes; otherwise for half an hour. `saving`: Low Power Mode or a hot Mac, only the first rows.
+func modelRound(urgent: [String], shown: [String], done: Set<String>, saving: Bool, inUse: Bool, opened: Bool, sinceLast: TimeInterval) -> [String] {
     let first = modelQueue([urgent], done: done), rows = modelQueue([saving ? Array(shown.prefix(40)) : shown], done: done.union(first))
-    let others = background && !saving ? modelQueue([rest], done: done.union(first).union(rows)) : []
-    guard !first.isEmpty || rows.count >= 5 || rows.count + others.count >= 20 || (sinceLast >= 600 && rows.count + others.count > 0) else { return [] }
-    return Array((first + rows + others).prefix(200))
+    guard !first.isEmpty || (!rows.isEmpty && (opened || (inUse && rows.count >= 5) || sinceLast >= (inUse ? 600 : 1800))) else { return [] }
+    return Array((first + rows).prefix(200))
 }
 
 /// The model to use among those Ollama has. One that Ollama would send to its cloud is never used.
@@ -122,7 +122,14 @@ final class LocalModelClient: NSObject, URLSessionTaskDelegate, Sendable {
         let answer = try JSONDecoder().decode(Answer.self, from: data)
         return answer.done_reason == "length" ? "" : answer.message.content
     }
-    func unload(_ model: String) async { _ = try? await send("generate", ["model": model, "keep_alive": 0]) }
+    /// In a task of its own: a cancelled round must still take the model out of memory.
+    func unload(_ model: String) async { await Task.detached { _ = try? await self.send("generate", ["model": model, "keep_alive": 0]) }.value }
+    /// Quitting or going to sleep: waits for Ollama, two seconds at most.
+    func unloadNow(_ model: String) {
+        let done = DispatchSemaphore(value: 0)
+        Task.detached { await self.unload(model); done.signal() }
+        _ = done.wait(timeout: .now() + 2)
+    }
 
     static func memoryTight(loaded: Bool) -> Bool {
         func read(_ name: String) -> Int? { var value: Int32 = 0, size = MemoryLayout<Int32>.size; return sysctlbyname(name, &value, &size, nil, 0) == 0 ? Int(value) : nil }

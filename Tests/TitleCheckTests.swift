@@ -43,14 +43,29 @@ func localModelChecks() {
     require(isCutHeadline(cut) && isCutHeadline("Trump says he will sign the…") && isCutHeadline("Musk sues OpenAI over the") && modelQueue([[cut, "Peru bus crash kills three"]], done: []) == ["Peru bus crash kills three"], "截断的标题不给模型翻")
     for whole in ["Peru bus crash kills three", "Taiwan rejects model it does not believe in", "Rivals Close In", "Will the truce hold?"] { require(!isCutHeadline(whole), "没有截断：\(whole)") }
 
-    let shown = (0..<60).map { "Shown headline \($0)" }, rest = (0..<300).map { "Other headline \($0)" }
-    func round(_ urgent: [String] = [], _ shown: [String], done: Set<String> = [], background: Bool = true, saving: Bool = false, since: TimeInterval = 30) -> [String] {
-        modelRound(urgent: urgent, shown: shown, rest: rest, done: done, background: background, saving: saving, sinceLast: since)
+    let shown = (0..<300).map { "Shown headline \($0)" }
+    func round(_ urgent: [String] = [], _ shown: [String], done: Set<String> = [], saving: Bool = false, inUse: Bool = false, opened: Bool = false, since: TimeInterval = 60) -> [String] {
+        modelRound(urgent: urgent, shown: shown, done: done, saving: saving, inUse: inUse, opened: opened, sinceLast: since)
     }
-    require(round(["Opened event"], shown).prefix(2) == ["Opened event", "Shown headline 0"] && round([], shown).count == 200, "点开的先翻，一轮有上限")
-    require(round([], shown, background: false).count == 60 && round([], shown, saving: true).count == 40, "电池上只翻列表，低电量只翻前 40 行")
-    require(round([], Array(shown.prefix(2)), background: false).isEmpty && round([], Array(shown.prefix(2)), background: false, since: 700).count == 2, "一两条先攒着，十分钟后再翻")
-    require(round(["Opened event"], [], background: false) == ["Opened event"] && round([], shown, done: Set(shown), background: false, since: 9999).isEmpty, "点开立刻翻，翻过的不再翻")
+    require(round(["Opened event"], shown).prefix(2) == ["Opened event", "Shown headline 0"] && round([], shown, opened: true).count == 200, "点开的先翻，一轮有上限")
+    require(round([], shown, since: 1700).isEmpty && round([], shown, since: 1800).count == 200, "窗口没在用时，半小时内不再载入")
+    require(round([], Array(shown.prefix(1)), inUse: true, opened: true).count == 1 && round([], [], opened: true, since: 9999).isEmpty, "窗口一打开就翻；没有等着的就不载入")
+    require(round([], Array(shown.prefix(4)), inUse: true).isEmpty && round([], Array(shown.prefix(5)), inUse: true).count == 5
+            && round([], Array(shown.prefix(1)), inUse: true, since: 600).count == 1, "看着的时候攒五条或等十分钟")
+    require(round([], shown, saving: true, opened: true).count == 40, "低电量只翻前 40 行")
+    require(round([], shown, done: Set(shown), opened: true, since: 9999).isEmpty, "翻过的不再翻")
+
+    // 2.20.2: every Chinese headline is read in simplified Chinese.
+    for (raw, right) in [("荷蘭法院宣布禁售Meta智慧眼鏡", "荷兰法院宣布禁售Meta智慧眼镜"), ("特朗普撤銷關稅，股市飆升反彈", "特朗普撤销关税，股市飙升反弹"), ("日本力拚商業化", "日本力拼商业化"),
+                         ("瞭望·治国理政纪事｜乾隆年间的瓷器", "瞭望·治国理政纪事｜乾隆年间的瓷器"), ("昇腾芯片销量显著上升，姊妹篇获得慰藉", "昇腾芯片销量显著上升，姊妹篇获得慰藉"), ("英超俱乐部的头发事件", "英超俱乐部的头发事件"),
+                         ("東アジアで日米韓の連携", "東アジアで日米韓の連携"), ("Peru bus crash", "Peru bus crash")] {
+        require(readingTitle(raw) == right, "显示简体：\(readingTitle(raw))")
+    }
+    func item(_ title: String, shown: String? = nil, matching: String? = nil) -> WorldEvent {
+        WorldEvent(id: title, sourceID: "bbc-zh", title: title, url: URL(string: "https://example.com")!, date: nil, timeKind: "发布", disaster: false, severity: nil, translatedTitle: matching, shownTitle: shown)
+    }
+    require(item("韓國料理風靡全球").displayTitle == "韩国料理风靡全球" && item("瞭望塔", matching: "了望塔").displayTitle == "瞭望塔", "中文标题按原文转简体")
+    require(item("Peru bus crash", shown: "秘魯車禍", matching: "秘鲁").displayTitle == "秘鲁车祸" && item("Peru bus crash", matching: "秘鲁").displayTitle == "秘鲁", "译文也一律简体")
 
     func tags(_ models: String) -> Data { Data("{\"models\":[\(models)]}".utf8) }
     require(usableModel(tags(#"{"name":"qwen3.8:27b"}"#)) == nil && usableModel(Data("oops".utf8)) == nil, "没有支持的模型")
