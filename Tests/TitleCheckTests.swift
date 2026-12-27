@@ -61,6 +61,16 @@ func localModelChecks() {
                          ("東アジアで日米韓の連携", "東アジアで日米韓の連携"), ("Peru bus crash", "Peru bus crash")] {
         require(readingTitle(raw) == right, "显示简体：\(readingTitle(raw))")
     }
+    for (raw, right) in [("朝鮮日報中文版", "朝鲜日报中文版"), ("中國評論新聞", "中国评论新闻"), ("新唐人電視台", "新唐人电视台"), ("世界新聞網", "世界新闻网"), ("香港電台", "香港电台"), ("星島頭條", "星岛头条"),
+                         ("大紀元", "大纪元"), ("端傳媒Initium Media", "端传媒Initium Media"), ("on.cc東網", "on.cc东网"), ("澳門廣播電視股份有限公司", "澳门广播电视股份有限公司"), ("朝日新聞中文網", "朝日新闻中文网"),
+                         ("朝日新聞", "朝日新聞"), ("読売新聞", "読売新聞"), ("毎日新聞", "毎日新聞"), ("日本経済新聞", "日本経済新聞"), ("時事通信", "時事通信"), ("BBC 中文", "BBC 中文"), ("Reuters", "Reuters")] {
+        require(readingOutlet(raw) == right, "媒体名显示简体，日文媒体不动：\(readingOutlet(raw))")
+    }
+    var named = WorldEvent(id: "n", sourceID: "gn-zh", title: "標題", url: URL(string: "https://example.com")!, date: nil, timeKind: "发布", disaster: false, severity: nil, publisher: "中國評論新聞")
+    require(named.shownSource == "中国评论新闻" && named.sourceName == "中國評論新聞" && named.publisher == "中國評論新聞", "只改显示，原值不变")
+    require(storySourceLine(named, expanded: true) == "中国评论新闻", "组件的来源行")
+    named.storyOutlets = ["星島頭條", "朝日新聞", "BBC"]
+    require(storySourceLine(named, expanded: true) == "星岛头条、朝日新聞等 3 家" && storySourceLine(named, expanded: false) == "中国评论新闻 · 3 家", "组件的多家来源行")
     func item(_ title: String, shown: String? = nil, matching: String? = nil) -> WorldEvent {
         WorldEvent(id: title, sourceID: "bbc-zh", title: title, url: URL(string: "https://example.com")!, date: nil, timeKind: "发布", disaster: false, severity: nil, translatedTitle: matching, shownTitle: shown)
     }

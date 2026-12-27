@@ -84,6 +84,15 @@ func readingTitle(_ text: String) -> String {
     }
 }
 
+/// Japanese papers write their names with letters that look like traditional Chinese. Their Chinese editions are converted.
+private let japaneseOutlet = titleRegex("[ぁ-ゟァ-ヺ]|[読売毎経済産県縄辺]|(?:朝日|東京|中日|西日本|北海道|京都|神戸|北國|信濃|東奥|日刊工業|日本農業|電波)新聞|(?:共同|時事)通信|河北新報|琉球新報|日本(?:放送|語|電視)")
+private let readingOutlets = StoryMemo<String>()
+
+/// A publisher's name as people read it; only for display.
+func readingOutlet(_ name: String) -> String {
+    readingOutlets.value(name) { name.has(japaneseOutlet) && !name.contains("中文") ? name : readingTitle(name) }
+}
+
 // MARK: - Checking a translation
 
 /// A number in a headline: its value, and whether it was written with digits (words such as "two" only explain a number

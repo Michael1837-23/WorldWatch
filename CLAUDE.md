@@ -41,7 +41,7 @@ zsh Tools/rule-eval/rule-eval.command score            # 规则评测：用当�
    明星类对象（`majorOnly`，2.18）先由 `StarNews.swift` 按标题判断是不是本人的重大事件，再看家数；改这里的词表要重跑 `Tests/StarNewsCheck.swift` 的真实标题。
 7. **共享给组件**：App 把要闻前 40 行写进 App Group 的 `widget-snapshot.json`。组件只读这份摘要，不自己聚类；摘要超过 2 小时就改用关键词匹配。
 
-标题翻译（2.19）：`shownTitle` 给人看，`translatedTitle` 供聚类和规则用，两者不要合并。改译文核对、改写或专名（`TitleCheck.swift`）后，把 `TitleTranslator.engine` 换个名字，旧译文才会重翻。对照表在 `Tests/Fixtures/translation-eval/`。界面一律用 `displayTitle`，它经 `readingTitle` 转成简体（2.20.2）；聚类和规则仍读原来的字段。
+标题翻译（2.19）：`shownTitle` 给人看，`translatedTitle` 供聚类和规则用，两者不要合并。改译文核对、改写或专名（`TitleCheck.swift`）后，把 `TitleTranslator.engine` 换个名字，旧译文才会重翻。对照表在 `Tests/Fixtures/translation-eval/`。界面一律用 `displayTitle`，它经 `readingTitle` 转成简体（2.20.2），来源名用 `shownSource`（2.20.3）；聚类和规则仍读原来的字段。
 本机模型（2.20，`Sources/LocalModel.swift`，只进 App）：只连 127.0.0.1:11434，只写 `shownTitle`，苹果译文先出。只翻看得到的行（`modelTitles`），何时载入由 `modelRound` 定；每条退出路径都要卸载。改提示词后要让旧的模型译文重翻，得换 `SavedTranslation.model` 记的名字。不要在 App 里下载模型或启动 Ollama。
 
 性能约定（2.16）：

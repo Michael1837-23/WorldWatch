@@ -99,6 +99,8 @@ struct WorldEvent: Identifiable, Codable, Sendable {
     /// What the event was called before 2.19, for comparisons that must not depend on the translation shown.
     var matchedTitle: String { translatedTitle ?? title }
     var sourceName: String { publisher ?? NewsSource.find(sourceID)?.name ?? sourceID }
+    /// The name people read, in simplified Chinese (2.20.3). Tiers, counting and grouping keep `sourceName` and `publisher`.
+    var shownSource: String { readingOutlet(sourceName) }
     var isDomestic: Bool { NewsSource.find(sourceID)?.domestic ?? false }
     var category: NewsCategory {
         if disaster { return .disaster }

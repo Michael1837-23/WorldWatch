@@ -661,9 +661,10 @@ func effectiveDisplayMode(_ snapshot: NewsSnapshot, now: Date = Date()) -> NewsD
 
 /// Source line for a story row: "BBC、半岛电视台等 5 家" or the plain source name.
 func storySourceLine(_ event: WorldEvent, expanded: Bool) -> String {
-    guard let outlets = event.storyOutlets, outlets.count >= 2 else { return event.sourceName + (event.flashCount.map { " · 快讯 \($0) 条" } ?? "") }
-    if !expanded { return "\(event.sourceName) · \(outlets.count) 家" }
-    return outlets.count == 2 ? "\(outlets[0])、\(outlets[1])" : "\(outlets[0])、\(outlets[1])等 \(outlets.count) 家"
+    guard let outlets = event.storyOutlets, outlets.count >= 2 else { return event.shownSource + (event.flashCount.map { " · 快讯 \($0) 条" } ?? "") }
+    if !expanded { return "\(event.shownSource) · \(outlets.count) 家" }
+    let first = outlets.prefix(2).map(readingOutlet).joined(separator: "、")
+    return outlets.count == 2 ? first : "\(first)等 \(outlets.count) 家"
 }
 
 func isBreaking(_ event: WorldEvent, now: Date = Date()) -> Bool { (event.breakingUntil ?? .distantPast) > now }

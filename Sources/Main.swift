@@ -1010,7 +1010,7 @@ struct EventRow: View {
                 }
                 if event.major == true && !becameMajor { Text("大事").fontWeight(.semibold).foregroundStyle(Color.orange) }
                 if let label = topicLabel(event.followTopics, topics: topics) { Text(label).fontWeight(.semibold).foregroundStyle(Color.accentColor) }
-                Text(event.sourceName).fontWeight(.semibold).foregroundStyle(.secondary)
+                Text(event.shownSource).fontWeight(.semibold).foregroundStyle(.secondary)
                 if let note = event.factNote {
                     Text(note).fontWeight(.medium).foregroundStyle(.secondary)
                         .padding(.horizontal, 4).overlay(RoundedRectangle(cornerRadius: 3).stroke(Color.secondary.opacity(0.5), lineWidth: 0.5))
@@ -1063,7 +1063,7 @@ struct EventRow: View {
         }
         .accessibilityAddTraits(.isButton)
         .onHover { hovering = $0 }
-        .help(event.translatedTitle == nil ? "打开原始报道 · \(event.url.host ?? "")" : "原文：\(event.title)\n打开原始报道 · \(event.url.host ?? "")")
+        .help(event.translatedTitle == nil || !isEnglishTitle(event.title) ? "打开原始报道 · \(event.url.host ?? "")" : "原文：\(event.title)\n打开原始报道 · \(event.url.host ?? "")")
     }
 }
 
@@ -1109,7 +1109,7 @@ struct StoryMembersView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 5) {
                             if outletTier(member) == .primary { Circle().fill(Color.accentColor).frame(width: 5, height: 5) }
-                            Text(member.sourceName).fontWeight(.semibold).lineLimit(1)
+                            Text(member.shownSource).fontWeight(.semibold).lineLimit(1)
                             if let date = member.date { Text(eventTimeLabel(member) ?? shortTimeLabel(date)).monospacedDigit() }
                         }
                         .font(.system(size: 11)).foregroundStyle(.secondary)
@@ -1118,7 +1118,7 @@ struct StoryMembersView: View {
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 4).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help(member.translatedTitle == nil || member.translatedTitle == member.title ? member.url.host ?? "" : "原文：\(member.title)")
+                .help(member.translatedTitle == nil || !isEnglishTitle(member.title) ? member.url.host ?? "" : "原文：\(member.title)")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1709,7 +1709,7 @@ struct FeedbackSection: View {
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
                         Spacer()
-                        Button("撤销") { undo(item.id) }.accessibilityLabel("撤销：\(item.title)")
+                        Button("撤销") { undo(item.id) }.accessibilityLabel("撤销：\(readingTitle(item.title))")
                     }
                 }
             }
